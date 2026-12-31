@@ -5,6 +5,10 @@
 One style change to the live website, so that the Google Play and App Store buttons fit every phone.
 No page text, address, link, picture or analytics changes.
 
+**One visible side effect.** The small label "Get the MeeHelp app" beside the buttons is now hidden on screens up to
+512 px wide, so that both buttons fit. Live today it is hidden only up to 352 px. The words stay in the page, and
+each button still names its store.
+
 ## What is live today
 
 The live site is the build of commit `8427dff` (19 October 2026). On 31 December 2026 all 25 public files
