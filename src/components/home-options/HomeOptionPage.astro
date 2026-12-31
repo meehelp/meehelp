@@ -1,0 +1,280 @@
+---
+/**
+ * One homepage option. Three openings (app first, hire first, every day or by
+ * the hour) and three section orders, built from the site's own components, so
+ * prices, verification wording, buttons and the data-model rules are the same as
+ * on the homepage.
+ */
+import "@/styles/home-options.css";
+import { businessModels } from "@/data/business-models";
+import { cities } from "@/data/cities";
+import { home } from "@/data/home";
+import { homeChoice, homeCityLinks, homeOptionPath, type HomeOption } from "@/data/home-options";
+import { marketplaceSteps, onDemandSteps } from "@/data/how-it-works";
+import AppDownloadSection from "@/components/app/AppDownloadSection.astro";
+import StoreButtons from "@/components/app/StoreButtons.astro";
+import BookingTypes from "@/components/content/BookingTypes.astro";
+import Cta from "@/components/content/Cta.astro";
+import FaqList from "@/components/content/FaqList.astro";
+import Icon from "@/components/content/Icon.astro";
+import Section from "@/components/content/Section.astro";
+import Steps from "@/components/content/Steps.astro";
+import PlansSummary from "@/components/pricing/PlansSummary.astro";
+import Claims from "@/components/trust/Claims.astro";
+import Safeguards from "@/components/trust/Safeguards.astro";
+import Testimonials from "@/components/trust/Testimonials.astro";
+import TrustMetrics from "@/components/trust/TrustMetrics.astro";
+import VerificationSummary from "@/components/trust/VerificationSummary.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { productPath } from "@/data/products";
+import { getBuiltProducts, getServiceCategories, getSiteRoutes } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+interface Props {
+  option: HomeOption;
+}
+
+const { option } = Astro.props;
+const meta = buildPageMetadata({ ...option.seo, path: homeOptionPath(option.id), indexable: false });
+
+// Only pages approved for production, so the preview shows what readers would get.
+const approved = new Set(getSiteRoutes("production").map((r) => r.path));
+const hire = getServiceCategories(undefined, "marketplace");
+const book = getServiceCategories(undefined, "onDemand");
+const categories = hire.map((h, i) => ({ service: h.service, hireHref: h.href, bookHref: book[i]?.href ?? null }));
+const productLinks = getBuiltProducts("production").map((p) => ({ href: productPath(p.slug), label: p.shortName }));
+const activeCities = cities.filter((c) => c.marketActive === true);
+const cityLinks = (slug: string) => (option.cityLinks ? (homeCityLinks[slug] ?? []).filter((l) => approved.has(l.path)) : []);
+const guide = "/maid-salary/mumbai/";
+const { marketplace, onDemand } = businessModels;
+const p = `home_${option.id}`;
+const faqs = [home.faqs[0]!, ...option.faqs, ...home.faqs.slice(1)];
+
+const orders = {
+  app: ["categories", "hiring", "plans", "booking", "cities", "safety", "app", "faqs"],
+  hire: ["hiring", "plans", "safety", "once", "booking", "cities", "app", "faqs"],
+  choice: ["categories", "hiring", "plans", "booking", "cities", "safety", "app", "faqs"],
+} as const;
+const roles = hire.map((h) => ({ href: h.href, name: h.service.shortName, icon: h.service.icon }));
+---
+
+<BaseLayout meta={meta}>
+  <section class={`hero home-hero home-hero--${option.layout}`}>
+    <div class="container home-hero__inner">
+      <div class="home-hero__copy">
+        <p class="eyebrow">{option.eyebrow}</p>
+        <h1>{option.headline}</h1>
+        <p class="lead">{option.intro}</p>
+        {option.layout !== "choice" ? <StoreButtons placement={`${p}_hero`} /> : null}
+      </div>
+      {
+        option.layout !== "choice" ? (
+          <ul class="roles" aria-label="Find and hire">
+            {roles.map((r) => (
+              <li>
+                <a href={r.href ?? "#categories"}>
+                  <span class="roles__icon">
+                    <Icon name={r.icon} size={36} />
+                  </span>
+                  <span>{r.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="choice">
+            <article class="choice__card" data-model="marketplace">
+              <h2>{homeChoice.marketplace.title}</h2>
+              <p class="choice__name">{marketplace.name}</p>
+              <dl>
+                <dt>Good for</dt>
+                <dd>{homeChoice.marketplace.goodFor}</dd>
+                <dt>How it works</dt>
+                <dd>{homeChoice.marketplace.how}</dd>
+                <dt>What you agree</dt>
+                <dd>{homeChoice.marketplace.terms}</dd>
+              </dl>
+              <ul class="path__links" aria-label="Find and hire">
+                {hire.filter((c) => c.href).map((c) => (
+                  <li>
+                    <a href={c.href!}>{c.service.shortName}</a>
+                  </li>
+                ))}
+              </ul>
+              <Cta ctaKey="findHelpers" placement={`${p}_hero_marketplace`} />
+            </article>
+            <article class="choice__card choice__card--alt" data-model="onDemand">
+              <h2>{homeChoice.onDemand.title}</h2>
+              <p class="choice__name">{onDemand.name}</p>
+              <dl>
+                <dt>Good for</dt>
+                <dd>{homeChoice.onDemand.goodFor}</dd>
+                <dt>How it works</dt>
+                <dd>{homeChoice.onDemand.how}</dd>
+                <dt>What you agree</dt>
+                <dd>{homeChoice.onDemand.terms}</dd>
+              </dl>
+              <ul class="path__links" aria-label="Book in the app">
+                {productLinks.map((l) => (
+                  <li>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+                {book.filter((c) => c.href).map((c) => (
+                  <li>
+                    <a href={c.href!}>{c.service.onDemand.shortName}</a>
+                  </li>
+                ))}
+              </ul>
+              <Cta ctaKey="bookHourly" placement={`${p}_hero_on_demand`} />
+            </article>
+          </div>
+        )
+      }
+      {option.layout === "choice" ? <StoreButtons placement={`${p}_hero`} /> : null}
+    </div>
+  </section>
+
+  {
+    orders[option.layout].map((key) => {
+      if (key === "categories")
+        return (
+          <Section id="categories" title={option.categoriesTitle} intro="Every category can be hired directly or booked by the hour.">
+            <ul class="category-grid">
+              {categories.map(({ service, hireHref, bookHref }) => (
+                <li class="category">
+                  <span class="service-card__icon">
+                    <Icon name={service.icon} size={28} />
+                  </span>
+                  <h3 class="category__title">{service.name}</h3>
+                  <p class="category__text">{service.summary}</p>
+                  <ul class="category__links">
+                    {hireHref ? (
+                      <li>
+                        <a href={hireHref}>
+                          Find and hire<span class="visually-hidden"> {service.roleWithArticle}</span>
+                        </a>
+                      </li>
+                    ) : null}
+                    {bookHref ? (
+                      <li>
+                        <a href={bookHref}>
+                          Book by the hour<span class="visually-hidden">: {service.onDemand.name}</span>
+                        </a>
+                      </li>
+                    ) : null}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        );
+      if (key === "hiring")
+        return (
+          <Section id="how-hiring-works" title="How finding and hiring a helper works" tone="tint" model="marketplace">
+            <Steps steps={marketplaceSteps} />
+            <div class="cta-row">
+              <Cta ctaKey="findHelpers" placement={`${p}_how_hiring_works`} />
+            </div>
+          </Section>
+        );
+      if (key === "plans")
+        return (
+          <Section id="plans" title="Plans for contacting helpers" tone="warm" model="marketplace">
+            <Claims model="marketplace" />
+            <PlansSummary placement={`${p}_plans`} />
+            {option.salaryGuide && approved.has(guide) ? (
+              <p>
+                Not sure what to pay a helper? <a href={guide}>See maid salaries in Mumbai</a>
+              </p>
+            ) : null}
+          </Section>
+        );
+      if (key === "once")
+        return (
+          <Section id="once" title="Need help just once?" tone="warm" intro="Every category can also be booked for a single visit." model="onDemand">
+            <ul class="once-links">
+              {productLinks.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+              {book.filter((c) => c.href).map((c) => (
+                <li>
+                  <a href={c.href!}>{c.service.onDemand.shortName}</a>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        );
+      if (key === "booking")
+        return (
+          <Section id="on-demand" title="How booking by the hour works" intro={onDemand.summary} model="onDemand">
+            <BookingTypes />
+            <Steps steps={onDemandSteps} />
+            {productLinks.map((l) => (
+              <p>
+                Only need one cleaning visit? <a href={l.href}>Book a one-time clean</a>
+              </p>
+            ))}
+            <div class="cta-row">
+              <Cta ctaKey="bookHourly" placement={`${p}_on_demand`} />
+            </div>
+          </Section>
+        );
+      if (key === "cities")
+        return (
+          <Section id="coverage" title="Cities where MeeHelp operates" tone="tint">
+            <ul class="city-list">
+              {activeCities.map((city) => (
+                <li class="city-list__item">
+                  <h3 class="city-list__name">
+                    <Icon name="arrow" size={16} class="city-list__icon" /> {city.displayName}
+                  </h3>
+                  {cityLinks(city.slug).length > 0 ? (
+                    <ul class="city-list__links">
+                      {cityLinks(city.slug).map((l) => (
+                        <li>
+                          <a href={l.path}>{l.text}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+            <p>Every category is available in all eight cities. The app checks your address when you search or book, so you see the help that is available where you live.</p>
+          </Section>
+        );
+      if (key === "safety")
+        return (
+          <Section id="safety" title="Helper verification and safety">
+            <TrustMetrics />
+            <VerificationSummary />
+            <h3>Tips for hiring a helper</h3>
+            <Safeguards />
+          </Section>
+        );
+      if (key === "app")
+        return (
+          <>
+            <Testimonials />
+            <AppDownloadSection model="both" placement={`${p}_app_section`} />
+          </>
+        );
+      return (
+        <Section id="faqs" title="Frequently asked questions">
+          <FaqList faqs={faqs} />
+        </Section>
+      );
+    })
+  }
+
+  <section class="cta-band" aria-labelledby="final-cta-heading">
+    <div class="container">
+      <h2 id="final-cta-heading">Get help at home with MeeHelp</h2>
+      <p>Find and hire a helper directly, or book help by the hour — both in the MeeHelp app.</p>
+      <StoreButtons placement={`${p}_final_cta`} align="center" />
+    </div>
+  </section>
+</BaseLayout>

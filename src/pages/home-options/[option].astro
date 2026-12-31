@@ -1,0 +1,22 @@
+---
+/**
+ * Homepage options for review (src/data/home-options.ts). Development and
+ * preview only: production and release-review get no paths, so nothing is built.
+ */
+import { homeOptions, type HomeOption } from "@/data/home-options";
+import { siteStage } from "@/lib/site";
+import HomeOptionPage from "@/components/home-options/HomeOptionPage.astro";
+
+export function getStaticPaths() {
+  if (siteStage === "production" || siteStage === "release-review") return [];
+  return homeOptions.map((option) => ({ params: { option: option.id }, props: { option } }));
+}
+
+interface Props {
+  option: HomeOption;
+}
+
+const { option } = Astro.props;
+---
+
+<HomeOptionPage option={option} />

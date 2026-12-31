@@ -1,0 +1,149 @@
+/* Homepage options for review only (src/data/home-options.ts). Not loaded by any published page. */
+.home-hero__inner {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.home-hero .store-buttons {
+  margin-top: 1rem;
+}
+
+/* Roles: large icons that go straight to each category. */
+.roles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.roles li {
+  flex: 0 1 calc((100% - 1.5rem) / 3);
+}
+
+.roles a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.9rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+
+.roles a:hover {
+  border-color: var(--brand-ink);
+}
+
+.roles__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 999px;
+  background: var(--brand-tint);
+  color: var(--brand-ink);
+}
+
+.roles li:nth-child(2n) .roles__icon {
+  background: var(--peach-tint);
+}
+
+/* Every day or by the hour: the same three questions, side by side. */
+.choice {
+  display: grid;
+  gap: 1rem;
+}
+
+.choice__card {
+  padding: 1.25rem;
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.choice__card--alt {
+  border-color: var(--peach);
+  background: var(--peach-tint);
+}
+
+.choice__card h2 {
+  margin-bottom: 0;
+  font-size: 1.6rem;
+}
+
+.choice__name {
+  margin: 0 0 0.75rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.choice__card dt {
+  font-weight: 700;
+}
+
+.choice__card dd {
+  margin: 0 0 0.6rem;
+}
+
+.once-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.once-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 600;
+}
+
+@media (min-width: 48rem) {
+  .choice {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 60rem) {
+  .home-hero--app .home-hero__inner {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .home-hero--hire .home-hero__copy {
+    max-width: 46rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .home-hero--hire .store-buttons {
+    justify-content: center;
+  }
+
+  .home-hero--hire .roles li {
+    flex-basis: 10rem;
+  }
+
+  .home-hero--choice .home-hero__copy {
+    max-width: 48rem;
+  }
+}

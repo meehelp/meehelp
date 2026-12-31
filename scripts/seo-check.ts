@@ -102,7 +102,11 @@ for (const p of utilityPaths) {
 }
 
 // ---------- Built pages must match the route registry exactly ----------
-for (const p of pagePaths) if (!utilityPaths.has(p) && !routeByPath.has(p)) error(p, "Page was generated but is not in the route registry");
+// Homepage options for review exist in development and preview only; anywhere else they count as unregistered pages.
+const { homeOptions, homeOptionPath } = await import("@/data/home-options");
+const homeOptionPaths = new Set(stage === "preview" ? homeOptions.map((o) => homeOptionPath(o.id)) : []);
+for (const p of pagePaths) if (!utilityPaths.has(p) && !homeOptionPaths.has(p) && !routeByPath.has(p)) error(p, "Page was generated but is not in the route registry");
+for (const p of homeOptionPaths) if (!pagePaths.includes(p)) error(p, "Homepage option was not generated for review");
 for (const r of routes) if (!pagePaths.includes(r.path)) error(r.path, "Route is registered but no page was generated");
 
 // ---------- Claims / wording / pricing guards ----------
@@ -285,7 +289,7 @@ function checkPage(page: string, html: string, expectIndexable: boolean, isNotFo
   if (page === "/" && !isNotFound) {
     if (!types.includes("Organization")) error(page, "Home page missing Organization schema");
     if (!types.includes("WebSite")) error(page, "Home page missing WebSite schema");
-  } else if (!isNotFound) {
+  } else if (!isNotFound && !homeOptionPaths.has(page)) {
     if (!types.includes("BreadcrumbList")) error(page, "Missing BreadcrumbList schema");
     if (!root.querySelector('nav[aria-label="Breadcrumb"]')) error(page, "Missing visible breadcrumb");
   }
