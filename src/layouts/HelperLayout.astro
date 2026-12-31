@@ -1,0 +1,73 @@
+---
+/**
+ * HTML shell for the helper recruitment pages. Separate from BaseLayout because
+ * the audience, language and app differ: no customer app buttons, no customer
+ * iOS banner, the page's own language on <html>, and a language switch.
+ * Static HTML only, no client JavaScript.
+ */
+import "@/styles/global.css";
+import "@/styles/helper-jobs.css";
+import { business } from "@/data/business";
+import type { HelperJobsPage } from "@/data/helper-jobs";
+import Analytics from "@/components/analytics/Analytics.astro";
+import SeoHead from "@/components/seo/SeoHead.astro";
+import { getBuiltHelperJobs } from "@/lib/content/helper-jobs";
+import type { PageMeta } from "@/lib/seo/metadata";
+
+interface Props {
+  meta: PageMeta;
+  page: HelperJobsPage;
+}
+
+const { meta, page } = Astro.props;
+const languages = getBuiltHelperJobs();
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={page.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e5fcff" />
+    <SeoHead meta={meta} />
+  </head>
+  <body class="helper" data-audience="helper">
+    <a class="skip-link" href="#main">{page.ui.skip}</a>
+    <header class="helper-header">
+      <div class="container helper-header__inner">
+        <a href={page.path} class="helper-header__brand" aria-label={`${business.brandName} – ${page.ui.helperLabel}`}>
+          <img src={business.logo.src} width={business.logo.width} height={business.logo.height} alt="" />
+          <span class="helper-header__label">{page.ui.helperLabel}</span>
+        </a>
+        <nav class="helper-lang" aria-label={page.ui.languageLabel}>
+          <ul>
+            {
+              languages.map((l) => (
+                <li>
+                  <a href={l.path} lang={l.lang} hreflang={l.lang} aria-current={l.lang === page.lang ? "page" : undefined}>
+                    {l.languageName}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="helper-footer">
+      <div class="container">
+        <p>
+          {page.ui.familyPrompt} <a href="/">{page.ui.familyLink}</a>
+        </p>
+        <p><a href="#charges">{page.hero.chargesLink}</a></p>
+        <p><a href="/privacy-policy/" hreflang="en">{page.ui.privacy}</a></p>
+        <p>© {year} {business.legalName ?? business.brandName}</p>
+      </div>
+    </footer>
+    <Analytics />
+  </body>
+</html>

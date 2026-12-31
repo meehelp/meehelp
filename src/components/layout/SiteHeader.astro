@@ -6,11 +6,14 @@
  */
 import { business } from "@/data/business";
 import { getBuiltServices, isPricingBuilt } from "@/lib/content";
+import { getBuiltHelperJobs } from "@/lib/content/helper-jobs";
 import { pricingPath, servicePath } from "@/lib/content/paths";
 
 const hire = getBuiltServices(undefined, "marketplace");
 const book = getBuiltServices(undefined, "onDemand");
 const pricingBuilt = isPricingBuilt();
+// Proposed link for people looking for work. Appears only where the helper pages are built (not on production yet).
+const findWork = getBuiltHelperJobs().find((p) => p.lang === "en");
 const hasNav = hire.length > 0 || book.length > 0 || pricingBuilt;
 ---
 
@@ -43,6 +46,10 @@ const hasNav = hire.length > 0 || book.length > 0 || pricingBuilt;
             {pricingBuilt ? (
               <li>
                 <a href={pricingPath}>Plans</a>
+              </li>
+            ) : null}{findWork ? (
+              <li>
+                <a href={findWork.path}>{findWork.linkText}</a>
               </li>
             ) : null}
           </ul>
@@ -94,7 +101,11 @@ const hasNav = hire.length > 0 || book.length > 0 || pricingBuilt;
                 <a href={pricingPath}>Plans</a>
               </li>
             ) : null
-          }
+          }{findWork ? (
+            <li>
+              <a href={findWork.path}>{findWork.linkText}</a>
+            </li>
+          ) : null}
           <li>
             <a href="#get-the-app">Get the app</a>
           </li>

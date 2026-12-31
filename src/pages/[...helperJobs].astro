@@ -1,0 +1,22 @@
+---
+/**
+ * Helper recruitment pages: /jobs/ (English), /hi/jobs/ (Hindi), /mr/jobs/ (Marathi).
+ * Content: src/data/helper-jobs.ts. Built only where publishStatus allows, so
+ * production builds none of them while they are in review.
+ */
+import type { GetStaticPaths } from "astro";
+import HelperJobsTemplate from "@/components/helper-jobs/HelperJobsTemplate.astro";
+import HelperLayout from "@/layouts/HelperLayout.astro";
+import { getHelperJobsParams } from "@/lib/content/helper-jobs";
+import { resolveRoute } from "@/lib/content/resolve";
+import { routeMetadata } from "@/lib/seo/route-meta";
+
+export const getStaticPaths = (() => getHelperJobsParams().map((params) => ({ params }))) satisfies GetStaticPaths;
+
+const route = resolveRoute((Astro.params.helperJobs ?? "").split("/"));
+if (!route || route.kind !== "jobs") throw new Error(`No helper page for /${Astro.params.helperJobs}/`);
+---
+
+<HelperLayout meta={routeMetadata(route)} page={route.page}>
+  <HelperJobsTemplate page={route.page} />
+</HelperLayout>

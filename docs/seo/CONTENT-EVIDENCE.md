@@ -18,14 +18,14 @@ database and are **not** known from code.
 
 ## Source types
 
-- **codeEvidence**: 43 items
-- **businessConfirmation**: 13 items
+- **codeEvidence**: 57 items
+- **businessConfirmation**: 16 items
 - **currentAppScreenshot**: 8 items
 
 Business-confirmed facts are never presented as code evidence, and screenshot values are observations of one flow
 (`observedCurrentAppFlow`), not universal commercial rules.
 
-## Ledger (64 items, 42 used on the site)
+## Ledger (81 items, 59 used on the site)
 
 | id | source type | claim | proposition | source | confidence | public | approval | on site |
 |---|---|---|---|---|---|---|---|---|
@@ -93,6 +93,23 @@ Business-confirmed facts are never presented as code evidence, and screenshot va
 | `shot.otg-prices` | currentAppScreenshot | Observed one-time cleaning service values: 120 min ₹598 (₹650, 8% off), 150 min ₹665 (₹700, 5% off), 180 min ₹720 (₹800, 10% off). _(observed current-app flow)_ | onDemand (maid) | current app screenshots — `Business-supplied WhatsApp images 2026-10-18` | high | **no** | yes | — |
 | `shot.hourly-options` | currentAppScreenshot | Observed 'Select Schedule' options: 2/4/6/8/10/12 hours at ₹598/₹755/₹936/₹1,360/₹1,480/₹1,890 (previous ₹650/₹850/₹1,300/₹1,600/₹1,850/₹2,100); gender preference +₹100; house size selector. _(observed current-app flow)_ | onDemand (maid) | current app screenshots — `Business-supplied WhatsApp images 2026-10-18 (Select Schedule)` | high | **no** | yes | — |
 | `shot.cancellation` | currentAppScreenshot | One-time cleaning cancellation policy: before a helper accepts — 'Order auto cancels because no helper was assigned. Refund: 100% to original payment source processed in 2-7 working days'; after a helper accepted — 'No Refund'. | onDemand (maid) | current app screenshots — `Business-supplied WhatsApp image 2026-10-18 (Cancellation policy sheet)` | high | yes | no | yes |
+| `hp.play-listing` | codeEvidence | MeeHelp Partner is a separate Android app for helpers on Google Play (package com.aletia.mee_help_business). The listing opens in English, Hindi and Marathi. No App Store listing was found. | both | MeeHelp_Helper_App — `android/app/build.gradle; Google Play listing` | high | yes | yes | yes |
+| `hp.languages` | codeEvidence | The Partner app starts with a language choice: English, Hindi, Marathi, Kannada, Telugu, Gujarati, Malayalam and Bengali. | both | MeeHelp_Helper_App — `lib/utils/app_localization.dart` | high | yes | yes | yes |
+| `hp.signup` | codeEvidence | Helper sign-up: mobile number and SMS code; photos of the front and back of the Aadhaar card and a photo of the helper; then kind of work, hours and area. The terms require age 18+. | both | MeeHelp_Helper_App — `lib/screens/auth/create_account/create_account_screen.dart; update_details_screen.dart` | high | yes | yes | yes |
+| `hp.work-types` | codeEvidence | Helpers can choose fixed part-time work (2, 4, 6, 8, 10 or 12 hours a day), fixed full-time work (24 hours, living at the customer's home) and order work. | both | MeeHelp_Helper_App — `lib/screens/auth/create_account/update_details_screen.dart` | high | yes | yes | yes |
+| `hp.no-elder-category` | codeEvidence | The Partner app offers Maid, Cook, Baby Care and Patient Care. There is no separate Elder Care choice; elder care comes from the patient-care helpers. | both | MeeHelp_Helper_App — `lib/utils/app_localization.dart` | medium | yes | yes | yes |
+| `hp.availability` | codeEvidence | A helper marks the days they are available and picks morning, afternoon or evening for order work. | onDemand | MeeHelp_Helper_App — `lib/screens/setting/availability/availability_screen.dart` | high | yes | yes | yes |
+| `hp.distance` | codeEvidence | Job cards show an approximate distance from the helper. Orders can be more than 8 or 10 km away. | both | MeeHelp_Helper_App — `lib/screens/home/widgets/common_home_widget.dart` | high | yes | yes | yes |
+| `hp.order-rates` | codeEvidence | Rewards table in the Partner app: a 2-hour order pays the helper 472 with a deduction of 74.30 including GST; a 3-hour order pays 569 with 89.60. | onDemand | MeeHelp_Helper_App — `lib/screens/rewards; provider.php` | high | yes | yes | yes |
+| `hp.commission` | codeEvidence | The app takes 15% commission of the helper's pay for an order, plus 5% GST on that commission, from the app wallet when the order is accepted. | onDemand | MeeHelp_Helper_App — `provider.php; lib/screens/home/home_controller.dart` | high | yes | yes | yes |
+| `hp.no-topup` | codeEvidence | In a month without a wallet top-up of 500, 800 or 1,000 rupees, 100 rupees more is taken for each order. | onDemand | MeeHelp_Helper_App — `provider.php; lib/utils/app_localization.dart` | high | yes | yes | yes |
+| `hp.registration` | codeEvidence | After sign-up the app asks for a registration payment: 99 rupees for fixed work, 99 for order work, 198 for both. | both | MeeHelp_Helper_App — `provider.php; lib/utils/app_localization.dart` | high | yes | yes | yes |
+| `hp.jacket` | codeEvidence | A work jacket costing 1,000 rupees must be bought before a helper can accept orders. | onDemand | MeeHelp_Helper_App — `provider.php; lib/utils/app_localization.dart` | high | yes | yes | yes |
+| `hp.fines` | codeEvidence | The app can fine a helper, for example for arriving late, cancelling, or not accepting an order given to them. | onDemand | MeeHelp_Helper_App — `lib/utils/app_localization.dart; provider.php` | high | yes | yes | yes |
+| `hp.fixed-plans` | codeEvidence | For fixed work a helper can buy a plan to message customers. Plan names and prices come from the server. | marketplace | MeeHelp_Helper_App — `lib/screens/plan/buy_plan_screen.dart; provider.php` | high | yes | yes | yes |
+| `biz.helper-charges` | businessConfirmation | Business confirmation (2026-12-31): the registration payment, the jacket and the 15% commission plus GST apply. The pages say that charges apply and list all of them before a helper pays. | both | business brief — `Helper recruitment brief, 2026-12-31` | high | yes | no | yes |
+| `biz.helper-example` | businessConfirmation | Business instruction (2026-12-31): show an illustrative monthly figure of about 25,000 to 30,000 rupees, for two 2 to 3 hour orders a day on 26 days, with the sum, the charges and the conditions kept together. It must not be described as typical or guaranteed. | both | business brief — `Helper recruitment brief, 2026-12-31` | high | yes | no | yes |
+| `biz.helper-training` | businessConfirmation | Business confirmation (2026-12-31): order rules, fixed work and plans are explained to helpers in training after they register. | both | business brief — `Helper recruitment brief, 2026-12-31` | high | yes | no | yes |
 
 ## Notes and caveats
 
@@ -148,6 +165,15 @@ Business-confirmed facts are never presented as code evidence, and screenshot va
 - `shot.otg-prices`: Match the hardcoded backend table (customer.php 131-147: 120→650, 150→700, 180→800; discounts 8/5/10). Discounts are promotional. Kept in src/data/observed-app-values.ts, never in evergreen copy, titles or metas.
 - `shot.hourly-options`: Hour options confirm od.hourly-durations (published). Amounts are server values (rt_hour_rate) for one address/date — not universal across cities, categories or promotions. Not published.
 - `shot.cancellation`: Published narrowly: the refund applies to an auto-cancellation when no helper was assigned — not to every cancellation before acceptance. Rescheduling stays unknown.
+- `hp.play-listing`: Listing opened 2026-12-31. No public App Store listing was found, so the pages say Google Play and Android only.
+- `hp.languages`: The pages name Hindi, Marathi and English and say there are others.
+- `hp.no-elder-category`: See biz.elder-pool.
+- `hp.distance`: The pages say 'near your home' as what helpers look for, and tell them to check the distance before accepting.
+- `hp.order-rates`: The pages use the app's own figures because helpers can check them.
+- `hp.registration`: Check again before publishing.
+- `hp.fines`: The pages give no amounts and point to the app's rules.
+- `hp.fixed-plans`: No amount is published.
+- `biz.helper-example`: The sum uses hp.order-rates. The page says that two orders a day may not come.
 
 ## Implementation vs business confirmation
 

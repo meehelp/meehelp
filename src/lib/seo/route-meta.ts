@@ -3,6 +3,7 @@ import { pricingPage } from "@/data/plans";
 import { productPath } from "@/data/products";
 import { localityPath, pricingPath, serviceCityPath, servicePath } from "@/lib/content/paths";
 import { isIndexable } from "@/lib/content/publishing";
+import { helperHreflang } from "@/lib/content/helper-jobs";
 import { guideSeo, salaryGuidePath } from "@/lib/content/salary-guides";
 import type { ResolvedRoute } from "@/lib/content/resolve";
 import { buildPageMetadata, type PageMeta } from "./metadata";
@@ -12,6 +13,15 @@ export function routeMetadata(route: ResolvedRoute): PageMeta {
   switch (route.kind) {
     case "pricing":
       return buildPageMetadata({ ...pricingPage.seo, path: pricingPath, indexable });
+    case "jobs":
+      return buildPageMetadata({
+        ...route.page.seo,
+        path: route.page.path,
+        indexable,
+        locale: route.page.ogLocale,
+        alternates: helperHreflang(),
+        smartAppBanner: false,
+      });
     case "product":
       return buildPageMetadata({ ...route.product.seo, path: productPath(route.product.slug), indexable });
     case "guide":

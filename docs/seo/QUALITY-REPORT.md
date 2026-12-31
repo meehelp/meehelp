@@ -5,7 +5,7 @@ Every page is still `publishStatus: review`; readiness is a content judgement to
 
 ## Summary
 
-- Pages: **94** — READY **17** · REVIEW **24** · HOLD **53**
+- Pages: **97** — READY **17** · REVIEW **27** · HOLD **53**
 - READY: `/`, `/pricing/`, `/maid/`, `/cook/`, `/babysitter-nanny/`, `/elder-care/`, `/patient-care/`, `/hourly-maid/`, `/hourly-cook/`, `/hourly-babysitter/`, `/hourly-elder-care/`, `/hourly-patient-care/`, `/one-time-cleaning/`, `/maid-salary/mumbai/`, `/maid/mumbai/`, `/maid/delhi-ncr/`, `/cook/mumbai/`
 - Unsupported claims found: **0**
 - Evidence-backed facts: hubs average 12 distinct evidence items; city pages 5
@@ -16,9 +16,9 @@ Every page is still `publishStatus: review`; readiness is a content judgement to
 |---|---|---|---|
 | Doorway similarity — 80 city pages | low 4 · medium 46 · high 30 (median 0.556, max 0.719) | low 3 · medium 0 · high 77 (median 0.832, max 0.968) | low 3 · medium 0 · high 77 (median 0.836, max 0.969) |
 | Same-city service overlap — 80 city pages | low 3 · medium 41 · high 36 (median 0.564, max 0.78) | low 0 · medium 26 · high 54 (median 0.63, max 0.712) | low 0 · medium 12 · high 68 (median 0.658, max 0.747) |
-| Evidence-backed claims (distinct evidence items per page, summed over 94 pages) | 0 (not tracked) | 452 | 569 |
+| Evidence-backed claims (distinct evidence items per page, summed over 97 pages) | 0 (not tracked) | 452 | 620 |
 | Unsupported claims found | not measured | 0 (Phase 4.5 guards) | 0 (Phase 4.6 guards) |
-| Readiness | — | READY 11 · REVIEW 25 · HOLD 56 | READY 17 · REVIEW 24 · HOLD 53 |
+| Readiness | — | READY 11 · REVIEW 25 · HOLD 56 | READY 17 · REVIEW 27 · HOLD 53 |
 | Elder/patient care city pages with high overlap | 31 | — | 32 |
 
 Thresholds are unchanged from Phase 4.5. The new care scopes are **service** facts, so they live on the hubs, not on
@@ -93,6 +93,9 @@ city pages: city-page similarity is essentially unchanged, and near-duplicate ci
 
 ## REVIEW pages and why
 
+- `/jobs/`: Helper recruitment page: open checks in docs/seo/HELPER-JOBS.md before publishing
+- `/hi/jobs/`: Helper recruitment page: open checks in docs/seo/HELPER-JOBS.md before publishing
+- `/mr/jobs/`: Helper recruitment page: open checks in docs/seo/HELPER-JOBS.md before publishing
 - `/maid/bengaluru/`: Doorway risk high (similarity 0.82 with /maid/chennai/); Template overlap high with /babysitter-nanny/bengaluru/ (0.708); Composed page: no hand-written local copy
 - `/maid/hyderabad/`: Doorway risk high (similarity 0.824 with /maid/ahmedabad/); Template overlap high with /babysitter-nanny/hyderabad/ (0.622); Composed page: no hand-written local copy
 - `/maid/pune/`: Doorway risk high (similarity 0.775 with /maid/ahmedabad/); Composed page: no hand-written local copy
@@ -136,6 +139,9 @@ city pages: city-page similarity is essentially unchanged, and near-duplicate ci
 | `/hourly-patient-care/` | onDemand | 1052 | 11 | 0 | — | — | 0.36 (low) | yes | 14 | **READY** |
 | `/one-time-cleaning/` | onDemand | 1089 | 15 | 0 | — | — | — | yes | 11 | **READY** |
 | `/maid-salary/mumbai/` | marketplace | 1548 | 3 | 0 | — | — | — | yes | 4 | **READY** |
+| `/jobs/` | both | 1013 | 17 | 0 | — | — | — | yes | 3 | **REVIEW** |
+| `/hi/jobs/` | both | 1060 | 17 | 0 | — | — | — | yes | 3 | **REVIEW** |
+| `/mr/jobs/` | both | 820 | 17 | 0 | — | — | — | yes | 3 | **REVIEW** |
 
 ## City pages
 

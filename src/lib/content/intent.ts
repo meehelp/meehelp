@@ -1,5 +1,5 @@
 /** Joins the intent map with the route registry: one entry per built page. */
-import { guideIntents, intentTargets, productIntents, siteIntents } from "@/data/intent-map";
+import { guideIntents, helperJobsIntents, intentTargets, productIntents, siteIntents } from "@/data/intent-map";
 import { fillGuideText } from "./salary-guides";
 import { home } from "@/data/home";
 import { pricingPage } from "@/data/plans";
@@ -44,6 +44,10 @@ export function buildIntentMap(stage: SiteStage = siteStage): IntentEntry[] {
     if (r.kind === "pricing") return { ...base, service: null, city: null, ...siteIntents.pricing, h1: pricingPage.headline };
     const route = resolveRoute(r.path.split("/").filter(Boolean), stage);
     if (!route || route.kind === "pricing") throw new Error(`Unresolvable route ${r.path}`);
+    if (route.kind === "jobs") {
+      const t = helperJobsIntents[route.page.lang];
+      return { ...base, service: null, city: null, ...t, supportingKeywords: [...t.supportingKeywords], h1: route.page.hero.headline };
+    }
     if (route.kind === "product") {
       const t = productIntents[route.product.slug];
       return { ...base, service: route.service.slug, city: null, ...t, supportingKeywords: [...t.supportingKeywords], h1: route.product.headline };

@@ -1,0 +1,600 @@
+/* Helper recruitment pages only (imported by HelperLayout). Builds on the tokens
+   in global.css. Larger text, one column on phones, one action. */
+
+/* The same Lexend SemiBold as the main site, cut down to English letters:
+   about 10 KB instead of 77 KB. Helpers are often on slow mobile data. */
+@font-face {
+  font-family: "lexend latin";
+  src: url("../assets/helper-jobs/lexend-semibold-latin.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
+}
+
+.helper:lang(en) {
+  --font-heading: "lexend latin", "lexend Fallback", system-ui, sans-serif;
+  --font-head: var(--font-heading);
+}
+
+.helper {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  padding-bottom: 0;
+}
+
+/* Lexend has no Devanagari: use the phone's own font, nothing to download. */
+.helper:lang(hi),
+.helper:lang(mr) {
+  --font-heading: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif;
+  --font-head: var(--font-heading);
+  --font-body: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif;
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+.helper h1 {
+  font-size: clamp(1.85rem, 1.4rem + 2.2vw, 3rem);
+  line-height: 1.2;
+}
+
+.helper h2 {
+  font-size: clamp(1.55rem, 1.3rem + 1.1vw, 2.1rem);
+}
+
+.helper h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.helper:lang(hi) :is(h1, h2, h3),
+.helper:lang(mr) :is(h1, h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+/* Header: brand, "for helpers", languages. */
+.helper-header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.helper-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+}
+
+.helper-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.helper-header__brand img {
+  height: 40px;
+  width: auto;
+}
+
+.helper-header__label {
+  display: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--peach);
+}
+
+.helper-lang ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.15rem;
+}
+
+.helper-lang a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.helper-lang a[aria-current] {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Hero */
+.helper-hero {
+  background: linear-gradient(180deg, var(--brand-tint) 0%, #fff 100%);
+  padding: 1rem 0 1.75rem;
+}
+
+.helper-hero__inner {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.helper-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.helper-hero__eyebrow img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.helper-ticks {
+  list-style: none;
+  margin: 0 0 1.1rem;
+  padding: 0;
+}
+
+.helper-ticks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.helper-ticks svg {
+  flex: none;
+  margin-top: 0.15em;
+  color: #137a3e;
+  stroke-width: 2.6;
+}
+
+.helper-hero__charges {
+  margin: 0.85rem 0 0;
+}
+
+.helper-hero__need {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.helper-hero__image {
+  width: min(100%, 17rem);
+  margin-inline: auto;
+}
+
+/* The one call to action. */
+.partner-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding: 0.6rem 1.25rem;
+  border-radius: 14px;
+  background: var(--brand-ink);
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.partner-button:hover {
+  background: var(--brand-ink-strong);
+  color: #fff;
+}
+
+.partner-button__icon {
+  flex: none;
+  fill: currentColor;
+}
+
+.partner-button__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.partner-button__main {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.partner-button__small {
+  font-size: 0.95rem;
+}
+
+/* Sections */
+.helper-section {
+  padding: 2.25rem 0;
+}
+
+.helper-section--tint {
+  background: var(--brand-tint);
+}
+
+.helper-section--warm {
+  background: var(--peach-tint);
+}
+
+.helper-intro {
+  max-width: 44rem;
+}
+
+.helper-note {
+  margin: 1.1rem 0;
+  max-width: 44rem;
+}
+
+/* Earnings example */
+.earn {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.earn__sum {
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+}
+
+.earn__label {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  background: var(--peach);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.earn__amount {
+  margin: 0 0 0.4rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.earn__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.earn__table th,
+.earn__table td {
+  padding: 0.6rem 0.25rem;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  vertical-align: top;
+}
+
+.earn__table th {
+  font-weight: 500;
+}
+
+.earn__table th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.earn__table thead th {
+  font-weight: 700;
+  border-top: 0;
+}
+
+.earn__table td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.earn__left :is(th, td) {
+  font-weight: 700;
+  border-top: 2px solid var(--ink);
+}
+
+.earn__notes ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.earn__notes li {
+  margin-bottom: 0.5rem;
+}
+
+/* Kinds of work and ways of working */
+.work-list,
+.way-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.work-list li {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.work-list p,
+.way-cards p {
+  margin: 0;
+}
+
+.work-list__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand-ink);
+}
+
+.work-list__note {
+  font-weight: 600;
+}
+
+.helper-work__image {
+  width: min(100%, 20rem);
+  margin: 1.5rem auto 0;
+}
+
+.way-cards li {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+}
+
+.way-cards .work-list__icon {
+  background: var(--brand-tint);
+  margin-bottom: 0.6rem;
+}
+
+/* Steps */
+.helper-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.helper-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 3.4rem;
+  min-height: 2.6rem;
+}
+
+.helper-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.helper-steps p {
+  margin: 0;
+}
+
+/* Charges */
+.charge-list {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.charge-list > div {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+}
+
+.charge-list dt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 1rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.charge-list dd {
+  margin: 0.25rem 0 0;
+}
+
+.helper-strong-note {
+  margin: 1.1rem 0 0;
+  max-width: 48rem;
+  font-weight: 600;
+}
+
+/* Questions */
+.helper .faq__question h3 {
+  font-size: 1.15rem;
+}
+
+.helper .faq__answer {
+  color: var(--ink);
+}
+
+/* Which app */
+.which-app {
+  display: grid;
+  gap: 1rem;
+}
+
+.which-app__card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+}
+
+.which-app__card--helper {
+  border: 2px solid var(--brand);
+}
+
+.which-app__card img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  flex: none;
+}
+
+.which-app__card p {
+  margin: 0 0 0.35rem;
+}
+
+.helper-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.1rem;
+  margin: 1.25rem 0 0;
+}
+
+.helper-languages a {
+  padding: 0.55rem 0;
+  font-weight: 600;
+}
+
+/* The download button follows the reader on phones once the hero is gone. No script:
+   it sticks only while .helper-body is on screen. */
+.helper-sticky {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  padding: 0.5rem var(--gutter) calc(0.5rem + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 16px rgb(16 39 43 / 8%);
+}
+
+.helper-sticky .partner-button {
+  min-height: 56px;
+  padding-block: 0.35rem;
+}
+
+.helper-closing {
+  background: var(--ink);
+  color: #fff;
+  padding: 2.5rem 0;
+}
+
+.helper-closing .partner-button {
+  background: #fff;
+  color: var(--ink);
+}
+
+.helper-footer {
+  padding: 1.25rem 0 2rem;
+  font-size: 1rem;
+}
+
+.helper-footer p {
+  margin: 0;
+}
+
+.helper-footer a {
+  display: inline-block;
+  padding: 0.6rem 0;
+}
+
+.helper-footer p:last-child {
+  margin-top: 0.6rem;
+}
+
+@media (min-width: 40rem) {
+  .helper-header__label {
+    display: inline-block;
+  }
+
+  .partner-button {
+    display: inline-flex;
+    padding-inline: 1.75rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .helper-sticky {
+    display: none;
+  }
+
+  .helper-section {
+    padding: 3.25rem 0;
+  }
+
+  .charge-list,
+  .helper-steps,
+  .which-app {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 2rem;
+  }
+
+  .way-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 60rem) {
+  .helper-hero {
+    padding: 3rem 0;
+  }
+
+  .helper-hero__inner {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .helper-hero__image {
+    width: min(100%, 28rem);
+  }
+
+  .earn {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .earn__sum {
+    padding: 1.5rem;
+  }
+
+  .helper-work {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .helper-work__image {
+    width: 100%;
+  }
+}

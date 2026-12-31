@@ -1,0 +1,25 @@
+---
+/** Icons for helper pages: the site's service icons plus three for ways of working. Decorative. */
+import type { HelperCard } from "@/data/helper-jobs";
+import Icon from "@/components/content/Icon.astro";
+
+interface Props {
+  name: HelperCard["icon"];
+}
+
+const extra: Partial<Record<HelperCard["icon"], string>> = {
+  clock: '<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path>',
+  home: '<path d="M4 11l8-7 8 7"></path><path d="M6 10v10h12V10"></path><path d="M10 20v-5h4v5"></path>',
+  bag: '<rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M9 8V6a3 3 0 0 1 6 0v2"></path><path d="M8.5 14l2.5 2.5 4.5-4.5"></path>',
+};
+
+const { name } = Astro.props;
+---
+
+{
+  name in extra ? (
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={extra[name]} />
+  ) : (
+    <Icon name={name as "maid" | "cook" | "nanny" | "elder" | "patient"} size={32} />
+  )
+}

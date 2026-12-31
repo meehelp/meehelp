@@ -34,6 +34,27 @@ export const appLinks = {
 
 export type Platform = "android" | "ios";
 
+/**
+ * MeeHelp Partner: the separate app for HELPERS (people looking for work). Used only on the
+ * helper recruitment pages and never mixed with the customer links above. Listing checked on
+ * 2026-12-31 in English, Hindi and Marathi. Google Play only: no App Store listing was found.
+ */
+export const partnerApp = {
+  name: "MeeHelp Partner",
+  packageName: "com.aletia.mee_help_business",
+  storeUrl: "https://play.google.com/store/apps/details?id=com.aletia.mee_help_business",
+} as const;
+
+/** Google Play URL for MeeHelp Partner in the reader's language, with install attribution. */
+export function partnerStoreUrl(playLanguage: string, placement: string): string {
+  const referrer = new URLSearchParams({
+    utm_source: "meehelp_website",
+    utm_medium: "organic",
+    utm_campaign: placement,
+  }).toString();
+  return `${partnerApp.storeUrl}&hl=${encodeURIComponent(playLanguage)}&referrer=${encodeURIComponent(referrer)}`;
+}
+
 /** Store URL for a CTA, with optional campaign attribution for Google Play. */
 export function storeUrl(platform: Platform, placement?: string): string {
   if (platform === "ios") return appLinks.ios.storeUrl;

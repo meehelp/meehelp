@@ -137,6 +137,61 @@ export const guideIntents: Record<string, { primaryIntent: string; primaryKeywor
   },
 };
 
+/**
+ * Helper recruitment pages (src/data/helper-jobs.ts), one per language. For people looking for WORK:
+ * these never target the customer keywords above ("maid near me", "hire a cook"). They are intent
+ * targets; no search volume is claimed.
+ */
+export const helperJobsIntents: Record<
+  "en" | "hi" | "mr",
+  { primaryIntent: string; primaryKeyword: string; supportingKeywords: readonly string[]; proposition: string }
+> = {
+  en: {
+    primaryIntent: "Find domestic work near home (helper looking for work)",
+    primaryKeyword: "maid jobs near me",
+    supportingKeywords: [
+      "domestic helper jobs",
+      "cook jobs near me",
+      "babysitter jobs near me",
+      "caretaker jobs",
+      "part time maid jobs",
+      "full time maid jobs",
+      "MeeHelp Partner app",
+      "how can I get maid work near my house",
+    ],
+    proposition: "Domestic work near home through the MeeHelp Partner app, with an earnings example and every charge listed before sign-up",
+  },
+  hi: {
+    primaryIntent: "घर के पास घरेलू काम ढूँढना (काम ढूँढने वाले हेल्पर)",
+    primaryKeyword: "घर के पास काम चाहिए",
+    supportingKeywords: [
+      "मेड की नौकरी",
+      "खाना बनाने का काम कैसे मिले",
+      "घरों की साफ़-सफ़ाई का काम कैसे मिले",
+      "बच्चे संभालने का काम",
+      "बुज़ुर्गों की देखभाल का काम",
+      "मरीज़ की देखभाल का काम",
+      "पार्ट टाइम घर का काम",
+      "घरेलू नौकरी के लिए मोबाइल नंबर चाहिए",
+    ],
+    proposition: "MeeHelp Partner ऐप से घर के पास काम, कमाई का उदाहरण और सारे चार्ज पहले से लिखे हुए",
+  },
+  mr: {
+    primaryIntent: "घराजवळ घरकाम शोधणे (काम शोधणारे हेल्पर)",
+    primaryKeyword: "घरकाम कसे मिळेल",
+    supportingKeywords: [
+      "घरकाम पाहिजे",
+      "स्वयंपाकाचे काम कसे मिळवावे",
+      "घर साफसफाईचे काम",
+      "धुणी भांडी काम",
+      "मुले सांभाळण्याचे काम",
+      "रुग्णाची देखभाल काम",
+      "पार्ट टाइम घरकाम",
+    ],
+    proposition: "MeeHelp Partner ॲपमधून घराजवळचे काम, कमाईचे उदाहरण आणि सर्व शुल्क आधीच लिहिलेले",
+  },
+};
+
 export const siteIntents = {
   home: {
     primaryIntent: "Understand MeeHelp: hire a helper directly or book help by the hour",

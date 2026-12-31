@@ -6,11 +6,14 @@
 import { business } from "@/data/business";
 import StoreButtons from "@/components/app/StoreButtons.astro";
 import { getBuiltServices, isPricingBuilt } from "@/lib/content";
+import { getBuiltHelperJobs } from "@/lib/content/helper-jobs";
 import { pricingPath, servicePath } from "@/lib/content/paths";
 
 const hire = getBuiltServices(undefined, "marketplace");
 const book = getBuiltServices(undefined, "onDemand");
 const pricingBuilt = isPricingBuilt();
+// Proposed column for people looking for work, in each language. Empty until the helper pages are built.
+const jobs = getBuiltHelperJobs();
 const year = new Date().getFullYear();
 ---
 
@@ -69,6 +72,21 @@ const year = new Date().getFullYear();
     }
 
     {
+      jobs.length > 0 ? (
+        <nav aria-labelledby="footer-jobs">
+          <h2 id="footer-jobs" class="site-footer__heading">
+            Looking for work?
+          </h2>
+          <ul>
+            {jobs.map((p) => (
+              <li>
+                <a href={p.path} lang={p.lang} hreflang={p.lang}>{p.lang === "en" ? p.linkText : `${p.linkText} (${p.languageName})`}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null
+    }{
       business.contact.email.enabled ? (
         <div>
           <h2 class="site-footer__heading">Contact</h2>

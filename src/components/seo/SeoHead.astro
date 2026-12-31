@@ -24,8 +24,8 @@ const tw = meta.twitter;
 <meta name="application-name" content={business.brandName} />
 <meta name="robots" content={meta.robots} />
 {meta.googlebot ? <meta name="googlebot" content={meta.googlebot} /> : null}
-{meta.canonical ? <link rel="canonical" href={meta.canonical} /> : null}
-{appLinks.ios.smartAppBanner ? <meta name="apple-itunes-app" content={`app-id=${appLinks.ios.appId}`} /> : null}
+{meta.canonical ? <link rel="canonical" href={meta.canonical} /> : null}{meta.alternates?.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+{appLinks.ios.smartAppBanner && meta.smartAppBanner !== false ? <meta name="apple-itunes-app" content={`app-id=${appLinks.ios.appId}`} /> : null}
 <meta name="format-detection" content="telephone=no" />
 {
   analyticsConfig.googleSiteVerification ? (

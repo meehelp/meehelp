@@ -274,3 +274,14 @@ export const broadRefundPattern =
  */
 export const salaryGuideClaimPattern =
   /\baverages?\b|\bminimum (?:wages?|salary|salaries|pay|rates?)\b|\bgovernment(?:-| )?(?:rates?|fixed|approved|notified|mandated)\b|\b(?:legal|statutory|official|prescribed|recommended) (?:rates?|salary|salaries|wages?|minimum)\b|\blegally (?:required|must|obliged)\b|\byou must (?:legally )?pay\b/i;
+
+/**
+ * Helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/). Income and job promises that must
+ * never appear, in any of the three languages. The page's own denials ("it is not a promise")
+ * use other words, so they pass.
+ */
+export const helperPromisePattern =
+  /\bguarantee(?:d|s)?\b|\bassured\b|\b(?:fixed|average|typical|minimum|usual) (?:monthly )?(?:income|earnings?|pay)\b|\bearn up to\b|\bdaily work\b|\bvacanc(?:y|ies)\b|\bhiring now\b|\bimmediate joining\b|गारंटी|गॅरंटी|हमखास|पक्की (?:कमाई|नौकरी)|खात्रीशीर|औसत|सरासरी/i;
+
+/** GST may be named on helper pages only as the rate on the commission. */
+export const helperGstPhrase = /\b5% GST\b/g;

@@ -1,0 +1,81 @@
+# Helper recruitment pages (in review, not published)
+
+| Page | Language | Source |
+| --- | --- | --- |
+| `/jobs/` | English | `src/data/helper-jobs.ts` (`en`) |
+| `/hi/jobs/` | Hindi | `src/data/helper-jobs.ts` (`hi`) |
+| `/mr/jobs/` | Marathi | `src/data/helper-jobs.ts` (`mr`) |
+
+These pages are for people looking for domestic work. The one action is installing **MeeHelp Partner** from Google Play.
+All three have `publishStatus: "review"`, so production and release-review build none of them and link to none of them.
+They exist only in development and preview builds, which are `noindex`.
+
+## Rules
+
+- Amounts live only in `helperFigures`. Update them there, together with `checkedOn` and the date in the copy.
+- The monthly example, its sum, the charges and the conditions stay in one block. The range appears nowhere else.
+- Never call the example typical, average, assured or guaranteed. Never add it to a title, description or ad line.
+- No amount in the hero. The hero links to the full list of charges, which is always visible.
+- No `JobPosting` markup: there is no single vacancy, employer or closing date.
+- Only MeeHelp Partner links in the calls to action. Customer pages must not link to MeeHelp Partner.
+- Each language is written for its readers. When a fact changes, change all three.
+
+`npm run seo:preview` and `tests/unit/helper-jobs.test.ts` enforce these. Evidence: `hp.*` and `biz.helper-*` in
+[CONTENT-EVIDENCE.md](CONTENT-EVIDENCE.md).
+
+## Keyword map
+
+These are intent targets. No search volume is claimed.
+
+| Page | Main phrase | Supporting phrases | Where it is used |
+| --- | --- | --- | --- |
+| `/jobs/` | maid jobs near me | domestic helper jobs; cook jobs near me; babysitter jobs near me; caretaker jobs; part time maid jobs; full time maid jobs; MeeHelp Partner app; how can I get maid work near my house | Title, H1, kinds of work, ways to work, first question |
+| `/hi/jobs/` | घर के पास काम चाहिए | मेड की नौकरी; खाना बनाने का काम कैसे मिले; घरों की साफ़-सफ़ाई का काम कैसे मिले; बच्चे संभालने का काम; बुज़ुर्गों की देखभाल का काम; मरीज़ की देखभाल का काम; पार्ट टाइम घर का काम; घरेलू नौकरी के लिए मोबाइल नंबर चाहिए; इसमें सैलरी कितनी है | Title, H1, kinds of work, questions 1, 2 and 4 |
+| `/mr/jobs/` | घरकाम कसे मिळेल | घरकाम पाहिजे; स्वयंपाकाचे काम कसे मिळवावे; घर साफसफाईचे काम; धुणी भांडी काम; मुले सांभाळण्याचे काम; रुग्णाची देखभाल काम; पार्ट टाइम घरकाम | Title, H1, kinds of work, questions 1 and 3 |
+
+People searching to **hire** a helper belong on the customer pages. These pages never target "maid near me" or "hire a cook".
+
+## Technical SEO
+
+- Self-referencing canonical on each page.
+- `hreflang` en, hi, mr and `x-default` (English), the same set on all three pages.
+- `<html lang>` en-IN, hi-IN, mr-IN and matching `og:locale`.
+- Structured data: `WebPage` (with `inLanguage`) and `BreadcrumbList`.
+- No customer App Store banner. No client JavaScript of our own.
+- First visit is about 85–90 KB in total, images included.
+
+## Measurement
+
+| Step | Tool | What to read |
+| --- | --- | --- |
+| Seen and clicked in Google | Search Console | Pages `/jobs/`, `/hi/jobs/`, `/mr/jobs/`: impressions, clicks, queries |
+| Taps on the download button | GA4 | Event `partner_app_download_click`; `placement` = `jobs_<en, hi or mr>_<hero, steps, sticky or closing>` |
+| Store visits and installs | Play Console for MeeHelp Partner | Source `meehelp_website`, medium `organic`, campaign = the same placement |
+| Registrations | MeeHelp reports | Weekly totals only; they cannot be split by source today |
+
+## Release steps (only after business approval)
+
+1. Set `publishStatus: "published"` for the three pages in `src/data/helper-jobs.ts`.
+2. Add `/jobs/`, `/hi/jobs/` and `/mr/jobs/` to `firstRelease` in `src/data/release-plan.ts`.
+3. Change the page count from 17 to 20 in `scripts/seo-check.ts`, `tests/unit/release-review.test.ts` and
+   `.github/workflows/website-v2-release-check.yml`, and add the paths to the approved list in that test.
+4. Update the "in review" tests in `tests/unit/helper-jobs.test.ts`.
+5. Allow the MeeHelp Partner store link on the three pages in `scripts/hosting-smoke.mjs`.
+6. Check every amount and the sign-up steps in the live MeeHelp Partner app again.
+
+Steps 1–3 were rehearsed in a separate copy: 20 pages, 0 errors. The sitemap gains exactly:
+
+```xml
+<url><loc>https://meehelp.in/jobs/</loc></url>
+<url><loc>https://meehelp.in/hi/jobs/</loc></url>
+<url><loc>https://meehelp.in/mr/jobs/</loc></url>
+```
+
+Publishing also switches on the proposed links: **Find work** in the header and phone menu, and a **Looking for work?**
+column in the footer with all three languages. Nothing else on the customer pages changes.
+
+## Before publishing
+
+- A native Hindi speaker and a native Marathi speaker read the pages.
+- The business confirms that the three illustrations, taken from the MeeHelp apps, may be used on the website.
+- Someone walks through sign-up on a phone, in the app version that is live on that day.

@@ -97,6 +97,24 @@ export function serviceSchema(opts: {
   return schema;
 }
 
+/**
+ * WebPage markup for the helper recruitment pages. Deliberately NOT JobPosting (there is no
+ * single vacancy, employer or closing date) and no app offer or rating: neither is shown.
+ */
+export function webPageSchema(opts: { path: string; name: string; description: string; inLanguage: string }): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${absoluteUrl(opts.path)}#webpage`,
+    url: absoluteUrl(opts.path),
+    name: opts.name,
+    description: opts.description,
+    inLanguage: opts.inLanguage,
+    isPartOf: { "@type": "WebSite", "@id": websiteId, name: business.brandName, url: absoluteUrl("/") },
+    publisher: { "@type": "Organization", "@id": orgId, name: business.brandName, url: absoluteUrl("/") },
+  };
+}
+
 /** FAQPage — only used when schemaSettings.faqPage is enabled AND FAQs are visible on the page. */
 export function faqPageSchema(faqs: Faq[]): JsonLd {
   return {

@@ -36,4 +36,6 @@ export function activeAnalytics(): { kind: "gtm"; id: string } | { kind: "ga4"; 
 /** Event names used by data-track attributes on CTAs. */
 export const analyticsEvents = {
   appDownload: "app_download_click",
+  /** MeeHelp Partner (helper) downloads: a separate event, so customer downloads stay clean. */
+  partnerAppDownload: "partner_app_download_click",
 } as const;

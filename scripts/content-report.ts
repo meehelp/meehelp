@@ -114,7 +114,8 @@ for (const r of routes) {
   );
   const evidenceIds = [...new Set(main.querySelectorAll("[data-evidence]").flatMap((n) => n.getAttribute("data-evidence")!.split(",")))].sort();
   const unsupported = rules.flatMap((rule) => {
-    const m = text.match(rule.pattern);
+    // Helper pages may name GST only as the "5% GST" on the commission (same rule as seo-check).
+    const m = (r.kind === "jobs" ? text.replace(guards.helperGstPhrase, "") : text).match(rule.pattern);
     return m ? [`${rule.id}: "${m[0]}"`] : [];
   });
   const claimable = parse(main.toString());
@@ -226,6 +227,7 @@ for (const row of rows) {
       review.push(`Overlaps another hub (${row.sameCityCrossService.mostSimilarTo}, ${row.sameCityCrossService.maxSimilarity})`);
   }
   for (const q of blockingQuestions[key] ?? []) if (!hold.some((h) => h.includes(q))) review.push(`Waiting on ${q}: ${openQuestions.find((x) => x.id === q)?.question}`);
+  if (row.kind === "jobs" && row.status !== "published") review.push("Helper recruitment page: open checks in docs/seo/HELPER-JOBS.md before publishing");
   if (!row.uniqueTitle) hold.push("Duplicate title");
   if (!row.uniqueMeta) hold.push("Duplicate meta description");
   if (row.internalLinks < MIN_INTERNAL_LINKS) review.push(`Only ${row.internalLinks} internal links`);

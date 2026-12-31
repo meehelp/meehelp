@@ -1,5 +1,6 @@
 import { siteStage, type SiteStage } from "@/lib/site";
 import { products } from "@/data/products";
+import type { HelperJobsPage } from "@/data/helper-jobs";
 import { salaryGuides } from "@/data/salary-guides";
 import { services } from "@/data/services";
 import {
@@ -16,6 +17,7 @@ import {
   serviceHubStatus,
   type LocalityPage,
 } from "./index";
+import { findHelperJobs, isHelperJobsBuilt } from "./helper-jobs";
 import { isBuilt } from "./publishing";
 import { inStageScope } from "./release-scope";
 import { salaryGuidePath } from "./salary-guides";
@@ -23,6 +25,7 @@ import type { BusinessModel, City, OnDemandProduct, PublishStatus, SalaryGuide, 
 
 export type ResolvedRoute =
   | { kind: "pricing"; status: PublishStatus }
+  | { kind: "jobs"; model: "both"; page: HelperJobsPage; status: PublishStatus }
   | { kind: "product"; model: "onDemand"; product: OnDemandProduct; service: Service; status: PublishStatus }
   | { kind: "guide"; model: "marketplace"; guide: SalaryGuide; service: Service; city: City; status: PublishStatus }
   | { kind: "service"; model: BusinessModel; service: Service; status: PublishStatus }
@@ -52,10 +55,15 @@ function serviceForSlug(slug: string): { service: Service; model: BusinessModel 
  *   /hourly-maid/, /hourly-maid/mumbai/                      on-demand
  *   /one-time-cleaning/                                      on-demand product page
  *   /maid-salary/mumbai/                                     salary guide (no /maid-salary/ index yet)
+ *   /jobs/, /hi/jobs/, /mr/jobs/                             helper recruitment (own page file)
  */
 export function resolveRoute(segments: string[], stage: SiteStage = siteStage): ResolvedRoute | null {
   const [serviceSlug, citySlug, localitySlug, ...extra] = segments;
   if (!serviceSlug || extra.length > 0) return null;
+
+  // Helper recruitment pages have their own layout and page file (src/pages/[...helperJobs].astro).
+  const jobs = findHelperJobs(segments);
+  if (jobs) return isHelperJobsBuilt(jobs, stage) ? { kind: "jobs", model: "both", page: jobs, status: jobs.publishStatus } : null;
 
   // /pricing/ shares this route so it is generated only when built for the stage.
   if (serviceSlug === "pricing") {
@@ -109,10 +117,13 @@ export function resolveRoute(segments: string[], stage: SiteStage = siteStage): 
   return page && page.content.model === model && inStageScope(`/${serviceSlug}/${citySlug}/${localitySlug}/`, stage) ? { kind: "locality", model, service, city, page, status: "published" } : null;
 }
 
-/** Params for getStaticPaths in src/pages/[service]/[...rest].astro — the same registry as the sitemap. */
+/**
+ * Params for getStaticPaths in src/pages/[service]/[...rest].astro — the same registry as the sitemap.
+ * Helper recruitment pages are built by src/pages/[...helperJobs].astro (getHelperJobsParams).
+ */
 export function getServiceRouteParams(stage: SiteStage = siteStage): { service: string; rest: string[] }[] {
   return getSiteRoutes(stage)
-    .filter((r) => r.kind !== "home")
+    .filter((r) => r.kind !== "home" && r.kind !== "jobs")
     .map((r) => {
       const [service, ...rest] = r.path.split("/").filter(Boolean);
       // [] is the service hub itself.

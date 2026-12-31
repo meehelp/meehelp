@@ -4,6 +4,11 @@
   "installCommand": "npm ci",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "git": {
+    "deploymentEnabled": {
+      "claude/festive-shannon-9pvs56": false
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",

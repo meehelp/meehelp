@@ -117,6 +117,10 @@ const pricesPublishable = arePricesPublishable();
 const { salaryGuides, salaryFigures } = await import("@/data/salary-guides");
 const { rupees, salaryGuidePath, salaryGuideProblems } = await import("@/lib/content/salary-guides");
 const guideByPath = new Map(salaryGuides.map((g) => [salaryGuidePath(g), g]));
+// Helper recruitment pages may show the Partner app's own amounts (src/data/helper-jobs.ts) — and no other rupee figure.
+const { helperJobsPages, helperFigures } = await import("@/data/helper-jobs");
+const { fillHelperText, helperHreflang, helperRupeeFigures } = await import("@/lib/content/helper-jobs");
+const helperByPath = new Map(helperJobsPages.map((p) => [p.path, p]));
 const ctaUsage = new Map<string, number>();
 
 /** Visible text of an element: scripts/styles removed, and optionally nested [data-model] blocks removed. */
@@ -158,6 +162,51 @@ function checkHeadings(page: string, root: HTMLElement) {
     }
     previous = level;
   }
+}
+
+/** Rules for /jobs/, /hi/jobs/ and /mr/jobs/ (see the header of src/data/helper-jobs.ts). */
+function checkHelperPage(page: string, p: (typeof helperJobsPages)[number], root: HTMLElement, body: HTMLElement, visible: string) {
+  const figures = new Set(helperRupeeFigures.map(rupees));
+  for (const figure of visible.match(guards.priceStringPattern) ?? []) {
+    if (!figures.has(figure.replace(/\s|[.,]+$/g, ""))) error(page, `Rupee figure "${figure}" is not in helperFigures`);
+  }
+  const promise = visible.match(guards.helperPromisePattern);
+  if (promise) error(page, `Income or job promise on a helper page: "${promise[0]}"`);
+
+  // The range, the sum, the charges and the conditions live in one block, and the range nowhere else.
+  const range = `${rupees(helperFigures.monthlyRange.min)}–${rupees(helperFigures.monthlyRange.max)}`;
+  const example = body.querySelector("[data-earnings-example]");
+  const exampleText = example ? visibleText(example) : "";
+  if (!exampleText.includes(range)) error(page, "Earnings example block is missing its range");
+  for (const text of [p.earnings.label, p.earnings.condition, p.earnings.rowMonth, p.earnings.rowCharges, ...p.earnings.notes]) {
+    if (!exampleText.includes(fillHelperText(p.lang, text))) error(page, `Earnings example is missing: "${text.slice(0, 60)}…"`);
+  }
+  if (visible.split(rupees(helperFigures.monthlyRange.max)).length !== 2) error(page, "The earnings range must appear exactly once, inside the example block");
+
+  // No amounts in the title, description or hero; the hero must link to the charges.
+  const headText = `${p.seo.title} ${p.seo.description}`;
+  const hero = body.querySelector(".helper-hero");
+  if (/[₹\d]/.test(headText)) error(page, "Helper page title and description must not contain amounts");
+  if (!hero || /₹/.test(visibleText(hero))) error(page, "Helper page hero must not contain amounts");
+  if (!hero?.querySelector('a[href="#charges"]')) error(page, "Helper page hero must link to the charges");
+  const charges = body.querySelector("#charges");
+  const chargesText = charges ? visibleText(charges) : "";
+  for (const item of p.charges.items) if (!chargesText.includes(fillHelperText(p.lang, item.text))) error(page, `Charge missing from the page: "${item.name}"`);
+  if (charges?.closest("details")) error(page, "Charges must be visible without opening anything");
+
+  // The Partner app only: no customer store links, no customer iOS banner.
+  const stores = root.querySelectorAll('a[href*="play.google.com"], a[href*="apps.apple.com"]').map((a) => a.getAttribute("href") ?? "");
+  if (stores.length === 0) error(page, "Helper page has no MeeHelp Partner download link");
+  for (const s of stores) if (!s.includes("id=com.aletia.mee_help_business&")) error(page, `Helper page links to another app: ${s}`);
+  if (root.querySelector('meta[name="apple-itunes-app"]')) error(page, "Helper page shows the customer app's iOS banner");
+
+  // Language and hreflang: every version lists all versions, itself included, plus x-default.
+  if (root.querySelector("html")?.getAttribute("lang") !== p.htmlLang) error(page, `html lang must be ${p.htmlLang}`);
+  if (root.querySelector('meta[property="og:locale"]')?.getAttribute("content") !== p.ogLocale) error(page, `og:locale must be ${p.ogLocale}`);
+  const found = root.querySelectorAll('link[rel="alternate"][hreflang]').map((l) => `${l.getAttribute("hreflang")} ${l.getAttribute("href")}`);
+  const expected = helperHreflang().map((l) => `${l.hreflang} ${l.href}`);
+  if (found.join("|") !== expected.join("|")) error(page, `hreflang set is wrong: ${found.join(", ")}`);
+  for (const l of helperJobsPages) if (routeByPath.has(l.path) && !body.querySelector(`.helper-lang a[href="${l.path}"]`)) error(page, `Language switch is missing ${l.path}`);
 }
 
 function checkPage(page: string, html: string, expectIndexable: boolean, isNotFound = false) {
@@ -222,6 +271,7 @@ function checkPage(page: string, html: string, expectIndexable: boolean, isNotFo
     }
   }
   if (/"@type":"(AggregateRating|Review)"/.test(html)) error(page, "Review/AggregateRating markup is not allowed");
+  if (/"@type":"JobPosting"/.test(html)) error(page, "JobPosting markup is not allowed: MeeHelp publishes no single vacancies");
   if (page === "/" && !isNotFound) {
     if (!types.includes("Organization")) error(page, "Home page missing Organization schema");
     if (!types.includes("WebSite")) error(page, "Home page missing WebSite schema");
@@ -271,7 +321,10 @@ function checkPage(page: string, html: string, expectIndexable: boolean, isNotFo
   if (stage === "release-review" && body.querySelector(".qr-panel--placeholder, [data-placeholder]")) error(page, "Placeholder element in release-review HTML");
 
   // Unsupported verification / commercial claims (every stage — preview mirrors production rules).
-  for (const { rule, match } of guards.findViolations(visible, wordingRules)) {
+  const helper = helperByPath.get(page);
+  // Helper pages name GST only as "5% GST" on the commission; every other tax wording still fails.
+  const claimText = helper ? visible.replace(guards.helperGstPhrase, "") : visible;
+  for (const { rule, match } of guards.findViolations(claimText, wordingRules)) {
     error(page, `Unsupported claim (${rule.reason}): "${match}"`);
   }
 
@@ -310,7 +363,9 @@ function checkPage(page: string, html: string, expectIndexable: boolean, isNotFo
     if (!body.querySelector("[data-salary-disclosure]")) error(page, "Salary disclosure must be rendered below the table");
     if (stage === "production") for (const problem of salaryGuideProblems(guide)) error(page, `Salary guide cannot be published: ${problem}`);
   }
-  const prices = guide ? [] : (visible.match(guards.priceStringPattern) ?? []);
+  if (helper) checkHelperPage(page, helper, root, body, visible);
+  else if (body.querySelector('a[href*="com.aletia.mee_help_business"]')) error(page, "MeeHelp Partner link on a customer page");
+  const prices = guide || helper ? [] : (visible.match(guards.priceStringPattern) ?? []);
   for (const price of prices) {
     const normalised = price.replace(/\s/g, "");
     if (!allPrices.has(normalised)) error(page, `Price "${price}" is not from src/data/plans.ts`);
