@@ -1077,7 +1077,7 @@ const rawEvidence: RawEvidence[] = [
   },
   {
     id: "hp.no-topup",
-    claim: "In a month without a wallet top-up of 500, 800 or 1,000 rupees, 100 rupees more is taken for each order.",
+    claim: "In a month without a wallet top-up of 500, 800 or 1,000 rupees, 100 rupees more is taken for each order, plus 5% GST on it. It can also apply after the helper cancels an order.",
     proposition: "onDemand",
     sourceRepository: HA,
     sourceFile: "provider.php; lib/utils/app_localization.dart",
