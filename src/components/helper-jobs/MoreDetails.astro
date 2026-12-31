@@ -1,0 +1,15 @@
+---
+/** A labelled section the reader opens for the full explanation. Native <details>: no script, and the text stays in the page. */
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<details class="more">
+  <summary class="more__label">{title}</summary>
+  <div class="more__body">
+    <slot />
+  </div>
+</details>

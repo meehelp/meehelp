@@ -16,7 +16,7 @@ import { getSiteRoutes } from "@/lib/content";
 import { fillHelperText, getHelperJobsParams, helperExample, helperHreflang, helperRupeeFigures } from "@/lib/content/helper-jobs";
 import { resolveRoute } from "@/lib/content/resolve";
 import { rupees } from "@/lib/content/salary-guides";
-import { clinicalClaimFindings, commercialRules, findViolations, helperGstPhrase, helperPromisePattern, priceStringPattern, unsupportedClaimRules, verificationRules } from "@/lib/guards/claims";
+import { clinicalClaimFindings, commercialRules, findViolations, helperGstPhrase, helperOwnHoursPattern, helperPromisePattern, priceStringPattern, unsupportedClaimRules, verificationRules } from "@/lib/guards/claims";
 import { routeMetadata } from "@/lib/seo/route-meta";
 import { webPageSchema } from "@/lib/seo/schema";
 
@@ -64,9 +64,11 @@ test("the range appears only in the example, never in titles, descriptions, head
     for (const s of [p.seo.title, p.seo.description, p.linkText, ...strings(p.hero), p.closing.title, p.closing.text]) {
       assert.doesNotMatch(s, /\{|₹/, `${p.path}: amount in "${s}"`);
     }
-    assert.equal(earnings.notes.length, 5, p.path);
+    // Always next to the figure, never folded: what is taken, and what it depends on.
+    assert.equal(earnings.notes.length, 4, p.path);
+    assert.match(earnings.rowCharges, /\{commission\}% \+ GST/, p.path);
     assert.match(earnings.notes[1]!, /\{perDay\}/, `${p.path}: says two orders a day may not come`);
-    assert.match(earnings.notes[2]!, /\{commission\}.*\{gst\}.*\{extra\}/, p.path);
+    assert.match(earnings.notes[2]!, /\{extra\} \+ GST/, p.path);
   }
 });
 
@@ -76,8 +78,19 @@ test("every charge is listed in every language, with the same amounts", () => {
   for (const p of helperJobsPages) {
     assert.equal(p.charges.items.length, 6, p.path);
     assert.deepEqual(used(p), reference, p.path);
+    // The amount itself is in the always-visible part. Fines have none: the app and the server disagree.
+    const amounts = p.charges.items.map((c) => [...c.amount.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).join());
+    assert.deepEqual(amounts, ["registration", "jacket", "commission", "extra", "", ""], p.path);
+    assert.doesNotMatch(`${p.charges.items[4]!.brief} ${p.charges.items[4]!.text}`, /[₹\d{]/, `${p.path}: no fine amounts`);
   }
   for (const n of [f.registration, f.registrationBoth, f.jacket, f.noTopUpExtraPerOrder]) assert.ok(copy(helperJobsPages[0]!).some((s) => s.includes(rupees(n))), String(n));
+});
+
+test("helpers mark days and shifts: no page says that they choose their own hours", () => {
+  for (const p of helperJobsPages) for (const s of copy(p)) assert.doesNotMatch(s, helperOwnHoursPattern, `${p.path}: ${s}`);
+  const shifts = { en: /shifts/, hi: /शिफ़्ट/, mr: /शिफ्ट/ };
+  for (const p of helperJobsPages) for (const s of [p.seo.description, p.hero.points[1]!.text]) assert.match(s, shifts[p.lang], p.path);
+  for (const bad of ["Choose your own hours", "Flexible hours", "काम के घंटे खुद चुनें", "कामाचे दिवस आणि तास तुम्ही निवडा"]) assert.match(bad, helperOwnHoursPattern);
 });
 
 test("no income promise, unsupported claim or unknown amount in any language", () => {
@@ -99,6 +112,8 @@ test("each page is written in its own language, with its own title and descripti
   for (const p of helperJobsPages) {
     assert.ok(p.seo.title.length <= 65, `${p.path} title ${p.seo.title.length}`);
     assert.ok(p.seo.description.length >= 70 && p.seo.description.length <= 160, `${p.path} description ${p.seo.description.length}`);
+    assert.equal(p.hero.points.length, 3);
+    assert.equal(p.work.tiles.length, 4);
     assert.equal(p.work.items.length, 5);
     assert.equal(p.ways.items.length, 3);
   }

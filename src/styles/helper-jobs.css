@@ -32,6 +32,7 @@
 }
 
 .helper h1 {
+  text-wrap: balance;
   font-size: clamp(1.85rem, 1.4rem + 2.2vw, 3rem);
   line-height: 1.2;
 }
@@ -114,7 +115,7 @@
 /* Hero */
 .helper-hero {
   background: linear-gradient(180deg, var(--brand-tint) 0%, #fff 100%);
-  padding: 1rem 0 1.75rem;
+  padding: 0.85rem 0 1.75rem;
 }
 
 .helper-hero__inner {
@@ -122,44 +123,47 @@
   gap: 1.25rem;
 }
 
-.helper-hero__eyebrow {
+/* Three points with large icons: understood at a glance, short enough for the first screen. */
+.helper-points {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.helper-points li {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.75rem;
-  font-size: 1rem;
+  gap: 0.8rem;
   font-weight: 600;
   line-height: 1.35;
 }
 
-.helper-hero__eyebrow img {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-}
-
-.helper-ticks {
-  list-style: none;
-  margin: 0 0 1.1rem;
-  padding: 0;
-}
-
-.helper-ticks li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  margin-bottom: 0.4rem;
-}
-
-.helper-ticks svg {
+.helper-icon {
   flex: none;
-  margin-top: 0.15em;
-  color: #137a3e;
-  stroke-width: 2.6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--brand-ink);
 }
 
 .helper-hero__charges {
-  margin: 0.85rem 0 0;
+  margin: 0.75rem 0 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  background: var(--peach);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.helper-hero__charges a {
+  color: var(--ink);
 }
 
 .helper-hero__need {
@@ -178,9 +182,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   min-height: 64px;
-  padding: 0.6rem 1.25rem;
+  padding: 0.6rem 0.75rem;
   border-radius: 14px;
   background: var(--brand-ink);
   color: #fff;
@@ -195,7 +199,10 @@
 
 .partner-button__icon {
   flex: none;
-  fill: currentColor;
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  border: 2px solid #fff;
 }
 
 .partner-button__text {
@@ -302,7 +309,7 @@
   border-top: 2px solid var(--ink);
 }
 
-.earn__notes ul {
+.earn__notes {
   margin: 0;
   padding-left: 1.25rem;
 }
@@ -311,93 +318,156 @@
   margin-bottom: 0.5rem;
 }
 
-/* Kinds of work and ways of working */
-.work-list,
-.way-cards {
+/* Kinds of work: large icons first */
+.work-tiles {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
 }
 
-.work-list li {
+.work-tiles li {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.6rem;
+  border-radius: var(--radius);
+  background: #fff;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.work-tiles svg {
+  color: var(--brand-ink);
+}
+
+/* Pictures of people are for wider screens; phones do not download this one. */
+.helper-work__image {
+  display: none;
+}
+
+.work-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
   gap: 0.9rem;
 }
 
-.work-list p,
-.way-cards p {
+.work-list p {
   margin: 0;
 }
 
-.work-list__icon {
+/* Labelled sections that open for the full explanation */
+.more {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.more__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.more__label::-webkit-details-marker {
+  display: none;
+}
+
+.more__label::after {
+  content: "+";
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 2rem;
+  height: 2rem;
   border-radius: 999px;
-  background: #fff;
-  color: var(--brand-ink);
-}
-
-.work-list__note {
-  font-weight: 600;
-}
-
-.helper-work__image {
-  width: min(100%, 20rem);
-  margin: 1.5rem auto 0;
-}
-
-.way-cards li {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.1rem;
-}
-
-.way-cards .work-list__icon {
   background: var(--brand-tint);
-  margin-bottom: 0.6rem;
+  color: var(--brand-ink);
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
-/* Steps */
+.more[open] > .more__label::after {
+  content: "–";
+}
+
+.more__body {
+  padding: 0.25rem 1rem 1rem;
+}
+
+.more__body p:last-child {
+  margin-bottom: 0;
+}
+
+.more-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.more-list .more {
+  margin-top: 0;
+}
+
+/* Steps: number, icon, a few words */
 .helper-steps {
   list-style: none;
   counter-reset: step;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
+  gap: 0.7rem;
 }
 
 .helper-steps li {
   counter-increment: step;
-  position: relative;
-  padding-left: 3.4rem;
-  min-height: 2.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .helper-steps li::before {
   content: counter(step);
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
+  flex: none;
+  width: 1.1rem;
+  font-size: 1.35rem;
   font-weight: 700;
 }
 
-.helper-steps p {
+.helper-steps .helper-icon {
+  background: var(--brand-tint);
+  border-color: transparent;
+}
+
+.step-details {
   margin: 0;
+  padding-left: 1.4rem;
+}
+
+.step-details li {
+  margin-bottom: 0.6rem;
+}
+
+/* On phones the button at the bottom of the screen is already there. */
+.helper-steps__button,
+.helper-closing__button {
+  display: none;
 }
 
 /* Charges */
@@ -414,62 +484,24 @@
 }
 
 .charge-list dt {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.1rem 1rem;
-  font-weight: 700;
-  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .charge-list dd {
-  margin: 0.25rem 0 0;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.charge-list .charge-list__amount {
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 
 .helper-strong-note {
   margin: 1.1rem 0 0;
   max-width: 48rem;
   font-weight: 600;
-}
-
-/* Questions */
-.helper .faq__question h3 {
-  font-size: 1.15rem;
-}
-
-.helper .faq__answer {
-  color: var(--ink);
-}
-
-/* Which app */
-.which-app {
-  display: grid;
-  gap: 1rem;
-}
-
-.which-app__card {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.1rem;
-}
-
-.which-app__card--helper {
-  border: 2px solid var(--brand);
-}
-
-.which-app__card img {
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
-  flex: none;
-}
-
-.which-app__card p {
-  margin: 0 0 0.35rem;
 }
 
 .helper-languages {
@@ -486,7 +518,7 @@
 }
 
 /* The download button follows the reader on phones once the hero is gone. No script:
-   it sticks only while .helper-body is on screen. */
+   it sticks only while .helper-body is on screen, so there is one button at a time. */
 .helper-sticky {
   position: sticky;
   bottom: 0;
@@ -552,14 +584,19 @@
   }
 
   .charge-list,
-  .helper-steps,
-  .which-app {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem 2rem;
+  .helper-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem 1.5rem;
   }
 
-  .way-cards {
-    grid-template-columns: repeat(3, 1fr);
+  .helper-steps__button,
+  .helper-closing__button {
+    display: block;
+    margin-top: 1.5rem;
+  }
+
+  .more {
+    max-width: 48rem;
   }
 }
 
@@ -589,12 +626,17 @@
 
   .helper-work {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1.6fr 1fr;
     gap: 3rem;
     align-items: center;
   }
 
   .helper-work__image {
+    display: block;
     width: 100%;
+  }
+
+  .work-tiles {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

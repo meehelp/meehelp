@@ -3,11 +3,13 @@
  * The one call to action on helper pages: MeeHelp Partner on Google Play.
  * A plain link. `placement` becomes the Play install-referrer campaign
  * (jobs_en_hero, jobs_hi_sticky …) and the analytics placement.
+ * The app's own icon is on the button, so it can be recognised in Google Play
+ * without reading.
  */
+import partnerIcon from "@/assets/helper-jobs/meehelp-partner-icon.webp";
 import { partnerStoreUrl } from "@/data/app-links";
 import type { HelperJobsPage } from "@/data/helper-jobs";
 import { analyticsEvents } from "@/lib/analytics/config";
-import Icon from "@/components/content/Icon.astro";
 
 interface Props {
   page: HelperJobsPage;
@@ -25,7 +27,7 @@ const campaign = `jobs_${page.lang}_${placement}`;
   data-platform="android"
   data-placement={campaign}
 >
-  <Icon name="play" size={28} class="partner-button__icon" />
+  <img class="partner-button__icon" src={partnerIcon.src} width={partnerIcon.width} height={partnerIcon.height} alt="" />
   <span class="partner-button__text">
     <span class="partner-button__main">{page.ui.download}</span>
     <span class="partner-button__small">{page.ui.downloadSmall}</span>

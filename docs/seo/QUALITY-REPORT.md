@@ -139,9 +139,9 @@ city pages: city-page similarity is essentially unchanged, and near-duplicate ci
 | `/hourly-patient-care/` | onDemand | 1052 | 11 | 0 | — | — | 0.36 (low) | yes | 14 | **READY** |
 | `/one-time-cleaning/` | onDemand | 1089 | 15 | 0 | — | — | — | yes | 11 | **READY** |
 | `/maid-salary/mumbai/` | marketplace | 1548 | 3 | 0 | — | — | — | yes | 4 | **READY** |
-| `/jobs/` | both | 1029 | 17 | 0 | — | — | — | yes | 3 | **REVIEW** |
-| `/hi/jobs/` | both | 1080 | 17 | 0 | — | — | — | yes | 3 | **REVIEW** |
-| `/mr/jobs/` | both | 833 | 17 | 0 | — | — | — | yes | 3 | **REVIEW** |
+| `/jobs/` | both | 1200 | 17 | 0 | — | — | — | yes | 3 | **REVIEW** |
+| `/hi/jobs/` | both | 1280 | 17 | 0 | — | — | — | yes | 3 | **REVIEW** |
+| `/mr/jobs/` | both | 991 | 17 | 0 | — | — | — | yes | 3 | **REVIEW** |
 
 ## City pages
 

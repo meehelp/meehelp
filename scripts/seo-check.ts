@@ -170,12 +170,16 @@ function checkHelperPage(page: string, p: (typeof helperJobsPages)[number], root
   for (const figure of visible.match(guards.priceStringPattern) ?? []) {
     if (!figures.has(figure.replace(/\s|[.,]+$/g, ""))) error(page, `Rupee figure "${figure}" is not in helperFigures`);
   }
+  const ownHours = visible.match(guards.helperOwnHoursPattern) ?? `${p.seo.title} ${p.seo.description}`.match(guards.helperOwnHoursPattern);
+  if (ownHours) error(page, `Helpers mark days and shifts, they do not set their own hours: "${ownHours[0]}"`);
   const promise = visible.match(guards.helperPromisePattern);
   if (promise) error(page, `Income or job promise on a helper page: "${promise[0]}"`);
 
   // The range, the sum, the charges and the conditions live in one block, and the range nowhere else.
   const range = `${rupees(helperFigures.monthlyRange.min)}–${rupees(helperFigures.monthlyRange.max)}`;
   const example = body.querySelector("[data-earnings-example]");
+  // Folded text does not count: the sum, the charges and the conditions must be readable at once.
+  example?.querySelectorAll("details").forEach((d) => d.remove());
   const exampleText = example ? visibleText(example) : "";
   if (!exampleText.includes(range)) error(page, "Earnings example block is missing its range");
   for (const text of [p.earnings.label, p.earnings.condition, p.earnings.rowMonth, p.earnings.rowCharges, ...p.earnings.notes]) {
@@ -190,9 +194,15 @@ function checkHelperPage(page: string, p: (typeof helperJobsPages)[number], root
   if (!hero || /₹/.test(visibleText(hero))) error(page, "Helper page hero must not contain amounts");
   if (!hero?.querySelector('a[href="#charges"]')) error(page, "Helper page hero must link to the charges");
   const charges = body.querySelector("#charges");
+  const start = body.querySelector("#start");
   const chargesText = charges ? visibleText(charges) : "";
-  for (const item of p.charges.items) if (!chargesText.includes(fillHelperText(p.lang, item.text))) error(page, `Charge missing from the page: "${item.name}"`);
-  if (charges?.closest("details")) error(page, "Charges must be visible without opening anything");
+  for (const item of p.charges.items) if (!chargesText.includes(fillHelperText(p.lang, item.text))) error(page, `Charge explanation missing from the page: "${item.name}"`);
+  const list = charges?.querySelector(".charge-list");
+  const listText = list ? visibleText(list) : "";
+  if (!list || list.closest("details")) error(page, "Charges must be visible without opening anything");
+  for (const item of p.charges.items)
+    for (const text of [item.name, item.amount, item.brief]) if (!listText.includes(fillHelperText(p.lang, text))) error(page, `Charge not visible: "${text}"`);
+  if (charges && start && charges.range[0] > start.range[0]) error(page, "Charges must come before the sign-up steps");
 
   // The Partner app only: no customer store links, no customer iOS banner.
   const stores = root.querySelectorAll('a[href*="play.google.com"], a[href*="apps.apple.com"]').map((a) => a.getAttribute("href") ?? "");

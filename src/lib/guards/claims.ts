@@ -283,5 +283,13 @@ export const salaryGuideClaimPattern =
 export const helperPromisePattern =
   /\bguarantee(?:d|s)?\b|\bassured\b|\b(?:fixed|average|typical|minimum|usual) (?:monthly )?(?:income|earnings?|pay)\b|\bearn up to\b|\bdaily work\b|\bvacanc(?:y|ies)\b|\bhiring now\b|\bimmediate joining\b|गारंटी|गॅरंटी|हमखास|पक्की (?:कमाई|नौकरी)|खात्रीशीर|औसत|सरासरी/i;
 
-/** GST may be named on helper pages only as the rate on the commission. */
-export const helperGstPhrase = /\b5% GST\b/g;
+/**
+ * GST may be named on helper pages only as part of what the app takes from the
+ * helper: "5% GST" on the commission, "15% + GST" and the "+ GST" after the
+ * extra charge for an order.
+ */
+export const helperGstPhrase = /\b5% GST\b|(?<=15%|\u20b9100) \+ GST\b/g;
+
+/** Helpers mark days and shifts; they do not set their own hours. English, Hindi, Marathi. */
+export const helperOwnHoursPattern =
+  /\b(?:choose|set|pick|decide) your (?:own )?(?:hours|timings?|working hours)\b|\bflexible (?:hours|timings?|work)\b|\bwork (?:whenever|any ?time) you (?:want|like)\b|घंटे (?:आप )?(?:खुद|अपनी मर्ज़ी)|जब (?:चाहें|मन हो) (?:तब )?काम|तास तुम्ही(?:च)? (?:निवडा|ठरवा)|हवे तेव्हा काम/i;

@@ -2,13 +2,13 @@
 /**
  * Helper recruitment page body. All copy comes from src/data/helper-jobs.ts.
  * The earnings example is ONE block (data-earnings-example): the range, the sum,
- * the charges taken from it and the conditions are never shown apart.
+ * the charges taken from it and the conditions are never shown apart, and none of
+ * them is folded away. Every charge and its amount is visible too. Only the longer
+ * explanations sit in labelled expandable sections.
  */
 import cooks from "@/assets/helper-jobs/helper-cooks.webp";
 import childcare from "@/assets/helper-jobs/helper-childcare.webp";
-import partnerIcon from "@/assets/helper-jobs/meehelp-partner-icon.webp";
 import type { HelperJobsPage } from "@/data/helper-jobs";
-import Icon from "@/components/content/Icon.astro";
 import Breadcrumbs from "@/components/layout/Breadcrumbs.astro";
 import JsonLd from "@/components/seo/JsonLd.astro";
 import { fillHelperText, getBuiltHelperJobs, helperExample as ex } from "@/lib/content/helper-jobs";
@@ -16,6 +16,7 @@ import { rupees } from "@/lib/content/salary-guides";
 import { helperEvidence as ev, helperFigures as f } from "@/data/helper-jobs";
 import { webPageSchema } from "@/lib/seo/schema";
 import JobIcon from "./JobIcon.astro";
+import MoreDetails from "./MoreDetails.astro";
 import PartnerButton from "./PartnerButton.astro";
 
 interface Props {
@@ -24,7 +25,7 @@ interface Props {
 
 const { page } = Astro.props;
 const t = (text: string) => fillHelperText(page.lang, text);
-const { hero, earnings, work, ways, start, charges, faqs, apps, closing, ui } = page;
+const { hero, earnings, work, start, charges, ways, faqs, apps, closing, ui } = page;
 const lastPoint = hero.points.length - 1;
 const otherLanguages = getBuiltHelperJobs().filter((p) => p.lang !== page.lang);
 ---
@@ -34,19 +35,16 @@ const otherLanguages = getBuiltHelperJobs().filter((p) => p.lang !== page.lang);
 <section class="helper-hero" data-evidence={ev.hero.join(",")}>
   <div class="container helper-hero__inner">
     <div class="helper-hero__copy">
-      <p class="helper-hero__eyebrow">
-        <img src={partnerIcon.src} width={partnerIcon.width} height={partnerIcon.height} alt={ui.iconAlt} />
-        <span>{hero.eyebrow}</span>
-      </p>
       <h1>{hero.headline}</h1>
-      <ul class="helper-ticks">
+      <ul class="helper-points">
         {
           hero.points.map((point, i) => (
             <li>
-              <Icon name="check" size={24} />
+              <span class="helper-icon">
+                <JobIcon name={point.icon} size={40} />
+              </span>
               <span>
-                {i === lastPoint ? `${point} ` : point}
-                {i === lastPoint ? <a href="#earn">{hero.exampleLink}</a> : null}
+                {point.text} {i === lastPoint ? <a href="#earn">{hero.exampleLink}</a> : null}
               </span>
             </li>
           ))
@@ -63,6 +61,39 @@ const otherLanguages = getBuiltHelperJobs().filter((p) => p.lang !== page.lang);
 </section>
 
 <div class="helper-body">
+  <section id="work" class="helper-section helper-section--tint" aria-labelledby="work-heading" data-evidence={ev.work.join(",")}>
+    <div class="container helper-work">
+      <div>
+        <h2 id="work-heading">{work.title}</h2>
+        <ul class="work-tiles">
+          {
+            work.tiles.map((w) => (
+              <li>
+                <JobIcon name={w.icon} size={60} />
+                <span>{w.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <MoreDetails title={work.moreTitle}>
+          <ul class="work-list">
+            {
+              work.items.map((w) => (
+                <li>
+                  <h3>{w.title}</h3>
+                  <p>
+                    {w.text} {w.note ? <strong>{w.note}</strong> : null}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </MoreDetails>
+      </div>
+      <img class="helper-work__image" src={childcare.src} width={childcare.width} height={childcare.height} alt={work.imageAlt} loading="lazy" decoding="async" />
+    </div>
+  </section>
+
   <section id="earn" class="helper-section" aria-labelledby="earn-heading" data-earnings-example data-evidence={ev.earnings.join(",")}>
     <div class="container">
       <h2 id="earn-heading">{earnings.title}</h2>
@@ -87,7 +118,7 @@ const otherLanguages = getBuiltHelperJobs().filter((p) => p.lang !== page.lang);
                 <td>{rupees(ex.threeHour.gross)}</td>
               </tr>
               <tr>
-                <th scope="row">{earnings.rowCharges}</th>
+                <th scope="row">{t(earnings.rowCharges)}</th>
                 <td>− {rupees(ex.twoHour.charges)}</td>
                 <td>− {rupees(ex.threeHour.charges)}</td>
               </tr>
@@ -99,75 +130,11 @@ const otherLanguages = getBuiltHelperJobs().filter((p) => p.lang !== page.lang);
             </tbody>
           </table>
         </div>
-        <div class="earn__notes">
-          <h3>{earnings.notesTitle}</h3>
-          <ul>{earnings.notes.map((n) => <li>{t(n)}</li>)}</ul>
+        <div>
+          <ul class="earn__notes">{earnings.notes.map((n) => <li>{t(n)}</li>)}</ul>
+          <MoreDetails title={earnings.moreTitle}>{earnings.more.map((n) => <p>{t(n)}</p>)}</MoreDetails>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="work" class="helper-section helper-section--tint" aria-labelledby="work-heading" data-evidence={ev.work.join(",")}>
-    <div class="container helper-work">
-      <div>
-        <h2 id="work-heading">{work.title}</h2>
-        <p class="helper-intro">{work.intro}</p>
-        <ul class="work-list">
-          {
-            work.items.map((w) => (
-              <li>
-                <span class="work-list__icon">
-                  <JobIcon name={w.icon} />
-                </span>
-                <div>
-                  <h3>{w.title}</h3>
-                  <p>{w.text}</p>
-                  {w.note ? <p class="work-list__note">{w.note}</p> : null}
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <img class="helper-work__image" src={childcare.src} width={childcare.width} height={childcare.height} alt={work.imageAlt} loading="lazy" decoding="async" />
-    </div>
-  </section>
-
-  <section id="ways" class="helper-section" aria-labelledby="ways-heading" data-evidence={ev.ways.join(",")}>
-    <div class="container">
-      <h2 id="ways-heading">{ways.title}</h2>
-      <ul class="way-cards">
-        {
-          ways.items.map((w) => (
-            <li>
-              <span class="work-list__icon">
-                <JobIcon name={w.icon} />
-              </span>
-              <h3>{w.title}</h3>
-              <p>{w.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="helper-note">{ways.note}</p>
-    </div>
-  </section>
-
-  <section id="start" class="helper-section helper-section--tint" aria-labelledby="start-heading" data-evidence={ev.start.join(",")}>
-    <div class="container">
-      <h2 id="start-heading">{start.title}</h2>
-      <ol class="helper-steps">
-        {
-          start.steps.map((s) => (
-            <li>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="helper-note">{start.after}</p>
-      <PartnerButton page={page} placement="steps" />
     </div>
   </section>
 
@@ -179,57 +146,92 @@ const otherLanguages = getBuiltHelperJobs().filter((p) => p.lang !== page.lang);
         {
           charges.items.map((c) => (
             <div>
-              <dt>
-                <span class="charge-list__name">{c.name}</span>
-                <span class="charge-list__amount">{t(c.amount)}</span>
-              </dt>
-              <dd>{t(c.text)}</dd>
+              <dt>{c.name}</dt>
+              <dd class="charge-list__amount">{t(c.amount)}</dd>
+              <dd>{t(c.brief)}</dd>
             </div>
           ))
         }
       </dl>
       <p class="helper-strong-note">{charges.after}</p>
+      <MoreDetails title={charges.moreTitle}>
+        {
+          charges.items.map((c) => (
+            <p>
+              <strong>{c.name}:</strong> {t(c.text)}
+            </p>
+          ))
+        }
+        <p>{charges.checked}</p>
+      </MoreDetails>
     </div>
   </section>
 
-  <section id="questions" class="helper-section" aria-labelledby="questions-heading" data-evidence={ev.faqs.join(",")}>
+  <section id="start" class="helper-section" aria-labelledby="start-heading" data-evidence={ev.start.join(",")}>
     <div class="container">
-      <h2 id="questions-heading">{faqs.title}</h2>
-      <div class="faq">
+      <h2 id="start-heading">{start.title}</h2>
+      <ol class="helper-steps">
         {
-          faqs.items.map((q) => (
-            <details class="faq__item">
-              <summary class="faq__question">
-                <h3>{q.question}</h3>
-              </summary>
-              <div class="faq__answer">
-                <p>{t(q.answer)}</p>
-              </div>
-            </details>
+          start.steps.map((s) => (
+            <li>
+              <span class="helper-icon">
+                <JobIcon name={s.icon} size={34} />
+              </span>
+              <span>{s.title}</span>
+            </li>
           ))
         }
+      </ol>
+      <p class="helper-note">{start.after}</p>
+      <MoreDetails title={start.moreTitle}>
+        <ol class="step-details">
+          {
+            start.steps.map((s) => (
+              <li>
+                <strong>{s.title}.</strong> {s.text}
+              </li>
+            ))
+          }
+        </ol>
+      </MoreDetails>
+      <div class="helper-steps__button">
+        <PartnerButton page={page} placement="steps" />
       </div>
     </div>
   </section>
 
-  <section id="which-app" class="helper-section helper-section--tint" aria-labelledby="which-app-heading">
+  <section id="questions" class="helper-section helper-section--tint" aria-labelledby="questions-heading" data-evidence={[...ev.faqs, ...ev.ways].join(",")}>
     <div class="container">
-      <h2 id="which-app-heading">{apps.title}</h2>
-      <div class="which-app">
-        <div class="which-app__card which-app__card--helper">
-          <img src={partnerIcon.src} width={partnerIcon.width} height={partnerIcon.height} alt="" loading="lazy" />
-          <div>
-            <h3>{apps.helper.title}</h3>
-            <p>{apps.helper.text}</p>
-          </div>
-        </div>
-        <div class="which-app__card">
-          <div>
-            <h3>{apps.family.title}</h3>
-            <p>{apps.family.text}</p>
-            <p><a href="/">{apps.family.link}</a></p>
-          </div>
-        </div>
+      <h2 id="questions-heading">{faqs.title}</h2>
+      <div class="more-list">
+        <MoreDetails title={ways.title}>
+          <ul class="work-list">
+            {
+              ways.items.map((w) => (
+                <li>
+                  <h3>{w.title}</h3>
+                  <p>{w.text}</p>
+                </li>
+              ))
+            }
+          </ul>
+          <p>{ways.note}</p>
+        </MoreDetails>
+        {
+          faqs.items.map((q) => (
+            <MoreDetails title={q.question}>
+              <p>{t(q.answer)}</p>
+            </MoreDetails>
+          ))
+        }
+        <MoreDetails title={apps.title}>
+          <p>
+            <strong>{apps.helper.title}:</strong> {apps.helper.text}
+          </p>
+          <p>
+            <strong>{apps.family.title}:</strong> {apps.family.text} <a href="/">{apps.family.link}</a>
+          </p>
+        </MoreDetails>
       </div>
       {
         otherLanguages.length > 0 ? (
@@ -242,17 +244,19 @@ const otherLanguages = getBuiltHelperJobs().filter((p) => p.lang !== page.lang);
     </div>
   </section>
 
+  <section class="helper-closing" aria-labelledby="closing-heading">
+    <div class="container">
+      <h2 id="closing-heading">{closing.title}</h2>
+      <p>{closing.text}</p>
+      <div class="helper-closing__button">
+        <PartnerButton page={page} placement="closing" />
+      </div>
+    </div>
+  </section>
+
   <div class="helper-sticky">
     <PartnerButton page={page} placement="sticky" />
   </div>
 </div>
-
-<section class="helper-closing" aria-labelledby="closing-heading">
-  <div class="container">
-    <h2 id="closing-heading">{closing.title}</h2>
-    <p>{closing.text}</p>
-    <PartnerButton page={page} placement="closing" />
-  </div>
-</section>
 
 <Breadcrumbs items={[{ name: "MeeHelp", path: "/" }, { name: page.breadcrumb, path: page.path }]} />

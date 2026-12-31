@@ -15,7 +15,14 @@ They exist only in development and preview builds, which are `noindex`.
 - Amounts live only in `helperFigures`. Update them there, together with `checkedOn` and the date in the copy.
 - The monthly example, its sum, the charges and the conditions stay in one block. The range appears nowhere else.
 - Never call the example typical, average, assured or guaranteed. Never add it to a title, description or ad line.
-- No amount in the hero. The hero links to the full list of charges, which is always visible.
+- No amount in the hero. The hero says that charges apply and links to the list of charges.
+- Every charge, with its amount, is visible without opening anything and comes before the sign-up steps. Only the
+  longer explanation of each charge is folded.
+- Next to the monthly figure, always visible: the sum, the app charges, the extra charge without a wallet top-up, and
+  the "it depends on your area, days and shifts" line. A folded section does not count.
+- Never say that helpers choose their own hours. They mark the **days and shifts** they can work, a marked shift does
+  not promise an order, and they must be on time for an order they have.
+- No amounts for fines or cancelling. The app and the server disagree; see the open points in the approval pack.
 - No `JobPosting` markup: there is no single vacancy, employer or closing date.
 - Only MeeHelp Partner links in the calls to action. Customer pages must not link to MeeHelp Partner.
 - Each language is written for its readers. When a fact changes, change all three.
@@ -23,15 +30,22 @@ They exist only in development and preview builds, which are `noindex`.
 `npm run seo:preview` and `tests/unit/helper-jobs.test.ts` enforce these. Evidence: `hp.*` and `biz.helper-*` in
 [CONTENT-EVIDENCE.md](CONTENT-EVIDENCE.md).
 
+## Page design
+
+Written for people with little practice on the internet and small phones: large icons, short sentences, one button at a
+time. The first phone screen holds five things: work near home, days and shifts, pay for each order, the download
+button and the charges line. Longer text sits in labelled sections (native `<details>`, no script), so it stays in the
+page for readers and search engines. About half of the words are visible before anything is opened.
+
 ## Keyword map
 
 These are intent targets. No search volume is claimed.
 
 | Page | Main phrase | Supporting phrases | Where it is used |
 | --- | --- | --- | --- |
-| `/jobs/` | maid jobs near me | domestic helper jobs; cook jobs near me; babysitter jobs near me; caretaker jobs; part time maid jobs; full time maid jobs; MeeHelp Partner app; how can I get maid work near my house | Title, H1, kinds of work, ways to work, first question |
-| `/hi/jobs/` | घर के पास काम चाहिए | मेड की नौकरी; खाना बनाने का काम कैसे मिले; घरों की साफ़-सफ़ाई का काम कैसे मिले; बच्चे संभालने का काम; बुज़ुर्गों की देखभाल का काम; मरीज़ की देखभाल का काम; पार्ट टाइम घर का काम; घरेलू नौकरी के लिए मोबाइल नंबर चाहिए; इसमें सैलरी कितनी है | Title, H1, kinds of work, questions 1, 2 and 4 |
-| `/mr/jobs/` | घरकाम कसे मिळेल | घरकाम पाहिजे; स्वयंपाकाचे काम कसे मिळवावे; घर साफसफाईचे काम; धुणी भांडी काम; मुले सांभाळण्याचे काम; रुग्णाची देखभाल काम; पार्ट टाइम घरकाम | Title, H1, kinds of work, questions 1 and 3 |
+| `/jobs/` | maid jobs near me | domestic helper jobs; cook jobs near me; babysitter jobs near me; caretaker jobs; part time maid jobs; full time maid jobs; MeeHelp Partner app; how can I get maid work near my house | Title, H1, kinds of work, questions 1 and 2 |
+| `/hi/jobs/` | घर के पास काम चाहिए | मेड की नौकरी; खाना बनाने का काम कैसे मिले; घरों की साफ़-सफ़ाई का काम कैसे मिले; बच्चे संभालने का काम; बुज़ुर्गों की देखभाल का काम; मरीज़ की देखभाल का काम; पार्ट टाइम घर का काम; घरेलू नौकरी के लिए मोबाइल नंबर चाहिए; इसमें सैलरी कितनी है | Title, H1, kinds of work, questions 1, 2, 3 and 5 |
+| `/mr/jobs/` | घरकाम कसे मिळेल | घरकाम पाहिजे; स्वयंपाकाचे काम कसे मिळवावे; घर साफसफाईचे काम; धुणी भांडी काम; मुले सांभाळण्याचे काम; रुग्णाची देखभाल काम; पार्ट टाइम घरकाम | Title, H1, kinds of work, questions 1, 2 and 4 |
 
 People searching to **hire** a helper belong on the customer pages. These pages never target "maid near me" or "hire a cook".
 
@@ -42,7 +56,7 @@ People searching to **hire** a helper belong on the customer pages. These pages 
 - `<html lang>` en-IN, hi-IN, mr-IN and matching `og:locale`.
 - Structured data: `WebPage` (with `inLanguage`) and `BreadcrumbList`.
 - No customer App Store banner. No client JavaScript of our own.
-- First visit is about 85–90 KB in total, images included.
+- First visit is about 55–62 KB in total, images included.
 
 ## Measurement
 

@@ -1423,14 +1423,15 @@
     },
     {
       "id": "hp.availability",
-      "claim": "A helper marks the days they are available and picks morning, afternoon or evening for order work.",
+      "claim": "For order work a helper marks dates and picks shifts: morning (7 AM to 1 PM), afternoon (1 to 6 PM), evening (6 to 10 PM) or the full day. The server uses the marked date and shift when it looks for helpers for a scheduled order.",
       "proposition": "onDemand",
       "sourceRepository": "MeeHelp_Helper_App",
-      "sourceFile": "lib/screens/setting/availability/availability_screen.dart",
+      "sourceFile": "lib/screens/setting/availability/availability_screen.dart; lib/screens/home/api/home_api.dart; customer.php",
       "confidence": "high",
       "publicSafe": true,
       "requiresBusinessApproval": true,
       "usedOnSite": true,
+      "note": "Not the same as choosing one's own hours: a helper must be on time for an order they have, and the app can fine a helper who does not take an order given to them (hp.fines). The pages say that marking a shift does not promise an order.",
       "sourceType": "codeEvidence",
       "productFacts": []
     },

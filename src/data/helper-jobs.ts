@@ -12,7 +12,12 @@
  *     and never in a title, description or heading outside that block.
  *   - The example is never called usual, typical, average, fixed or guaranteed.
  *   - No amounts in the hero, title or description. The hero says that charges
- *     apply and links to the full list (#charges), which is always visible.
+ *     apply and links to the list (#charges). Every charge, with its amount, is
+ *     visible there without opening anything; longer explanations may be folded.
+ *   - Never say that helpers choose their own hours. They mark the days and
+ *     shifts they can work, and must be on time for an order they have.
+ *   - No amounts for fines: the app and the server disagree today.
+ *   - Short sentences and large icons first, details in labelled sections.
  *   - No vacancies, employers, joining dates or JobPosting markup.
  *   - Each language is written for its readers. They are not word-for-word
  *     translations, so change all three when a fact changes.
@@ -53,8 +58,12 @@ export const helperEvidence = {
   faqs: ["hp.distance", "hp.availability", "hp.signup", "hp.play-listing"],
 } as const;
 
+export type HelperIcon =
+  | "maid" | "cook" | "nanny" | "patient"
+  | "pin" | "calendar" | "rupee"
+  | "download" | "language" | "mobile" | "card" | "bag" | "read";
+
 export interface HelperCard {
-  icon: "maid" | "cook" | "nanny" | "elder" | "patient" | "clock" | "home" | "bag";
   title: string;
   text: string;
   note?: string;
@@ -63,6 +72,8 @@ export interface HelperCard {
 export interface HelperCharge {
   name: string;
   amount: string;
+  /** A few words next to the amount. */
+  brief: string;
   text: string;
 }
 
@@ -92,14 +103,12 @@ export interface HelperJobsPage {
     familyLink: string;
     downloadSmall: string;
     download: string;
-    stickyLabel: string;
-    iconAlt: string;
     privacy: string;
   };
   hero: {
-    eyebrow: string;
     headline: string;
-    points: string[];
+    /** Three short points with large icons. The last one links to the example. */
+    points: { icon: HelperIcon; text: string }[];
     exampleLink: string;
     requirement: string;
     chargesNote: string;
@@ -116,14 +125,18 @@ export interface HelperJobsPage {
     rowMonth: string;
     rowCharges: string;
     rowLeft: string;
-    notesTitle: string;
-    /** Conditions that must stay with the figure. */
+    /** Conditions that must stay with the figure, always visible. */
     notes: string[];
+    moreTitle: string;
+    more: string[];
   };
-  work: { title: string; intro: string; items: HelperCard[]; imageAlt: string };
+  /** `tiles` are always visible; `items` explain each job inside an expandable section. */
+  work: { title: string; tiles: { icon: HelperIcon; label: string }[]; moreTitle: string; items: HelperCard[]; imageAlt: string };
+  start: { title: string; steps: { icon: HelperIcon; title: string; text: string }[]; moreTitle: string; after: string };
+  /** Name, amount and `brief` are always visible; `text` is the full explanation inside an expandable section. */
+  charges: { title: string; intro: string; items: HelperCharge[]; after: string; moreTitle: string; checked: string };
+  /** Expandable questions: ways of working first, then the questions, then the two apps. */
   ways: { title: string; items: HelperCard[]; note: string };
-  start: { title: string; steps: { title: string; text: string }[]; after: string };
-  charges: { title: string; intro: string; items: HelperCharge[]; after: string };
   faqs: { title: string; items: { question: string; answer: string }[] };
   apps: { title: string; helper: { title: string; text: string }; family: { title: string; text: string; link: string } };
   closing: { title: string; text: string };
@@ -141,7 +154,7 @@ const en: HelperJobsPage = {
   seo: {
     title: "Maid, Cook and Care Work Near You | MeeHelp Partner App",
     description:
-      "Look for cleaning, cooking, babysitting and care work near your home. Choose your own hours in the MeeHelp Partner app. Registration and work charges apply.",
+      "Find cleaning, cooking, babysitting and care work near your home. Mark the days and shifts you can work in MeeHelp Partner. Registration and work charges apply.",
   },
   linkText: "Find work",
   breadcrumb: "Find work",
@@ -154,14 +167,15 @@ const en: HelperJobsPage = {
     familyLink: "Go to the page for families",
     downloadSmall: "MeeHelp Partner on Google Play",
     download: "Download the app",
-    stickyLabel: "Get the MeeHelp Partner app",
-    iconAlt: "MeeHelp Partner app icon: a blue M on black with the word Partner",
     privacy: "Privacy Policy",
   },
   hero: {
-    eyebrow: "MeeHelp Partner: the app for helpers",
     headline: "Find maid, cook and care work near your home",
-    points: ["Choose the days and hours you can work", "Earn from every order you finish."],
+    points: [
+      { icon: "pin", text: "See work near your area" },
+      { icon: "calendar", text: "Mark the days and shifts you can work" },
+      { icon: "rupee", text: "Get paid for each order you finish." },
+    ],
     exampleLink: "See an example",
     requirement: "You need an Android phone and must be 18 or older.",
     chargesNote: "Registration and work charges apply.",
@@ -176,68 +190,81 @@ const en: HelperJobsPage = {
     columns: ["Your orders", "2-hour orders", "3-hour orders"],
     rowPay: "Pay for one order",
     rowMonth: "{perDay} orders × {days} days = {orders} orders",
-    rowCharges: "App charges",
+    rowCharges: "App charges ({commission}% + GST)",
     rowLeft: "Left after app charges",
-    notesTitle: "Please read this with the example",
     notes: [
-      "This only shows how the sum works. It is not a promise, and it is not what helpers usually earn.",
-      "What you earn depends on how many orders there are in your area, which ones you take and how many days you work. You may not get {perDay} orders every day.",
-      "The app charges above are {commission}% commission and {gst}% GST on that commission. If you have not topped up your app wallet that month, {extra} more is taken for each order, with {gst}% GST on it.",
-      "Registration, the work jacket and your travel are not taken out of these figures.",
+      "This is not a promise, and it is not what helpers usually earn.",
+      "It depends on your area and on the days and shifts you can work. You may not get {perDay} orders every day.",
+      "If you don't top up your app wallet that month, {extra} + GST more is taken for each order.",
+      "Registration, the work jacket and your travel are not taken out here.",
+    ],
+    moreTitle: "How we worked this out",
+    more: [
+      "The app charges are {commission}% commission and {gst}% GST on that commission. They come out of your app wallet.",
+      "What you earn depends on how many orders there are in your area, which ones you take and how many days you work.",
       "These rates are from the MeeHelp Partner app, checked on 31 December 2026. They can change.",
     ],
   },
   work: {
     title: "What work can you find?",
-    intro: "Pick the work you know. You can choose more than one.",
+    tiles: [
+      { icon: "maid", label: "Cleaning and maid work" },
+      { icon: "cook", label: "Cooking" },
+      { icon: "nanny", label: "Babysitting" },
+      { icon: "patient", label: "Elder and patient care" },
+    ],
+    moreTitle: "What you do in each job",
     items: [
-      { icon: "maid", title: "Cleaning and maid work", text: "Sweeping, mopping, dusting, dishes, clothes and bathrooms." },
-      { icon: "cook", title: "Cooking", text: "Breakfast, lunch, dinner and tiffin, the way the family likes it." },
-      { icon: "nanny", title: "Babysitting", text: "Feeding, bathing, playing with and putting a baby or child to sleep." },
-      { icon: "elder", title: "Elder care", text: "Helping an older person walk, eat, bathe and get through the day.", note: "In the app, choose “Patient Care”." },
-      { icon: "patient", title: "Patient care", text: "Helping someone who is unwell at home to eat, wash and move. No injections and no nurse's work." },
+      { title: "Cleaning and maid work", text: "Sweeping, mopping, dusting, dishes, clothes and bathrooms." },
+      { title: "Cooking", text: "Breakfast, lunch, dinner and tiffin, the way the family likes it." },
+      { title: "Babysitting", text: "Feeding, bathing, playing with and putting a baby or child to sleep." },
+      { title: "Elder care", text: "Helping an older person walk, eat, bathe and get through the day.", note: "In the app, choose “Patient Care”." },
+      { title: "Patient care", text: "Helping someone who is unwell at home to eat, wash and move. No injections and no nurse's work." },
     ],
     imageAlt: "Two women smiling at a baby in a living room",
   },
   ways: {
-    title: "Choose how you want to work",
+    title: "Part-time, full-time or orders: what is the difference?",
     items: [
-      { icon: "clock", title: "Part-time work", text: "Work in the same home every month. Choose 2, 4, 6, 8, 10 or 12 hours a day. You and the family agree the salary." },
-      { icon: "home", title: "Full-time work", text: "Live and work in the family's home (24 hours). Agree the salary, rest time and days off before you start." },
-      { icon: "bag", title: "Hourly orders", text: "Take one job at a time, from 2 hours. The customer pays you when the work is done." },
+      { title: "Part-time work", text: "Work in the same home every month. Choose 2, 4, 6, 8, 10 or 12 hours a day. You and the family agree the salary." },
+      { title: "Full-time work", text: "Live and work in the family's home (24 hours). Agree the salary, rest time and days off before you start." },
+      { title: "Hourly orders", text: "Take one job at a time, from 2 hours. The customer pays you when the work is done." },
     ],
     note: "The app calls part-time and full-time work “fixed work”.",
   },
   start: {
     title: "How to start",
     steps: [
-      { title: "Download MeeHelp Partner", text: "Tap the button on this page. It opens Google Play." },
-      { title: "Choose your language", text: "Hindi, Marathi, English and other languages." },
-      { title: "Enter your mobile number", text: "You get a code by SMS. Type it in the app." },
-      { title: "Add your Aadhaar card and photo", text: "Take a photo of the front and the back of the card, and one of yourself." },
-      { title: "Choose your work", text: "Fill in the kind of work, your hours and your area." },
-      { title: "Read the charges, then pay", text: "The app now asks for the registration payment. Read the charges below first." },
+      { icon: "download", title: "Download MeeHelp Partner", text: "Tap the button on this page. It opens Google Play." },
+      { icon: "language", title: "Choose your language", text: "Hindi, Marathi, English and other languages." },
+      { icon: "mobile", title: "Enter your mobile number", text: "You get a code by SMS. Type it in the app." },
+      { icon: "card", title: "Add your Aadhaar card and photo", text: "Take a photo of the front and the back of the card, and one of yourself." },
+      { icon: "bag", title: "Choose your work", text: "Pick the work you know. You can choose more than one. Then fill in your hours and your area." },
+      { icon: "read", title: "Read the charges, then pay", text: "The app now asks for the registration payment. Read the charges on this page first." },
     ],
+    moreTitle: "More about each step",
     after: "After you register, training explains how orders, fixed work and plans work.",
   },
   charges: {
     title: "What you pay",
     intro: "Read this before you pay anything in the app.",
     items: [
-      { name: "Registration", amount: "{registration}", text: "For fixed work or for orders. If you choose both, it is {registrationBoth}. The app asks for it after you fill in your details." },
-      { name: "Work jacket", amount: "{jacket}", text: "Only for orders. You must buy it before you can accept an order." },
-      { name: "Commission on each order", amount: "{commission}%", text: "{commission}% of your pay for the order, and {gst}% GST on that commission. On a {pay2} order this is about {charge2}. It is taken from your app wallet." },
-      { name: "If you don't top up your wallet", amount: "{extra} an order", text: "Taken with {gst}% GST, on top of the commission, in a month when you have not added {topups} to your wallet. It can also apply after you cancel an order." },
-      { name: "Fines", amount: "See the app", text: "The app can fine you, for example if you reach late, cancel an order or do not take an order given to you. Read the rules in the app first." },
-      { name: "Plans for fixed work", amount: "Your choice", text: "You can buy a plan to message families yourself. The app shows the price before you pay." },
+      { name: "Registration", amount: "{registration}", brief: "{registrationBoth} if you choose both fixed work and orders.", text: "For fixed work or for orders. If you choose both, it is {registrationBoth}. The app asks for it after you fill in your details." },
+      { name: "Work jacket", amount: "{jacket}", brief: "Only for order work, before your first order.", text: "Only for orders. You must buy it before you can accept an order." },
+      { name: "Commission on each order", amount: "{commission}% + GST", brief: "About {charge2} on a {pay2} order.", text: "{commission}% of your pay for the order, and {gst}% GST on that commission. On a {pay2} order this is about {charge2}. It is taken from your app wallet." },
+      { name: "If you don't top up your wallet", amount: "{extra} + GST an order", brief: "On top of the {commission}%, in a month without a top-up.", text: "Taken with {gst}% GST, on top of the commission, in a month when you have not added {topups} to your wallet. It can also apply after you cancel an order." },
+      { name: "Fines", amount: "See the app", brief: "For coming late, cancelling or not taking an order given to you.", text: "The app can fine you, for example if you reach late, cancel an order or do not take an order given to you. Read the rules in the app first." },
+      { name: "Plans for fixed work", amount: "Your choice", brief: "The app shows the price first.", text: "You can buy a plan to message families yourself. The app shows the price before you pay." },
     ],
-    after: "Paying these charges does not promise you a job or a number of orders. We checked the amounts on 31 December 2026. Always check the amount on the payment screen before you pay.",
+    after: "Paying these charges does not promise you work. Always check the amount on the screen before you pay.",
+    moreTitle: "More about each charge",
+    checked: "We checked these amounts on 31 December 2026.",
   },
   faqs: {
     title: "Questions helpers ask",
     items: [
       { question: "How can I get maid work near my house?", answer: "Give your area in the MeeHelp Partner app. It shows work around you and about how far each job is. Some orders are far away, so look at the distance before you accept." },
-      { question: "Can I choose my own working hours?", answer: "Yes. For orders, mark the days you are available and choose morning, afternoon or evening. For part-time work, choose how many hours a day you want. Once you accept an order, you must reach on time." },
+      { question: "Can I work only some days, or only mornings?", answer: "For order work, mark the days you can work and pick your shifts in the app: morning, afternoon or evening. The app uses them when it looks for a helper for an order. Marking a shift does not promise an order. When you have an order, you must reach on time. For part-time work, say how many hours a day you want and agree the timing with the family." },
       { question: "Do I have to pay to join?", answer: "Yes. There is a registration charge, and orders have other charges. They are all listed under “What you pay” on this page." },
       { question: "Which documents do I need?", answer: "Your Aadhaar card, a photo of yourself and your own mobile number. You must be 18 or older." },
       { question: "Who pays my salary?", answer: "For part-time and full-time work, you agree the salary with the family. For an order, the customer pays you when the work is done." },
@@ -246,7 +273,7 @@ const en: HelperJobsPage = {
     ],
   },
   apps: {
-    title: "Which app do you need?",
+    title: "MeeHelp or MeeHelp Partner: which app do I need?",
     helper: { title: "I am looking for work", text: "Get MeeHelp Partner. The icon says “Partner”." },
     family: { title: "I need help at my home", text: "Families use a different app, called MeeHelp.", link: "Go to the page for families" },
   },
@@ -265,7 +292,7 @@ const hi: HelperJobsPage = {
   seo: {
     title: "घर के पास मेड, कुक और देखभाल का काम | MeeHelp Partner",
     description:
-      "घर के पास साफ़-सफ़ाई, खाना बनाने, बच्चे संभालने और देखभाल का काम ढूँढें। काम के घंटे खुद चुनें। MeeHelp Partner ऐप में रजिस्ट्रेशन और काम के चार्ज लगते हैं।",
+      "घर के पास साफ़-सफ़ाई, खाना बनाने, बच्चे संभालने और देखभाल का काम ढूँढें। MeeHelp Partner में दिन और शिफ़्ट चुनें। रजिस्ट्रेशन और काम के चार्ज लगते हैं।",
   },
   linkText: "काम ढूँढें",
   breadcrumb: "काम ढूँढें",
@@ -278,14 +305,15 @@ const hi: HelperJobsPage = {
     familyLink: "परिवारों वाला पेज खोलें",
     downloadSmall: "Google Play पर MeeHelp Partner",
     download: "ऐप डाउनलोड करें",
-    stickyLabel: "MeeHelp Partner ऐप लें",
-    iconAlt: "MeeHelp Partner ऐप का निशान: काले रंग पर नीला M और नीचे Partner लिखा है",
     privacy: "प्राइवेसी पॉलिसी (अंग्रेज़ी में)",
   },
   hero: {
-    eyebrow: "MeeHelp Partner: काम करने वालों का ऐप",
     headline: "अपने घर के पास मेड, कुक और देखभाल का काम ढूँढें",
-    points: ["काम के दिन और घंटे आप खुद चुनें", "हर ऑर्डर पूरा करने पर कमाई।"],
+    points: [
+      { icon: "pin", text: "अपने इलाके के पास का काम देखें" },
+      { icon: "calendar", text: "जिन दिनों और शिफ़्ट में काम कर सकें, वे चुनें" },
+      { icon: "rupee", text: "हर ऑर्डर पूरा करने पर कमाई।" },
+    ],
     exampleLink: "उदाहरण देखें",
     requirement: "Android फ़ोन चाहिए। उम्र 18 साल या उससे ज़्यादा हो।",
     chargesNote: "रजिस्ट्रेशन और काम के चार्ज लगते हैं।",
@@ -300,69 +328,82 @@ const hi: HelperJobsPage = {
     columns: ["आपके ऑर्डर", "2 घंटे वाले", "3 घंटे वाले"],
     rowPay: "एक ऑर्डर का पैसा",
     rowMonth: "{perDay} ऑर्डर × {days} दिन = {orders} ऑर्डर",
-    rowCharges: "ऐप के चार्ज",
+    rowCharges: "ऐप के चार्ज ({commission}% + GST)",
     rowLeft: "चार्ज कटने के बाद",
-    notesTitle: "उदाहरण के साथ यह भी पढ़ें",
     notes: [
-      "यह सिर्फ़ हिसाब समझाने के लिए है। यह कोई वादा नहीं है, और आम तौर पर इतनी कमाई होती है, ऐसा भी नहीं है।",
-      "कमाई इस पर है कि आपके इलाके में कितने ऑर्डर हैं, आप कौन-से ऑर्डर लेते हैं और कितने दिन काम करते हैं। हो सकता है रोज़ {perDay} ऑर्डर न मिलें।",
-      "ऊपर के चार्ज में {commission}% कमीशन और उस कमीशन पर {gst}% GST है। किसी महीने वॉलेट में पैसे नहीं डाले, तो हर ऑर्डर पर {extra} और कटते हैं, और उस पर भी {gst}% GST।",
+      "यह कोई वादा नहीं है। आम तौर पर इतनी कमाई होती है, ऐसा भी नहीं है।",
+      "कमाई आपके इलाके, काम के दिनों और शिफ़्ट पर निर्भर है। हो सकता है रोज़ {perDay} ऑर्डर न मिलें।",
+      "किसी महीने ऐप के वॉलेट में पैसे नहीं डाले, तो हर ऑर्डर पर {extra} + GST और कटते हैं।",
       "रजिस्ट्रेशन, जैकेट और आने-जाने का खर्च इसमें से नहीं घटाया है।",
+    ],
+    moreTitle: "यह हिसाब कैसे लगाया?",
+    more: [
+      "ऐप के चार्ज में {commission}% कमीशन और उस कमीशन पर {gst}% GST है। यह आपके ऐप वॉलेट से कटता है।",
+      "कमाई इस पर है कि आपके इलाके में कितने ऑर्डर हैं, आप कौन-से ऑर्डर लेते हैं और कितने दिन काम करते हैं।",
       "ये रेट MeeHelp Partner ऐप के हैं, जो 31 दिसंबर 2026 को देखे गए। ये बदल सकते हैं।",
     ],
   },
   work: {
     title: "कौन-सा काम मिल सकता है?",
-    intro: "जो काम आपको आता है, वही चुनें। एक से ज़्यादा काम भी चुन सकते हैं।",
+    tiles: [
+      { icon: "maid", label: "साफ़-सफ़ाई, मेड का काम" },
+      { icon: "cook", label: "खाना बनाना" },
+      { icon: "nanny", label: "बच्चे संभालना" },
+      { icon: "patient", label: "बुज़ुर्ग और मरीज़ की देखभाल" },
+    ],
+    moreTitle: "हर काम में क्या करना होता है?",
     items: [
-      { icon: "maid", title: "साफ़-सफ़ाई और मेड का काम", text: "झाड़ू, पोछा, बर्तन, कपड़े, डस्टिंग और बाथरूम की सफ़ाई।" },
-      { icon: "cook", title: "खाना बनाने का काम", text: "नाश्ता, दोपहर और रात का खाना, टिफ़िन। घर वालों की पसंद के हिसाब से।" },
-      { icon: "nanny", title: "बच्चे संभालने का काम", text: "बच्चे को खिलाना, नहलाना, उसके साथ खेलना और सुलाना।" },
-      { icon: "elder", title: "बुज़ुर्गों की देखभाल", text: "चलने, खाने, नहाने और रोज़ के कामों में मदद।", note: "ऐप में “रोगी की देखभाल” चुनें।" },
-      { icon: "patient", title: "मरीज़ की देखभाल", text: "घर पर बीमार व्यक्ति की खाने, नहाने और उठने-बैठने में मदद। इंजेक्शन लगाना या नर्स का काम नहीं।" },
+      { title: "साफ़-सफ़ाई और मेड का काम", text: "झाड़ू, पोछा, बर्तन, कपड़े, डस्टिंग और बाथरूम की सफ़ाई।" },
+      { title: "खाना बनाने का काम", text: "नाश्ता, दोपहर और रात का खाना, टिफ़िन। घर वालों की पसंद के हिसाब से।" },
+      { title: "बच्चे संभालने का काम", text: "बच्चे को खिलाना, नहलाना, उसके साथ खेलना और सुलाना।" },
+      { title: "बुज़ुर्गों की देखभाल", text: "चलने, खाने, नहाने और रोज़ के कामों में मदद।", note: "ऐप में “रोगी की देखभाल” चुनें।" },
+      { title: "मरीज़ की देखभाल", text: "घर पर बीमार व्यक्ति की खाने, नहाने और उठने-बैठने में मदद। इंजेक्शन लगाना या नर्स का काम नहीं।" },
     ],
     imageAlt: "घर में एक छोटे बच्चे के साथ मुस्कुराती दो महिलाएँ",
   },
   ways: {
-    title: "आप कैसे काम करना चाहते हैं?",
+    title: "पार्ट टाइम, फुल टाइम और ऑर्डर वाले काम में क्या फ़र्क है?",
     items: [
-      { icon: "clock", title: "पार्ट टाइम काम", text: "हर महीने एक ही घर में काम। रोज़ के 2, 4, 6, 8, 10 या 12 घंटे चुनें। सैलरी आप और परिवार मिलकर तय करते हैं।" },
-      { icon: "home", title: "फुल टाइम काम", text: "ग्राहक के घर पर रहकर काम (24 घंटे)। शुरू करने से पहले सैलरी, आराम का समय और छुट्टी तय कर लें।" },
-      { icon: "bag", title: "घंटे के हिसाब से ऑर्डर", text: "एक बार में एक काम, 2 घंटे से शुरू। काम पूरा होने पर ग्राहक आपको पैसे देता है।" },
+      { title: "पार्ट टाइम काम", text: "हर महीने एक ही घर में काम। रोज़ के 2, 4, 6, 8, 10 या 12 घंटे चुनें। सैलरी आप और परिवार मिलकर तय करते हैं।" },
+      { title: "फुल टाइम काम", text: "ग्राहक के घर पर रहकर काम (24 घंटे)। शुरू करने से पहले सैलरी, आराम का समय और छुट्टी तय कर लें।" },
+      { title: "घंटे के हिसाब से ऑर्डर", text: "एक बार में एक काम, 2 घंटे से शुरू। काम पूरा होने पर ग्राहक आपको पैसे देता है।" },
     ],
     note: "ऐप में पार्ट टाइम और फुल टाइम को “निश्चित काम” और घंटे वाले काम को “ऑर्डर वाला काम” लिखा है।",
   },
   start: {
     title: "काम कैसे शुरू करें?",
     steps: [
-      { title: "MeeHelp Partner ऐप डाउनलोड करें", text: "इस पेज का बटन दबाएँ। Google Play खुल जाएगा।" },
-      { title: "अपनी भाषा चुनें", text: "हिन्दी, मराठी, English और दूसरी भाषाएँ हैं।" },
-      { title: "मोबाइल नंबर डालें", text: "SMS से एक कोड आएगा। उसे ऐप में लिखें।" },
-      { title: "आधार कार्ड और अपनी फ़ोटो दें", text: "कार्ड के आगे और पीछे की फ़ोटो लें, और एक फ़ोटो अपनी।" },
-      { title: "अपना काम चुनें", text: "काम, घंटे और अपना इलाका भरें।" },
-      { title: "चार्ज पढ़ें, फिर पैसे दें", text: "अब ऐप रजिस्ट्रेशन के पैसे माँगता है। पहले नीचे लिखे चार्ज पढ़ लें।" },
+      { icon: "download", title: "MeeHelp Partner ऐप डाउनलोड करें", text: "इस पेज का बटन दबाएँ। Google Play खुल जाएगा।" },
+      { icon: "language", title: "अपनी भाषा चुनें", text: "हिन्दी, मराठी, English और दूसरी भाषाएँ हैं।" },
+      { icon: "mobile", title: "मोबाइल नंबर डालें", text: "SMS से एक कोड आएगा। उसे ऐप में लिखें।" },
+      { icon: "card", title: "आधार कार्ड और अपनी फ़ोटो दें", text: "कार्ड के आगे और पीछे की फ़ोटो लें, और एक फ़ोटो अपनी।" },
+      { icon: "bag", title: "अपना काम चुनें", text: "जो काम आपको आता है, वही चुनें। एक से ज़्यादा भी चुन सकते हैं। फिर घंटे और अपना इलाका भरें।" },
+      { icon: "read", title: "चार्ज पढ़ें, फिर पैसे दें", text: "अब ऐप रजिस्ट्रेशन के पैसे माँगता है। पहले इस पेज पर लिखे चार्ज पढ़ लें।" },
     ],
+    moreTitle: "हर कदम के बारे में और पढ़ें",
     after: "रजिस्ट्रेशन के बाद ट्रेनिंग में ऑर्डर, निश्चित काम और प्लान के बारे में समझाया जाता है।",
   },
   charges: {
     title: "आपको कितने पैसे देने होंगे?",
     intro: "ऐप में पैसे देने से पहले यह ज़रूर पढ़ें।",
     items: [
-      { name: "रजिस्ट्रेशन", amount: "{registration}", text: "निश्चित काम के लिए या ऑर्डर वाले काम के लिए। दोनों चुनें तो {registrationBoth}। फ़ॉर्म भरने के बाद ऐप यह पैसा माँगता है।" },
-      { name: "काम की जैकेट", amount: "{jacket}", text: "सिर्फ़ ऑर्डर वाले काम के लिए। ऑर्डर लेने से पहले जैकेट ख़रीदनी होती है।" },
-      { name: "हर ऑर्डर पर कमीशन", amount: "{commission}%", text: "ऑर्डर के पैसे का {commission}%, और उस कमीशन पर {gst}% GST। {pay2} के ऑर्डर पर लगभग {charge2}। यह आपके ऐप वॉलेट से कटता है।" },
-      { name: "वॉलेट में पैसे न डालने पर", amount: "हर ऑर्डर पर {extra}", text: "जिस महीने आपने वॉलेट में {topups} नहीं डाले, उस महीने कमीशन के अलावा यह भी कटता है, {gst}% GST के साथ। ऑर्डर रद्द करने के बाद भी यह लग सकता है।" },
-      { name: "जुर्माना", amount: "ऐप में देखें", text: "देर से पहुँचने, ऑर्डर रद्द करने या आपको दिया गया ऑर्डर न लेने पर ऐप जुर्माना लगा सकता है। पहले ऐप में नियम पढ़ लें।" },
-      { name: "निश्चित काम के प्लान", amount: "आपकी मर्ज़ी", text: "परिवार को खुद मैसेज करने के लिए प्लान ले सकते हैं। पैसे देने से पहले ऐप में कीमत दिखती है।" },
+      { name: "रजिस्ट्रेशन", amount: "{registration}", brief: "निश्चित काम और ऑर्डर, दोनों चुनें तो {registrationBoth}।", text: "निश्चित काम के लिए या ऑर्डर वाले काम के लिए। दोनों चुनें तो {registrationBoth}। फ़ॉर्म भरने के बाद ऐप यह पैसा माँगता है।" },
+      { name: "काम की जैकेट", amount: "{jacket}", brief: "सिर्फ़ ऑर्डर वाले काम के लिए, पहला ऑर्डर लेने से पहले।", text: "सिर्फ़ ऑर्डर वाले काम के लिए। ऑर्डर लेने से पहले जैकेट ख़रीदनी होती है।" },
+      { name: "हर ऑर्डर पर कमीशन", amount: "{commission}% + GST", brief: "{pay2} के ऑर्डर पर लगभग {charge2}।", text: "ऑर्डर के पैसे का {commission}%, और उस कमीशन पर {gst}% GST। {pay2} के ऑर्डर पर लगभग {charge2}। यह आपके ऐप वॉलेट से कटता है।" },
+      { name: "वॉलेट में पैसे न डालने पर", amount: "हर ऑर्डर पर {extra} + GST", brief: "{commission}% के अलावा, जिस महीने पैसे नहीं डाले।", text: "जिस महीने आपने वॉलेट में {topups} नहीं डाले, उस महीने कमीशन के अलावा यह भी कटता है, {gst}% GST के साथ। ऑर्डर रद्द करने के बाद भी यह लग सकता है।" },
+      { name: "जुर्माना", amount: "ऐप में देखें", brief: "देर से पहुँचने, ऑर्डर रद्द करने या दिया गया ऑर्डर न लेने पर।", text: "देर से पहुँचने, ऑर्डर रद्द करने या आपको दिया गया ऑर्डर न लेने पर ऐप जुर्माना लगा सकता है। पहले ऐप में नियम पढ़ लें।" },
+      { name: "निश्चित काम के प्लान", amount: "आपकी मर्ज़ी", brief: "कीमत पहले ऐप में दिखती है।", text: "परिवार को खुद मैसेज करने के लिए प्लान ले सकते हैं। पैसे देने से पहले ऐप में कीमत दिखती है।" },
     ],
-    after: "ये पैसे देने से नौकरी या ऑर्डर मिलने का वादा नहीं होता। हमने ये रकम 31 दिसंबर 2026 को देखी है। पैसे देने से पहले स्क्रीन पर लिखी रकम ज़रूर देखें।",
+    after: "ये पैसे देने से काम मिलने का वादा नहीं होता। पैसे देने से पहले स्क्रीन पर लिखी रकम ज़रूर देखें।",
+    moreTitle: "हर चार्ज के बारे में और पढ़ें",
+    checked: "हमने ये रकम 31 दिसंबर 2026 को देखी है।",
   },
   faqs: {
     title: "अक्सर पूछे जाने वाले सवाल",
     items: [
       { question: "घर के पास काम कैसे मिलेगा?", answer: "MeeHelp Partner ऐप में अपना इलाका भरें। ऐप आपके आस-पास का काम दिखाता है और यह भी कि वह लगभग कितनी दूर है। कुछ ऑर्डर दूर के होते हैं, इसलिए लेने से पहले दूरी देख लें।" },
       { question: "घरेलू काम के लिए किस मोबाइल नंबर पर बात करें?", answer: "किसी नंबर पर फ़ोन नहीं करना है। काम MeeHelp Partner ऐप में दिखता है। ऐप डाउनलोड करें और अपने मोबाइल नंबर से रजिस्टर करें।" },
-      { question: "क्या सिर्फ़ सुबह या शाम को काम कर सकते हैं?", answer: "हाँ। ऑर्डर के लिए ऐप में अपने दिन चुनें, और सुबह, दोपहर या शाम चुनें। लेकिन ऑर्डर ले लिया, तो समय पर पहुँचना होता है।" },
+      { question: "क्या सिर्फ़ सुबह या शाम को काम कर सकते हैं?", answer: "ऑर्डर वाले काम के लिए ऐप में वे दिन और शिफ़्ट चुनें जब आप काम कर सकें: सुबह, दोपहर या शाम। ऑर्डर देते समय ऐप इन्हें देखता है। शिफ़्ट चुनने से ऑर्डर मिलने का वादा नहीं होता। ऑर्डर मिल गया, तो समय पर पहुँचना होता है। पार्ट टाइम काम में बताएँ कि रोज़ कितने घंटे काम करना है, और समय परिवार के साथ तय करें।" },
       { question: "इसमें सैलरी कितनी है?", answer: "पार्ट टाइम और फुल टाइम काम में सैलरी आप और परिवार तय करते हैं। ऑर्डर वाले काम में हर ऑर्डर का पैसा ऐप में लिखा होता है।" },
       { question: "क्या जुड़ने के पैसे लगते हैं?", answer: "हाँ। रजिस्ट्रेशन का चार्ज है और ऑर्डर वाले काम में और भी चार्ज हैं। सब इसी पेज पर “आपको कितने पैसे देने होंगे?” में लिखे हैं।" },
       { question: "कौन-से कागज़ चाहिए?", answer: "आधार कार्ड, अपनी एक फ़ोटो और अपना मोबाइल नंबर। उम्र 18 साल या उससे ज़्यादा होनी चाहिए।" },
@@ -370,7 +411,7 @@ const hi: HelperJobsPage = {
     ],
   },
   apps: {
-    title: "आपको कौन-सा ऐप चाहिए?",
+    title: "MeeHelp या MeeHelp Partner: आपको कौन-सा ऐप चाहिए?",
     helper: { title: "मुझे काम चाहिए", text: "MeeHelp Partner ऐप लें। उसके निशान पर “Partner” लिखा है।" },
     family: { title: "मुझे अपने घर के लिए मेड चाहिए", text: "परिवारों का ऐप अलग है। उसका नाम MeeHelp है।", link: "परिवारों वाला पेज खोलें" },
   },
@@ -389,7 +430,7 @@ const mr: HelperJobsPage = {
   seo: {
     title: "घराजवळ घरकाम, स्वयंपाक, देखभालीचे काम | MeeHelp Partner",
     description:
-      "घराजवळ साफसफाई, स्वयंपाक, मुले सांभाळणे आणि देखभालीचे काम शोधा. कामाचे दिवस आणि तास तुम्ही निवडा. MeeHelp Partner ॲपमध्ये नोंदणी आणि कामाचे शुल्क लागते.",
+      "घराजवळ साफसफाई, स्वयंपाक, मुले सांभाळणे आणि देखभालीचे काम शोधा. ॲपमध्ये कामाचे दिवस आणि शिफ्ट निवडा. MeeHelp Partner मध्ये नोंदणी आणि कामाचे शुल्क लागते.",
   },
   linkText: "काम शोधा",
   breadcrumb: "काम शोधा",
@@ -402,14 +443,15 @@ const mr: HelperJobsPage = {
     familyLink: "कुटुंबांसाठीचे पान उघडा",
     downloadSmall: "Google Play वर MeeHelp Partner",
     download: "ॲप डाउनलोड करा",
-    stickyLabel: "MeeHelp Partner ॲप घ्या",
-    iconAlt: "MeeHelp Partner ॲपचे चिन्ह: काळ्या रंगावर निळा M आणि खाली Partner",
     privacy: "गोपनीयता धोरण (इंग्रजीत)",
   },
   hero: {
-    eyebrow: "MeeHelp Partner: काम करणाऱ्यांचे ॲप",
     headline: "घराजवळ घरकाम, स्वयंपाक आणि देखभालीचे काम शोधा",
-    points: ["कामाचे दिवस आणि तास तुम्हीच निवडा", "प्रत्येक ऑर्डर पूर्ण केल्यावर कमाई."],
+    points: [
+      { icon: "pin", text: "तुमच्या भागाजवळचे काम पहा" },
+      { icon: "calendar", text: "ज्या दिवशी आणि शिफ्टमध्ये काम करू शकता, ते निवडा" },
+      { icon: "rupee", text: "प्रत्येक ऑर्डर पूर्ण केल्यावर कमाई." },
+    ],
     exampleLink: "उदाहरण पहा",
     requirement: "Android फोन हवा. वय 18 वर्षे किंवा जास्त हवे.",
     chargesNote: "नोंदणी आणि कामाचे शुल्क लागते.",
@@ -424,62 +466,75 @@ const mr: HelperJobsPage = {
     columns: ["तुमच्या ऑर्डर", "2 तासांच्या", "3 तासांच्या"],
     rowPay: "एका ऑर्डरचे पैसे",
     rowMonth: "{perDay} ऑर्डर × {days} दिवस = {orders} ऑर्डर",
-    rowCharges: "ॲपचे शुल्क",
+    rowCharges: "ॲपचे शुल्क ({commission}% + GST)",
     rowLeft: "शुल्क कापल्यानंतर",
-    notesTitle: "उदाहरणासोबत हेही वाचा",
     notes: [
-      "हे फक्त हिशोब समजावण्यासाठी आहे. हे वचन नाही, आणि साधारणपणे एवढी कमाई होते असेही नाही.",
-      "तुमच्या भागात किती ऑर्डर आहेत, तुम्ही कोणत्या घेता आणि किती दिवस काम करता, यावर कमाई ठरते. रोज {perDay} ऑर्डर मिळतीलच असे नाही.",
-      "वरच्या शुल्कात {commission}% कमिशन आणि त्या कमिशनवर {gst}% GST आहे. एखाद्या महिन्यात वॉलेटमध्ये पैसे भरले नाहीत, तर प्रत्येक ऑर्डरवर आणखी {extra} कापले जातात, आणि त्यावरही {gst}% GST.",
+      "हे वचन नाही, आणि साधारणपणे एवढी कमाई होते असेही नाही.",
+      "कमाई तुमच्या भागावर, कामाच्या दिवसांवर आणि शिफ्टवर अवलंबून असते. रोज {perDay} ऑर्डर मिळतीलच असे नाही.",
+      "एखाद्या महिन्यात ॲपच्या वॉलेटमध्ये पैसे भरले नाहीत, तर प्रत्येक ऑर्डरवर आणखी {extra} + GST कापले जातात.",
       "नोंदणी, जॅकेट आणि प्रवासाचा खर्च यातून वजा केलेला नाही.",
+    ],
+    moreTitle: "हा हिशोब कसा केला?",
+    more: [
+      "ॲपच्या शुल्कात {commission}% कमिशन आणि त्या कमिशनवर {gst}% GST आहे. हे तुमच्या ॲप वॉलेटमधून कापले जाते.",
+      "तुमच्या भागात किती ऑर्डर आहेत, तुम्ही कोणत्या घेता आणि किती दिवस काम करता, यावर कमाई ठरते.",
       "हे दर MeeHelp Partner ॲपमधले आहेत. ते 31 डिसेंबर 2026 रोजी पाहिले. ते बदलू शकतात.",
     ],
   },
   work: {
     title: "कोणते काम मिळू शकते?",
-    intro: "तुम्हाला जे काम येते ते निवडा. एकापेक्षा जास्त कामेही निवडता येतात.",
+    tiles: [
+      { icon: "maid", label: "घरकाम आणि साफसफाई" },
+      { icon: "cook", label: "स्वयंपाक" },
+      { icon: "nanny", label: "मुले सांभाळणे" },
+      { icon: "patient", label: "ज्येष्ठ आणि रुग्णांची देखभाल" },
+    ],
+    moreTitle: "प्रत्येक कामात काय करायचे असते?",
     items: [
-      { icon: "maid", title: "घरकाम आणि साफसफाई", text: "केर काढणे, लादी पुसणे, धुणी-भांडी, धूळ पुसणे आणि बाथरूम साफ करणे." },
-      { icon: "cook", title: "स्वयंपाकाचे काम", text: "नाश्ता, दुपारचे आणि रात्रीचे जेवण, डबा. घरच्यांच्या आवडीप्रमाणे." },
-      { icon: "nanny", title: "मुले सांभाळण्याचे काम", text: "बाळाला भरवणे, आंघोळ घालणे, खेळवणे आणि झोपवणे." },
-      { icon: "elder", title: "ज्येष्ठांची देखभाल", text: "चालणे, जेवण, आंघोळ आणि रोजच्या कामांत मदत.", note: "ॲपमध्ये “रुग्णांची काळजी” निवडा." },
-      { icon: "patient", title: "रुग्णाची देखभाल", text: "घरी आजारी असलेल्या व्यक्तीला जेवण, आंघोळ आणि उठण्या-बसण्यात मदत. इंजेक्शन देणे किंवा नर्सचे काम नाही." },
+      { title: "घरकाम आणि साफसफाई", text: "केर काढणे, लादी पुसणे, धुणी-भांडी, धूळ पुसणे आणि बाथरूम साफ करणे." },
+      { title: "स्वयंपाकाचे काम", text: "नाश्ता, दुपारचे आणि रात्रीचे जेवण, डबा. घरच्यांच्या आवडीप्रमाणे." },
+      { title: "मुले सांभाळण्याचे काम", text: "बाळाला भरवणे, आंघोळ घालणे, खेळवणे आणि झोपवणे." },
+      { title: "ज्येष्ठांची देखभाल", text: "चालणे, जेवण, आंघोळ आणि रोजच्या कामांत मदत.", note: "ॲपमध्ये “रुग्णांची काळजी” निवडा." },
+      { title: "रुग्णाची देखभाल", text: "घरी आजारी असलेल्या व्यक्तीला जेवण, आंघोळ आणि उठण्या-बसण्यात मदत. इंजेक्शन देणे किंवा नर्सचे काम नाही." },
     ],
     imageAlt: "घरात बाळाकडे पाहून हसणाऱ्या दोन महिला",
   },
   ways: {
-    title: "तुम्हाला कसे काम करायचे आहे?",
+    title: "पार्ट टाइम, फुल टाइम आणि ऑर्डरच्या कामात काय फरक आहे?",
     items: [
-      { icon: "clock", title: "पार्ट टाइम काम", text: "दर महिन्याला त्याच घरी काम. रोजचे 2, 4, 6, 8, 10 किंवा 12 तास निवडा. पगार तुम्ही आणि कुटुंब मिळून ठरवता." },
-      { icon: "home", title: "फुल टाइम काम", text: "ग्राहकाच्या घरी राहून काम (24 तास). सुरू करण्यापूर्वी पगार, विश्रांतीची वेळ आणि सुट्टी ठरवून घ्या." },
-      { icon: "bag", title: "तासांप्रमाणे ऑर्डर", text: "एका वेळी एक काम, 2 तासांपासून पुढे. काम झाल्यावर ग्राहक तुम्हाला पैसे देतो." },
+      { title: "पार्ट टाइम काम", text: "दर महिन्याला त्याच घरी काम. रोजचे 2, 4, 6, 8, 10 किंवा 12 तास निवडा. पगार तुम्ही आणि कुटुंब मिळून ठरवता." },
+      { title: "फुल टाइम काम", text: "ग्राहकाच्या घरी राहून काम (24 तास). सुरू करण्यापूर्वी पगार, विश्रांतीची वेळ आणि सुट्टी ठरवून घ्या." },
+      { title: "तासांप्रमाणे ऑर्डर", text: "एका वेळी एक काम, 2 तासांपासून पुढे. काम झाल्यावर ग्राहक तुम्हाला पैसे देतो." },
     ],
     note: "ॲपमध्ये पार्ट टाइम आणि फुल टाइमला “निश्चित काम” आणि तासांच्या कामाला “ऑर्डरचे काम” म्हटले आहे.",
   },
   start: {
     title: "काम कसे सुरू करायचे?",
     steps: [
-      { title: "MeeHelp Partner ॲप डाउनलोड करा", text: "या पानावरचे बटण दाबा. Google Play उघडेल." },
-      { title: "भाषा निवडा", text: "मराठी, हिंदी, English आणि इतर भाषा आहेत." },
-      { title: "मोबाइल नंबर टाका", text: "SMS ने एक कोड येईल. तो ॲपमध्ये लिहा." },
-      { title: "आधार कार्ड आणि तुमचा फोटो द्या", text: "कार्डच्या पुढच्या आणि मागच्या बाजूचा फोटो काढा, आणि एक तुमचा." },
-      { title: "तुमचे काम निवडा", text: "कामाचा प्रकार, तास आणि तुमचा भाग भरा." },
-      { title: "शुल्क वाचा, मग पैसे भरा", text: "आता ॲप नोंदणीचे पैसे मागते. आधी खाली दिलेले शुल्क वाचा." },
+      { icon: "download", title: "MeeHelp Partner ॲप डाउनलोड करा", text: "या पानावरचे बटण दाबा. Google Play उघडेल." },
+      { icon: "language", title: "भाषा निवडा", text: "मराठी, हिंदी, English आणि इतर भाषा आहेत." },
+      { icon: "mobile", title: "मोबाइल नंबर टाका", text: "SMS ने एक कोड येईल. तो ॲपमध्ये लिहा." },
+      { icon: "card", title: "आधार कार्ड आणि तुमचा फोटो द्या", text: "कार्डच्या पुढच्या आणि मागच्या बाजूचा फोटो काढा, आणि एक तुमचा." },
+      { icon: "bag", title: "तुमचे काम निवडा", text: "तुम्हाला येणारे काम निवडा. एकापेक्षा जास्तही निवडता येतात. मग तास आणि तुमचा भाग भरा." },
+      { icon: "read", title: "शुल्क वाचा, मग पैसे भरा", text: "आता ॲप नोंदणीचे पैसे मागते. आधी या पानावरचे शुल्क वाचा." },
     ],
+    moreTitle: "प्रत्येक पायरीबद्दल आणखी वाचा",
     after: "नोंदणीनंतर प्रशिक्षणात ऑर्डर, निश्चित काम आणि प्लॅनबद्दल समजावून सांगतात.",
   },
   charges: {
     title: "तुम्हाला किती पैसे भरावे लागतात?",
     intro: "ॲपमध्ये पैसे भरण्यापूर्वी हे नक्की वाचा.",
     items: [
-      { name: "नोंदणी", amount: "{registration}", text: "निश्चित कामासाठी किंवा ऑर्डरच्या कामासाठी. दोन्ही निवडल्यास {registrationBoth}. माहिती भरल्यानंतर ॲप हे पैसे मागते." },
-      { name: "कामाचे जॅकेट", amount: "{jacket}", text: "फक्त ऑर्डरच्या कामासाठी. ऑर्डर घेण्यापूर्वी जॅकेट विकत घ्यावे लागते." },
-      { name: "प्रत्येक ऑर्डरवर कमिशन", amount: "{commission}%", text: "ऑर्डरच्या पैशांचे {commission}%, आणि त्या कमिशनवर {gst}% GST. {pay2} च्या ऑर्डरवर सुमारे {charge2}. हे तुमच्या ॲप वॉलेटमधून कापले जाते." },
-      { name: "वॉलेटमध्ये पैसे न भरल्यास", amount: "प्रत्येक ऑर्डरवर {extra}", text: "ज्या महिन्यात तुम्ही वॉलेटमध्ये {topups} भरले नाहीत, त्या महिन्यात कमिशनशिवाय हेही कापले जाते, {gst}% GST सह. ऑर्डर रद्द केल्यानंतरही हे लागू शकते." },
-      { name: "दंड", amount: "ॲपमध्ये पहा", text: "उशिरा पोहोचल्यास, ऑर्डर रद्द केल्यास किंवा तुम्हाला दिलेली ऑर्डर न घेतल्यास ॲप दंड लावू शकते. आधी ॲपमधले नियम वाचा." },
-      { name: "निश्चित कामाचे प्लॅन", amount: "तुमची इच्छा", text: "कुटुंबांना स्वतः मेसेज करण्यासाठी प्लॅन घेता येतो. पैसे भरण्यापूर्वी ॲपमध्ये किंमत दिसते." },
+      { name: "नोंदणी", amount: "{registration}", brief: "निश्चित काम आणि ऑर्डर, दोन्ही निवडल्यास {registrationBoth}.", text: "निश्चित कामासाठी किंवा ऑर्डरच्या कामासाठी. दोन्ही निवडल्यास {registrationBoth}. माहिती भरल्यानंतर ॲप हे पैसे मागते." },
+      { name: "कामाचे जॅकेट", amount: "{jacket}", brief: "फक्त ऑर्डरच्या कामासाठी, पहिली ऑर्डर घेण्यापूर्वी.", text: "फक्त ऑर्डरच्या कामासाठी. ऑर्डर घेण्यापूर्वी जॅकेट विकत घ्यावे लागते." },
+      { name: "प्रत्येक ऑर्डरवर कमिशन", amount: "{commission}% + GST", brief: "{pay2} च्या ऑर्डरवर सुमारे {charge2}.", text: "ऑर्डरच्या पैशांचे {commission}%, आणि त्या कमिशनवर {gst}% GST. {pay2} च्या ऑर्डरवर सुमारे {charge2}. हे तुमच्या ॲप वॉलेटमधून कापले जाते." },
+      { name: "वॉलेटमध्ये पैसे न भरल्यास", amount: "प्रत्येक ऑर्डरवर {extra} + GST", brief: "{commission}% शिवाय वेगळे, ज्या महिन्यात पैसे भरले नाहीत.", text: "ज्या महिन्यात तुम्ही वॉलेटमध्ये {topups} भरले नाहीत, त्या महिन्यात कमिशनशिवाय हेही कापले जाते, {gst}% GST सह. ऑर्डर रद्द केल्यानंतरही हे लागू शकते." },
+      { name: "दंड", amount: "ॲपमध्ये पहा", brief: "उशिरा पोहोचल्यास, ऑर्डर रद्द केल्यास किंवा दिलेली ऑर्डर न घेतल्यास.", text: "उशिरा पोहोचल्यास, ऑर्डर रद्द केल्यास किंवा तुम्हाला दिलेली ऑर्डर न घेतल्यास ॲप दंड लावू शकते. आधी ॲपमधले नियम वाचा." },
+      { name: "निश्चित कामाचे प्लॅन", amount: "तुमची इच्छा", brief: "किंमत आधी ॲपमध्ये दिसते.", text: "कुटुंबांना स्वतः मेसेज करण्यासाठी प्लॅन घेता येतो. पैसे भरण्यापूर्वी ॲपमध्ये किंमत दिसते." },
     ],
-    after: "हे पैसे भरल्याने नोकरी किंवा ऑर्डर मिळण्याचे वचन मिळत नाही. ही रक्कम आम्ही 31 डिसेंबर 2026 रोजी पाहिली. पैसे भरण्यापूर्वी स्क्रीनवरची रक्कम नक्की पहा.",
+    after: "हे पैसे भरल्याने काम मिळण्याचे वचन मिळत नाही. पैसे भरण्यापूर्वी स्क्रीनवरची रक्कम नक्की पहा.",
+    moreTitle: "प्रत्येक शुल्काबद्दल आणखी वाचा",
+    checked: "ही रक्कम आम्ही 31 डिसेंबर 2026 रोजी पाहिली.",
   },
   faqs: {
     title: "नेहमी विचारले जाणारे प्रश्न",
@@ -487,14 +542,14 @@ const mr: HelperJobsPage = {
       { question: "मला घरकाम कसे मिळेल?", answer: "MeeHelp Partner ॲप डाउनलोड करा, मोबाइल नंबर टाका आणि तुमचे काम आणि भाग भरा. मग ॲपमध्ये काम दिसते." },
       { question: "घराजवळचेच काम मिळेल का?", answer: "ॲप तुमच्या भागाजवळचे काम दाखवते आणि ते साधारण किती लांब आहे हेही सांगते. काही ऑर्डर लांबच्या असतात, म्हणून घेण्यापूर्वी अंतर पहा." },
       { question: "स्वयंपाकाचे काम कसे मिळवायचे?", answer: "माहिती भरताना स्वयंपाकाचे काम निवडा. एका घरी रोजचे काम हवे की एकेक ऑर्डर, तेही निवडा." },
-      { question: "फक्त सकाळी किंवा संध्याकाळी काम करता येते का?", answer: "हो. ऑर्डरसाठी ॲपमध्ये तुमचे दिवस निवडा, आणि सकाळ, दुपार किंवा संध्याकाळ निवडा. पण ऑर्डर घेतली की वेळेवर पोहोचावे लागते." },
+      { question: "फक्त सकाळी किंवा संध्याकाळी काम करता येते का?", answer: "ऑर्डरच्या कामासाठी ॲपमध्ये तुम्ही काम करू शकता ते दिवस आणि शिफ्ट निवडा: सकाळ, दुपार किंवा संध्याकाळ. ऑर्डर देताना ॲप हे पाहते. शिफ्ट निवडली म्हणजे ऑर्डर मिळेलच असे नाही. ऑर्डर मिळाली, की वेळेवर पोहोचावे लागते. पार्ट टाइम कामात रोज किती तास काम करायचे ते सांगा, आणि वेळ कुटुंबासोबत ठरवा." },
       { question: "नोंदणीसाठी पैसे लागतात का?", answer: "हो. नोंदणीचे शुल्क आहे आणि ऑर्डरच्या कामासाठी इतर शुल्कही आहे. सर्व माहिती याच पानावर “तुम्हाला किती पैसे भरावे लागतात?” मध्ये आहे." },
       { question: "कोणती कागदपत्रे लागतात?", answer: "आधार कार्ड, तुमचा एक फोटो आणि तुमचा मोबाइल नंबर. वय 18 वर्षे किंवा जास्त हवे." },
       { question: "कोणत्या शहरांत काम आहे?", answer: "MeeHelp या शहरांत आहे: {cities}. काही भागांत काम जास्त असते, काही भागांत कमी." },
     ],
   },
   apps: {
-    title: "तुम्हाला कोणते ॲप हवे?",
+    title: "MeeHelp की MeeHelp Partner: तुम्हाला कोणते ॲप हवे?",
     helper: { title: "मला काम हवे आहे", text: "MeeHelp Partner ॲप घ्या. त्याच्या चिन्हावर “Partner” लिहिले आहे." },
     family: { title: "मला माझ्या घरी मदत हवी आहे", text: "कुटुंबांचे ॲप वेगळे आहे. त्याचे नाव MeeHelp आहे.", link: "कुटुंबांसाठीचे पान उघडा" },
   },
