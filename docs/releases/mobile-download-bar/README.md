@@ -1,6 +1,6 @@
 # Release candidate: mobile download bar
 
-**Status: prepared, not approved for release, not deployed.**
+**Status: approved on 31 December 2026 for this change only. Not yet installed: it has to be run on the web server by hand.**
 
 One style change to the live website, so that the Google Play and App Store buttons fit every phone.
 No page text, address, link, picture or analytics changes.
@@ -48,24 +48,25 @@ Not tested: a real phone, and Safari on iPhone. Tests ran in Chromium at phone s
 
 ## Install
 
-Needs separate written approval. The built pages (`site/`) are in the delivered package
-`MeeHelp_Mobile_Bar_Release.zip`, not in this repository. Copy the unpacked package to the web server, then from inside it:
+`mobile-bar.py` does the whole job in one file, so nothing has to be copied to the server first. It holds the style edit
+and the fingerprints of all 25 public files before and after. The release instructions give the exact download address,
+pinned to one commit, and the file's SHA-256.
 
 ```bash
-sudo bash release.sh check
+sudo python3 mobile-bar.py check
 ```
 
 ```bash
-sudo bash release.sh install
+sudo python3 mobile-bar.py install
 ```
 
-`check` only reads. It stops if the server holds anything other than the 19 October version.
-`install` saves a full copy first, replaces the 17 page files one by one, verifies them, and puts the
-old files back by itself if anything fails. It does not restart Apache or touch its settings, the API,
-the database or the apps.
+`check` only reads. It finds the folder in Apache's own settings and stops if any file is not the 19 October version.
+`install` checks again, saves a full copy on the same disk, makes the edit in 17 files and compares each one with the
+reviewed release. It then asks the server for every page and for the unpublished addresses. If anything is unexpected, it
+puts the old files back by itself. It does not restart anything or touch Apache, DNS, the network, the API, the database
+or the apps.
 
-The script expects the website in `/var/www/meehelp-v2`, as written in `docs/APACHE-DEPLOYMENT.md`.
-The server itself was not opened, so `check` is what confirms the folder.
+`release.sh` with the built pages in `MeeHelp_Mobile_Bar_Release.zip` gives the same result and stays as the second way.
 
 ## Check after the install
 
@@ -78,7 +79,7 @@ The server itself was not opened, so `check` is what confirms the folder.
 ## Rollback
 
 ```bash
-sudo bash release.sh rollback
+sudo python3 mobile-bar.py rollback
 ```
 
 This puts back the saved copy in `/var/backups/meehelp/before-mobile-bar` and verifies it against the 19 October
