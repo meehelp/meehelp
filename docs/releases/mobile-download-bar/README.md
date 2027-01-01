@@ -25,6 +25,9 @@ cd ../mobile-bar && git cherry-pick 7cc4f6d && npm ci
 GA4_MEASUREMENT_ID=G-07TZPSFJ8Y npm run build:production
 ```
 
+Since 1 January 2027 a new build prints "© 2027" in the footer, so its fingerprints no longer match the lists here.
+The installer is not affected: it edits the live files and does not use a new build.
+
 The styles sit inside each page, so 17 page files change by 105 bytes each: the 15 pages in the sitemap,
 the privacy policy and the "not found" page. The other 8 public files are identical to the live ones.
 
@@ -45,6 +48,12 @@ the privacy policy and the "not found" page. The other 8 public files are identi
 | Install and rollback rehearsed on a copy of the live files | Passed, including a damaged kit, a wrong version and a failure half way |
 
 Not tested: a real phone, and Safari on iPhone. Tests ran in Chromium at phone sizes.
+
+## Install this before the January release
+
+This installer accepts only the 19 October files. If any other page is released first, it stops and changes nothing.
+After it is installed, the January release and its rollback must be built from the corrected pages.
+See [the January release](../january/README.md).
 
 ## Install
 
@@ -84,7 +93,7 @@ sudo python3 mobile-bar.py rollback
 
 This puts back the saved copy in `/var/backups/meehelp/before-mobile-bar` and verifies it against the 19 October
 version. Roll back at once if a page does not load, a button does not open its store, or either event is missing.
-Keep the saved copy until the next release.
+Keep the saved copy until the next release. Do not use this rollback after the January release: it would also undo those pages.
 
 ## Cost
 
