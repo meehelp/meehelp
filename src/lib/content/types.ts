@@ -128,6 +128,29 @@ export interface OnDemandProduct {
   updatedAt: string;
 }
 
+/**
+ * A marketplace page about one way of hiring that people search for by name,
+ * e.g. /full-time-maid/. Content: src/data/hiring-pages.ts. No amounts.
+ */
+export interface HiringPage {
+  /** Route slug: /full-time-maid/. */
+  slug: "full-time-maid";
+  service: ServiceSlug;
+  name: string;
+  /** Text of the link from the service hub. */
+  linkText: string;
+  headline: string;
+  intro: string[];
+  comparison: { title: string; columns: [string, string, string]; rows: [string, string, string][]; note: string };
+  sections: { id: string; title: string; paragraphs: string[]; bullets?: string[] }[];
+  /** Product facts shown on the page, by id. */
+  factIds: string[];
+  faqs: Faq[];
+  seo: Seo;
+  publishStatus: PublishStatus;
+  updatedAt: string;
+}
+
 /** One row of a salary guide's table: an indicative monthly range in rupees. */
 export interface SalaryRange {
   key: "part-time" | "full-time-live-out" | "live-in";

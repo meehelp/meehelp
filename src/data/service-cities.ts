@@ -71,6 +71,16 @@ const handwritten: Record<string, Partial<ServiceCityContent>> = {
         answer:
           "Most gated societies register staff through the society office or a visitor-management app. Register your helper before their first day so they aren't stopped at the gate.",
       },
+      {
+        question: "Can I find a full-time maid in Delhi, Noida or Gurgaon?",
+        answer:
+          "Yes. Choose full-time in the app for a helper who lives in your home, or part-time with 8, 10 or 12 hours for someone who goes home at night. Who is available depends on the helpers near your address.",
+      },
+      {
+        question: "How much does a maid in Delhi NCR charge?",
+        answer:
+          "There is no fixed rate across Delhi NCR, and MeeHelp doesn't set one. Tell the helper your floors, rooms, bathrooms and number of people, then agree one monthly salary for that work.",
+      },
     ],
     localCta: {
       heading: "Find house help in Delhi NCR",
@@ -80,6 +90,82 @@ const handwritten: Record<string, Partial<ServiceCityContent>> = {
       title: "Maid Service in Delhi NCR – House Help Near You | MeeHelp",
       description:
         "Find a maid in Delhi, Gurugram or Noida for daily cleaning, dishes and laundry. Part-time or live-in house help near you through the MeeHelp app.",
+    },
+  },
+  "maid/bengaluru/marketplace": {
+    headline: "Find a maid in Bengaluru for cleaning, cooking or both",
+    introduction: [
+      "Many families in Bengaluru (Bangalore) want one person for both cleaning and cooking. Others do better with two helpers in different slots. Decide this first, because it changes the hours, the salary and who you should call.",
+      "In the MeeHelp app you see helpers near your address with their distance in km. Call the ones you like and agree the work, the time and the salary with them yourself.",
+    ],
+    points: [
+      "Cleaning and dishes in one morning slot before work calls begin",
+      "One helper for simple cooking and cleaning in a small flat",
+      "A live-in helper when someone is needed through the day",
+    ],
+    localFaqs: [
+      {
+        question: "Can one maid do both cooking and cleaning?",
+        answer:
+          "Some helpers do both. Ask what they cook and how long each part takes. Two hours is rarely enough for a full meal, dishes and floors, so agree longer hours or hire a cook separately.",
+      },
+      {
+        question: "Can I find a live-in maid in Bengaluru?",
+        answer:
+          "Choose full-time in the app to look for a helper who lives in. Agree working hours, a place to sleep, meals and a weekly day off before they start.",
+      },
+      {
+        question: "How do I find a maid who can reach my apartment on time?",
+        answer:
+          "Sort the list by distance and start with the nearest helpers. Ask how they travel and which other homes they go to before yours, then agree a time with a little room in it.",
+      },
+    ],
+    localCta: {
+      heading: "Find a maid near your apartment",
+      body: "Download the MeeHelp app to see helpers near your address in Bengaluru and contact them directly.",
+    },
+    seo: {
+      title: "Maid in Bangalore (Bengaluru) – Cleaning & Cooking | MeeHelp",
+      description:
+        "Find a maid in Bangalore for cleaning, cooking or both, part-time or live-in. See helpers near your apartment and contact them directly on MeeHelp.",
+    },
+  },
+  "cook/bengaluru/marketplace": {
+    headline: "Hire a monthly cook for your home in Bengaluru",
+    introduction: [
+      "A monthly cook comes at the same time each day and cooks for your family. Decide on the time first: do you need lunch packed before you leave, or dinner ready when you log off? In Bengaluru (Bangalore) traffic, a cook who lives nearby finds it easier to keep a fixed time.",
+      "Tell the app how many people you need food for, contact cooks near you and agree a trial meal. You settle the days, the dishes and the salary with the cook yourself.",
+    ],
+    points: [
+      "Breakfast and lunch boxes cooked in one early visit",
+      "Dinner for two after work, on weekdays only",
+      "All three meals for a larger family",
+    ],
+    localFaqs: [
+      {
+        question: "How do I hire a cook for my home in Bangalore?",
+        answer:
+          "Search for a cook in the MeeHelp app with your address and the number of people at home. Call the cooks you like, ask each one to cook a trial meal, and then agree the timings and the monthly salary.",
+      },
+      {
+        question: "What should I ask a cook before the trial meal?",
+        answer:
+          "Ask which dishes they cook often, whether they cook vegetarian and non-vegetarian food, which days they can come and how far they travel. Tell them about any allergy at home.",
+      },
+      {
+        question: "Does the cook buy the groceries?",
+        answer:
+          "Agree this at the start. Many families buy the groceries and the cook tells them what is running out. If the cook shops for you, decide how you will give the money and keep the bills.",
+      },
+    ],
+    localCta: {
+      heading: "Find a cook near you in Bengaluru",
+      body: "Download the MeeHelp app to see cooks near your address and contact them directly.",
+    },
+    seo: {
+      title: "Cook for Home in Bangalore – Hire a Monthly Cook | MeeHelp",
+      description:
+        "Hire a monthly cook for your home in Bangalore (Bengaluru). Tell us how many people you are, contact cooks near you and agree a trial meal and salary.",
     },
   },
   "cook/mumbai/marketplace": {

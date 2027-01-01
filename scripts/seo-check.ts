@@ -168,7 +168,7 @@ function checkHeadings(page: string, root: HTMLElement) {
   }
 }
 
-/** Rules for /jobs/, /hi/jobs/ and /mr/jobs/ (see the header of src/data/helper-jobs.ts). */
+/** Rules for /jobs/, /hi/jobs/, /mr/jobs/ and /kn/jobs/ (see the header of src/data/helper-jobs.ts). */
 function checkHelperPage(page: string, p: (typeof helperJobsPages)[number], root: HTMLElement, body: HTMLElement, visible: string) {
   const figures = new Set(helperRupeeFigures.map(rupees));
   for (const figure of visible.match(guards.priceStringPattern) ?? []) {

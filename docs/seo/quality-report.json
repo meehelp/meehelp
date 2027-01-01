@@ -53,24 +53,24 @@
     },
     "phase46": {
       "doorway": {
-        "low": 3,
+        "low": 5,
         "medium": 0,
-        "high": 77,
+        "high": 75,
         "median": 0.836,
         "max": 0.969
       },
       "overlap": {
-        "low": 1,
-        "medium": 11,
-        "high": 68,
+        "low": 2,
+        "medium": 12,
+        "high": 66,
         "median": 0.658,
         "max": 0.747
       },
-      "evidence": 620,
+      "evidence": 645,
       "unsupported": 0,
       "readiness": {
-        "READY": 17,
-        "REVIEW": 27,
+        "READY": 20,
+        "REVIEW": 26,
         "HOLD": 53
       }
     }
@@ -140,7 +140,7 @@
       "metaDescription": "Find a maid or house help near you for cleaning, dishes and laundry. Review profiles, contact helpers directly and agree the salary yourself on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1429,
+      "wordCount": 1441,
       "factualEvidenceCount": 12,
       "evidenceIds": [
         "cat.helper-categories",
@@ -161,13 +161,13 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 15,
+      "internalLinks": 16,
       "sameServiceCrossCity": null,
       "sameCityCrossService": {
-        "shingles": 1228,
-        "maxSimilarity": 0.437,
+        "shingles": 1242,
+        "maxSimilarity": 0.43,
         "mostSimilarTo": "/cook/",
-        "uniqueShare": 0.379,
+        "uniqueShare": 0.39,
         "risk": "medium"
       },
       "readiness": "READY",
@@ -210,7 +210,7 @@
       "sameServiceCrossCity": null,
       "sameCityCrossService": {
         "shingles": 1178,
-        "maxSimilarity": 0.437,
+        "maxSimilarity": 0.43,
         "mostSimilarTo": "/maid/",
         "uniqueShare": 0.368,
         "risk": "medium"
@@ -650,6 +650,41 @@
       "reasons": []
     },
     {
+      "path": "/full-time-maid/",
+      "kind": "hiring",
+      "proposition": "marketplace",
+      "service": "maid",
+      "city": null,
+      "status": "review",
+      "title": "Full-Time Maid: Find a Live-In or 24-Hour Maid | MeeHelp",
+      "h1": "Find a full-time or live-in maid for your home",
+      "metaDescription": "Find a full-time, live-in or 24-hour maid near you. See what each means, what to agree before they move in, and contact helpers directly on MeeHelp.",
+      "uniqueTitle": true,
+      "uniqueMeta": true,
+      "wordCount": 1320,
+      "factualEvidenceCount": 8,
+      "evidenceIds": [
+        "cat.helper-categories",
+        "mkt.contact",
+        "mkt.distance-sort",
+        "mkt.full-time-live-in",
+        "mkt.no-advance",
+        "mkt.part-time-hours",
+        "mkt.preferences",
+        "mkt.profile-fields"
+      ],
+      "unsupportedClaimCount": 0,
+      "unsupportedClaims": [],
+      "localNotes": null,
+      "handWritten": null,
+      "differentiationNotes": [],
+      "internalLinks": 12,
+      "sameServiceCrossCity": null,
+      "sameCityCrossService": null,
+      "readiness": "READY",
+      "reasons": []
+    },
+    {
       "path": "/jobs/",
       "kind": "jobs",
       "proposition": "both",
@@ -687,7 +722,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 3,
+      "internalLinks": 4,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "REVIEW",
@@ -733,7 +768,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 3,
+      "internalLinks": 4,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "REVIEW",
@@ -779,7 +814,53 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 3,
+      "internalLinks": 4,
+      "sameServiceCrossCity": null,
+      "sameCityCrossService": null,
+      "readiness": "REVIEW",
+      "reasons": [
+        "Helper recruitment page: open checks in docs/seo/HELPER-JOBS.md before publishing"
+      ]
+    },
+    {
+      "path": "/kn/jobs/",
+      "kind": "jobs",
+      "proposition": "both",
+      "service": null,
+      "city": null,
+      "status": "review",
+      "title": "ಮನೆ ಹತ್ತಿರ ಮನೆ ಕೆಲಸ, ಅಡುಗೆ, ಆರೈಕೆ ಕೆಲಸ | MeeHelp Partner",
+      "h1": "ನಿಮ್ಮ ಮನೆ ಹತ್ತಿರ ಮನೆ ಕೆಲಸ, ಅಡುಗೆ ಮತ್ತು ಆರೈಕೆ ಕೆಲಸ ಹುಡುಕಿ",
+      "metaDescription": "ಮನೆ ಕೆಲಸ ಬೇಕಾ? ಮನೆ ಹತ್ತಿರ ಸ್ವಚ್ಛತೆ, ಅಡುಗೆ, ಮಕ್ಕಳ ಮತ್ತು ವೃದ್ಧರ ಆರೈಕೆ ಕೆಲಸ ಹುಡುಕಿ. ಆ್ಯಪ್‌ನಲ್ಲಿ ದಿನ ಮತ್ತು ಶಿಫ್ಟ್ ಆರಿಸಿ. ನೋಂದಣಿ, ಕೆಲಸದ ಶುಲ್ಕ ಇದೆ.",
+      "uniqueTitle": true,
+      "uniqueMeta": true,
+      "wordCount": 974,
+      "factualEvidenceCount": 17,
+      "evidenceIds": [
+        "biz.helper-charges",
+        "biz.helper-example",
+        "biz.helper-training",
+        "hp.availability",
+        "hp.commission",
+        "hp.distance",
+        "hp.fines",
+        "hp.fixed-plans",
+        "hp.jacket",
+        "hp.languages",
+        "hp.no-elder-category",
+        "hp.no-topup",
+        "hp.order-rates",
+        "hp.play-listing",
+        "hp.registration",
+        "hp.signup",
+        "hp.work-types"
+      ],
+      "unsupportedClaimCount": 0,
+      "unsupportedClaims": [],
+      "localNotes": null,
+      "handWritten": null,
+      "differentiationNotes": [],
+      "internalLinks": 4,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "REVIEW",
@@ -823,7 +904,7 @@
         "shingles": 531,
         "maxSimilarity": 0.328,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.573,
+        "uniqueShare": 0.567,
         "risk": "low"
       },
       "sameCityCrossService": {
@@ -848,7 +929,7 @@
       "metaDescription": "Find a maid in Delhi, Gurugram or Noida for daily cleaning, dishes and laundry. Part-time or live-in house help near you through the MeeHelp app.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 640,
+      "wordCount": 731,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -869,18 +950,18 @@
       ],
       "internalLinks": 16,
       "sameServiceCrossCity": {
-        "shingles": 486,
-        "maxSimilarity": 0.355,
+        "shingles": 578,
+        "maxSimilarity": 0.307,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.531,
+        "uniqueShare": 0.587,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 479,
-        "maxSimilarity": 0.435,
+        "shingles": 570,
+        "maxSimilarity": 0.376,
         "mostSimilarTo": "/patient-care/delhi-ncr/",
-        "uniqueShare": 0.476,
-        "risk": "medium"
+        "uniqueShare": 0.56,
+        "risk": "low"
       },
       "readiness": "READY",
       "reasons": []
@@ -892,12 +973,12 @@
       "service": "maid",
       "city": "bengaluru",
       "status": "review",
-      "title": "Maid in Bengaluru – Find & Hire House Help Directly | MeeHelp",
-      "h1": "Find a maid in Bengaluru",
-      "metaDescription": "Find a maid in Bengaluru. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
+      "title": "Maid in Bangalore (Bengaluru) – Cleaning & Cooking | MeeHelp",
+      "h1": "Find a maid in Bengaluru for cleaning, cooking or both",
+      "metaDescription": "Find a maid in Bangalore for cleaning, cooking or both, part-time or live-in. See helpers near your apartment and contact them directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 479,
+      "wordCount": 636,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -909,32 +990,29 @@
       "unsupportedClaimCount": 0,
       "unsupportedClaims": [],
       "localNotes": 2,
-      "handWritten": false,
+      "handWritten": true,
       "differentiationNotes": [
+        "hand-written local introduction and FAQs",
         "Apartment complexes typically register household staff at security and may ask for a ph…",
         "Peak-hour traffic makes even short distances slow. The app shows each helper's distance…"
       ],
       "internalLinks": 16,
       "sameServiceCrossCity": {
-        "shingles": 349,
-        "maxSimilarity": 0.82,
-        "mostSimilarTo": "/maid/chennai/",
-        "uniqueShare": 0.117,
-        "risk": "high"
+        "shingles": 506,
+        "maxSimilarity": 0.366,
+        "mostSimilarTo": "/maid/ahmedabad/",
+        "uniqueShare": 0.526,
+        "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 342,
-        "maxSimilarity": 0.708,
+        "shingles": 497,
+        "maxSimilarity": 0.429,
         "mostSimilarTo": "/babysitter-nanny/bengaluru/",
-        "uniqueShare": 0.164,
-        "risk": "high"
+        "uniqueShare": 0.493,
+        "risk": "medium"
       },
-      "readiness": "REVIEW",
-      "reasons": [
-        "Doorway risk high (similarity 0.82 with /maid/chennai/)",
-        "Template overlap high with /babysitter-nanny/bengaluru/ (0.708)",
-        "Composed page: no hand-written local copy"
-      ]
+      "readiness": "READY",
+      "reasons": []
     },
     {
       "path": "/maid/hyderabad/",
@@ -1018,9 +1096,9 @@
       "internalLinks": 16,
       "sameServiceCrossCity": {
         "shingles": 319,
-        "maxSimilarity": 0.82,
-        "mostSimilarTo": "/maid/bengaluru/",
-        "uniqueShare": 0.044,
+        "maxSimilarity": 0.811,
+        "mostSimilarTo": "/maid/ahmedabad/",
+        "uniqueShare": 0.107,
         "risk": "high"
       },
       "sameCityCrossService": {
@@ -1032,7 +1110,7 @@
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.82 with /maid/bengaluru/) and only 1 local note — no genuine local information to add",
+        "Near-duplicate of other city pages (similarity 0.811 with /maid/ahmedabad/) and only 1 local note — no genuine local information to add",
         "Template overlap high with /babysitter-nanny/chennai/ (0.685)",
         "Composed page: no hand-written local copy"
       ]
@@ -1223,7 +1301,7 @@
         "shingles": 599,
         "maxSimilarity": 0.295,
         "mostSimilarTo": "/cook/pune/",
-        "uniqueShare": 0.643,
+        "uniqueShare": 0.614,
         "risk": "low"
       },
       "sameCityCrossService": {
@@ -1294,12 +1372,12 @@
       "service": "cook",
       "city": "bengaluru",
       "status": "review",
-      "title": "Cook in Bengaluru – Hire a Home Cook Directly | MeeHelp",
-      "h1": "Find a home cook in Bengaluru",
-      "metaDescription": "Hire a home cook in Bengaluru for daily meals and tiffins. Contact cooks directly, agree a trial meal and the salary yourself on MeeHelp.",
+      "title": "Cook for Home in Bangalore – Hire a Monthly Cook | MeeHelp",
+      "h1": "Hire a monthly cook for your home in Bengaluru",
+      "metaDescription": "Hire a monthly cook for your home in Bangalore (Bengaluru). Tell us how many people you are, contact cooks near you and agree a trial meal and salary.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 474,
+      "wordCount": 640,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1311,32 +1389,29 @@
       "unsupportedClaimCount": 0,
       "unsupportedClaims": [],
       "localNotes": 2,
-      "handWritten": false,
+      "handWritten": true,
       "differentiationNotes": [
+        "hand-written local introduction and FAQs",
         "Apartment complexes typically register household staff at security and may ask for a ph…",
         "Peak-hour traffic makes even short distances slow. The app shows each helper's distance…"
       ],
       "internalLinks": 16,
       "sameServiceCrossCity": {
-        "shingles": 349,
-        "maxSimilarity": 0.82,
-        "mostSimilarTo": "/cook/chennai/",
-        "uniqueShare": 0.117,
-        "risk": "high"
+        "shingles": 512,
+        "maxSimilarity": 0.342,
+        "mostSimilarTo": "/cook/ahmedabad/",
+        "uniqueShare": 0.543,
+        "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 347,
-        "maxSimilarity": 0.697,
-        "mostSimilarTo": "/maid/bengaluru/",
-        "uniqueShare": 0.184,
-        "risk": "high"
+        "shingles": 506,
+        "maxSimilarity": 0.417,
+        "mostSimilarTo": "/babysitter-nanny/bengaluru/",
+        "uniqueShare": 0.506,
+        "risk": "medium"
       },
-      "readiness": "REVIEW",
-      "reasons": [
-        "Doorway risk high (similarity 0.82 with /cook/chennai/)",
-        "Template overlap high with /maid/bengaluru/ (0.697)",
-        "Composed page: no hand-written local copy"
-      ]
+      "readiness": "READY",
+      "reasons": []
     },
     {
       "path": "/cook/hyderabad/",
@@ -1419,9 +1494,9 @@
       "internalLinks": 16,
       "sameServiceCrossCity": {
         "shingles": 319,
-        "maxSimilarity": 0.82,
-        "mostSimilarTo": "/cook/bengaluru/",
-        "uniqueShare": 0.044,
+        "maxSimilarity": 0.809,
+        "mostSimilarTo": "/cook/ahmedabad/",
+        "uniqueShare": 0.107,
         "risk": "high"
       },
       "sameCityCrossService": {
@@ -1433,7 +1508,7 @@
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.82 with /cook/bengaluru/) and only 1 local note — no genuine local information to add",
+        "Near-duplicate of other city pages (similarity 0.809 with /cook/ahmedabad/) and only 1 local note — no genuine local information to add",
         "Template overlap high with /maid/chennai/ (0.673)",
         "Composed page: no hand-written local copy"
       ]
@@ -1729,15 +1804,15 @@
       },
       "sameCityCrossService": {
         "shingles": 343,
-        "maxSimilarity": 0.708,
-        "mostSimilarTo": "/maid/bengaluru/",
-        "uniqueShare": 0.172,
+        "maxSimilarity": 0.69,
+        "mostSimilarTo": "/patient-care/bengaluru/",
+        "uniqueShare": 0.178,
         "risk": "high"
       },
       "readiness": "REVIEW",
       "reasons": [
         "Doorway risk high (similarity 0.823 with /babysitter-nanny/chennai/)",
-        "Template overlap high with /maid/bengaluru/ (0.708)",
+        "Template overlap high with /patient-care/bengaluru/ (0.69)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2535,15 +2610,15 @@
       },
       "sameCityCrossService": {
         "shingles": 343,
-        "maxSimilarity": 0.691,
-        "mostSimilarTo": "/maid/bengaluru/",
+        "maxSimilarity": 0.69,
+        "mostSimilarTo": "/babysitter-nanny/bengaluru/",
         "uniqueShare": 0.149,
         "risk": "high"
       },
       "readiness": "REVIEW",
       "reasons": [
         "Doorway risk high (similarity 0.823 with /patient-care/chennai/)",
-        "Template overlap high with /maid/bengaluru/ (0.691)",
+        "Template overlap high with /babysitter-nanny/bengaluru/ (0.69)",
         "Composed page: no hand-written local copy"
       ]
     },

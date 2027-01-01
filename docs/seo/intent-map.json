@@ -69,9 +69,6 @@
         "maid hiring app",
         "domestic helper app",
         "find maid directly",
-        "full-time maid",
-        "24-hour maid",
-        "live-in maid",
         "part-time maid"
       ],
       "proposition": "Search helpers, buy a contact plan, contact and hire directly; salary agreed with the helper",
@@ -337,6 +334,31 @@
       "h1": "Maid salary in Mumbai: what families may pay in 2026"
     },
     {
+      "path": "/full-time-maid/",
+      "canonical": "https://meehelp.in/full-time-maid/",
+      "kind": "hiring",
+      "model": "marketplace",
+      "title": "Full-Time Maid: Find a Live-In or 24-Hour Maid | MeeHelp",
+      "metaDescription": "Find a full-time, live-in or 24-hour maid near you. See what each means, what to agree before they move in, and contact helpers directly on MeeHelp.",
+      "status": "review",
+      "indexable": false,
+      "note": "intent targets — not search-volume estimates",
+      "service": "maid",
+      "city": null,
+      "primaryIntent": "Find and hire a full-time maid who lives in",
+      "primaryKeyword": "full-time maid",
+      "supportingKeywords": [
+        "24-hour maid",
+        "live-in maid",
+        "permanent maid for home",
+        "full-time maid near me",
+        "stay at home maid",
+        "live-in maid agency"
+      ],
+      "proposition": "What full-time and live-in mean, what to agree first, then contact helpers directly in the app",
+      "h1": "Find a full-time or live-in maid for your home"
+    },
+    {
       "path": "/jobs/",
       "canonical": "https://meehelp.in/jobs/",
       "kind": "jobs",
@@ -417,6 +439,31 @@
       "h1": "घराजवळ घरकाम, स्वयंपाक आणि देखभालीचे काम शोधा"
     },
     {
+      "path": "/kn/jobs/",
+      "canonical": "https://meehelp.in/kn/jobs/",
+      "kind": "jobs",
+      "model": "both",
+      "title": "ಮನೆ ಹತ್ತಿರ ಮನೆ ಕೆಲಸ, ಅಡುಗೆ, ಆರೈಕೆ ಕೆಲಸ | MeeHelp Partner",
+      "metaDescription": "ಮನೆ ಕೆಲಸ ಬೇಕಾ? ಮನೆ ಹತ್ತಿರ ಸ್ವಚ್ಛತೆ, ಅಡುಗೆ, ಮಕ್ಕಳ ಮತ್ತು ವೃದ್ಧರ ಆರೈಕೆ ಕೆಲಸ ಹುಡುಕಿ. ಆ್ಯಪ್‌ನಲ್ಲಿ ದಿನ ಮತ್ತು ಶಿಫ್ಟ್ ಆರಿಸಿ. ನೋಂದಣಿ, ಕೆಲಸದ ಶುಲ್ಕ ಇದೆ.",
+      "status": "review",
+      "indexable": false,
+      "note": "intent targets — not search-volume estimates",
+      "service": null,
+      "city": null,
+      "primaryIntent": "ಮನೆ ಹತ್ತಿರ ಮನೆ ಕೆಲಸ ಹುಡುಕುವುದು (ಕೆಲಸ ಹುಡುಕುವವರು)",
+      "primaryKeyword": "ಮನೆ ಕೆಲಸ ಬೇಕಾಗಿದೆ",
+      "supportingKeywords": [
+        "ಮನೆ ಕೆಲಸ ಬೇಕು",
+        "mane kelasa jobs",
+        "ಅಡುಗೆ ಕೆಲಸ",
+        "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಕೆಲಸ ಬೇಕಾಗಿದೆ",
+        "ಪಾರ್ಟ್ ಟೈಮ್ ಕೆಲಸ",
+        "ಮಗು ನೋಡಿಕೊಳ್ಳುವ ಕೆಲಸ"
+      ],
+      "proposition": "MeeHelp Partner ಆ್ಯಪ್‌ನಿಂದ ಮನೆ ಹತ್ತಿರದ ಕೆಲಸ, ಉದಾಹರಣೆ ಲೆಕ್ಕ ಮತ್ತು ಎಲ್ಲಾ ಶುಲ್ಕ ಮೊದಲೇ ಬರೆದಿದೆ",
+      "h1": "ನಿಮ್ಮ ಮನೆ ಹತ್ತಿರ ಮನೆ ಕೆಲಸ, ಅಡುಗೆ ಮತ್ತು ಆರೈಕೆ ಕೆಲಸ ಹುಡುಕಿ"
+    },
+    {
       "path": "/maid/mumbai/",
       "canonical": "https://meehelp.in/maid/mumbai/",
       "kind": "service-city",
@@ -471,8 +518,8 @@
       "canonical": "https://meehelp.in/maid/bengaluru/",
       "kind": "service-city",
       "model": "marketplace",
-      "title": "Maid in Bengaluru – Find & Hire House Help Directly | MeeHelp",
-      "metaDescription": "Find a maid in Bengaluru. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
+      "title": "Maid in Bangalore (Bengaluru) – Cleaning & Cooking | MeeHelp",
+      "metaDescription": "Find a maid in Bangalore for cleaning, cooking or both, part-time or live-in. See helpers near your apartment and contact them directly on MeeHelp.",
       "status": "review",
       "indexable": false,
       "note": "intent targets — not search-volume estimates",
@@ -489,7 +536,7 @@
         "house help near me"
       ],
       "proposition": "Search helpers, buy a contact plan, contact and hire directly; salary agreed with the helper",
-      "h1": "Find a maid in Bengaluru"
+      "h1": "Find a maid in Bengaluru for cleaning, cooking or both"
     },
     {
       "path": "/maid/hyderabad/",
@@ -669,8 +716,8 @@
       "canonical": "https://meehelp.in/cook/bengaluru/",
       "kind": "service-city",
       "model": "marketplace",
-      "title": "Cook in Bengaluru – Hire a Home Cook Directly | MeeHelp",
-      "metaDescription": "Hire a home cook in Bengaluru for daily meals and tiffins. Contact cooks directly, agree a trial meal and the salary yourself on MeeHelp.",
+      "title": "Cook for Home in Bangalore – Hire a Monthly Cook | MeeHelp",
+      "metaDescription": "Hire a monthly cook for your home in Bangalore (Bengaluru). Tell us how many people you are, contact cooks near you and agree a trial meal and salary.",
       "status": "review",
       "indexable": false,
       "note": "intent targets — not search-volume estimates",
@@ -686,7 +733,7 @@
         "home cook"
       ],
       "proposition": "Search cooks by household size, contact them directly, agree a trial meal and the salary yourself",
-      "h1": "Find a home cook in Bengaluru"
+      "h1": "Hire a monthly cook for your home in Bengaluru"
     },
     {
       "path": "/cook/hyderabad/",

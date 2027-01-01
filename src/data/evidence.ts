@@ -970,7 +970,7 @@ const rawEvidence: RawEvidence[] = [
     usedOnSite: true,
     note: "Published narrowly: the refund applies to an auto-cancellation when no helper was assigned — not to every cancellation before acceptance. Rescheduling stays unknown.",
   },
-  // ── MeeHelp Partner app: helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/) ──
+  // ── MeeHelp Partner app: helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/, /kn/jobs/) ──
   {
     id: "hp.play-listing",
     claim: "MeeHelp Partner is a separate Android app for helpers on Google Play (package com.aletia.mee_help_business). The listing opens in English, Hindi and Marathi. No App Store listing was found.",
@@ -993,7 +993,7 @@ const rawEvidence: RawEvidence[] = [
     publicSafe: true,
     requiresBusinessApproval: true,
     usedOnSite: true,
-    note: "The pages name Hindi, Marathi and English and say there are others.",
+    note: "The pages name the reader's own language, Hindi or Marathi, and English, and say there are others.",
   },
   {
     id: "hp.signup",

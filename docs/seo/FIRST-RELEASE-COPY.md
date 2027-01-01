@@ -2442,6 +2442,14 @@ Yes, but it takes longer than a flat. Tell the helper the number of floors, room
 
 Most gated societies register staff through the society office or a visitor-management app. Register your helper before their first day so they aren't stopped at the gate.
 
+**Q: Can I find a full-time maid in Delhi, Noida or Gurgaon?**
+
+Yes. Choose full-time in the app for a helper who lives in your home, or part-time with 8, 10 or 12 hours for someone who goes home at night. Who is available depends on the helpers near your address.
+
+**Q: How much does a maid in Delhi NCR charge?**
+
+There is no fixed rate across Delhi NCR, and MeeHelp doesn't set one. Tell the helper your floors, rooms, bathrooms and number of people, then agree one monthly salary for that work.
+
 ---
 
 # /maid-salary/mumbai/

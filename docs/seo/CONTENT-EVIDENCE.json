@@ -1377,7 +1377,7 @@
       "publicSafe": true,
       "requiresBusinessApproval": true,
       "usedOnSite": true,
-      "note": "The pages name Hindi, Marathi and English and say there are others.",
+      "note": "The pages name the reader's own language, Hindi or Marathi, and English, and say there are others.",
       "sourceType": "codeEvidence",
       "productFacts": []
     },

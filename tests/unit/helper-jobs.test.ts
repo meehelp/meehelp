@@ -1,5 +1,5 @@
 /**
- * Helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/): unpublished state,
+ * Helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/, /kn/jobs/): unpublished state,
  * honest earnings and charges wording, languages, and separation from the
  * customer app. The generated HTML is checked by `npm run seo:preview`.
  */
@@ -20,7 +20,7 @@ import { clinicalClaimFindings, commercialRules, findViolations, helperGstPhrase
 import { routeMetadata } from "@/lib/seo/route-meta";
 import { webPageSchema } from "@/lib/seo/schema";
 
-const PATHS = ["/jobs/", "/hi/jobs/", "/mr/jobs/"];
+const PATHS = ["/jobs/", "/hi/jobs/", "/mr/jobs/", "/kn/jobs/"];
 const strings = (v: unknown, out: string[] = []): string[] => {
   if (typeof v === "string") out.push(v);
   else if (Array.isArray(v)) v.forEach((x) => strings(x, out));
@@ -32,7 +32,7 @@ const copy = (p: HelperJobsPage) => strings(p).map((s) => fillHelperText(p.lang,
 test("helper pages are in review: built for preview, absent from production and release-review", () => {
   assert.deepEqual(helperJobsPages.map((p) => p.path), PATHS);
   for (const p of helperJobsPages) assert.equal(p.publishStatus, "review", p.path);
-  assert.deepEqual(getHelperJobsParams("preview"), [{ helperJobs: "jobs" }, { helperJobs: "hi/jobs" }, { helperJobs: "mr/jobs" }]);
+  assert.deepEqual(getHelperJobsParams("preview"), [{ helperJobs: "jobs" }, { helperJobs: "hi/jobs" }, { helperJobs: "mr/jobs" }, { helperJobs: "kn/jobs" }]);
   for (const stage of ["production", "release-review"] as const) {
     assert.deepEqual(getHelperJobsParams(stage), [], stage);
     assert.deepEqual(getSiteRoutes(stage).filter((r) => PATHS.includes(r.path)), [], stage);
@@ -88,9 +88,9 @@ test("every charge is listed in every language, with the same amounts", () => {
 
 test("helpers mark days and shifts: no page says that they choose their own hours", () => {
   for (const p of helperJobsPages) for (const s of copy(p)) assert.doesNotMatch(s, helperOwnHoursPattern, `${p.path}: ${s}`);
-  const shifts = { en: /shifts/, hi: /शिफ़्ट/, mr: /शिफ्ट/ };
+  const shifts = { en: /shifts/, hi: /शिफ़्ट/, mr: /शिफ्ट/, kn: /ಶಿಫ್ಟ್/ };
   for (const p of helperJobsPages) for (const s of [p.seo.description, p.hero.points[1]!.text]) assert.match(s, shifts[p.lang], p.path);
-  for (const bad of ["Choose your own hours", "Flexible hours", "काम के घंटे खुद चुनें", "कामाचे दिवस आणि तास तुम्ही निवडा"]) assert.match(bad, helperOwnHoursPattern);
+  for (const bad of ["Choose your own hours", "Flexible hours", "काम के घंटे खुद चुनें", "कामाचे दिवस आणि तास तुम्ही निवडा", "ಕೆಲಸದ ಸಮಯವನ್ನು ನೀವೇ ಆರಿಸಿ"]) assert.match(bad, helperOwnHoursPattern);
 });
 
 test("no income promise, unsupported claim or unknown amount in any language", () => {
@@ -104,11 +104,11 @@ test("no income promise, unsupported claim or unknown amount in any language", (
       for (const figure of s.match(priceStringPattern) ?? []) assert.ok(allowed.has(figure.replace(/[.,]+$/, "")), `${p.path}: ${figure}`);
     }
   }
-  for (const bad of ["Guaranteed income", "Earn up to 30,000", "average earnings", "100% गारंटी", "हमखास कमाई"]) assert.match(bad, helperPromisePattern);
+  for (const bad of ["Guaranteed income", "Earn up to 30,000", "average earnings", "100% गारंटी", "हमखास कमाई", "ಖಚಿತ ಆದಾಯ", "ಗ್ಯಾರಂಟಿ"]) assert.match(bad, helperPromisePattern);
 });
 
 test("each page is written in its own language, with its own title and description", () => {
-  const [en, hi, mr] = helperJobsPages as [HelperJobsPage, HelperJobsPage, HelperJobsPage];
+  const [en, hi, mr, kn] = helperJobsPages as [HelperJobsPage, HelperJobsPage, HelperJobsPage, HelperJobsPage];
   for (const p of helperJobsPages) {
     assert.ok(p.seo.title.length <= 65, `${p.path} title ${p.seo.title.length}`);
     assert.ok(p.seo.description.length >= 70 && p.seo.description.length <= 160, `${p.path} description ${p.seo.description.length}`);
@@ -117,11 +117,13 @@ test("each page is written in its own language, with its own title and descripti
     assert.equal(p.work.items.length, 5);
     assert.equal(p.ways.items.length, 3);
   }
-  for (const s of strings(en)) if (s !== en.htmlLang) assert.doesNotMatch(s, /[\u0900-\u097f]/, s);
+  for (const s of strings(en)) if (s !== en.htmlLang) assert.doesNotMatch(s, /[\u0900-\u097f\u0c80-\u0cff]/, s);
+  // Kannada copy is in Kannada script, with no Hindi or Marathi left in it.
+  assert.deepEqual(strings(kn).filter((s) => /[\u0900-\u0963\u0966-\u097f]/.test(s)), []);
   // Hindi and Marathi share a script but must not share sentences.
   const shared = strings(hi).filter((s) => /[\u0900-\u097f]/.test(s) && s.length > 25 && strings(mr).includes(s));
   assert.deepEqual(shared, []);
-  assert.equal(new Set(helperJobsPages.map((p) => p.seo.title)).size, 3);
+  assert.equal(new Set(helperJobsPages.map((p) => p.seo.title)).size, 4);
   // Marathi letters and words must not leak into Hindi, or the other way round.
   assert.deepEqual(strings(hi).filter((s) => /[ळॲ]|आणि|आहे/.test(s)), []);
   assert.deepEqual(strings(mr).filter((s) => /(?:^|\s)(?:और|है|हैं|नहीं|करें)(?:\s|।|$)|।/.test(s)), []);
@@ -133,6 +135,7 @@ test("canonical, hreflang and social locale are right for each language", () => 
     { hreflang: "en", href: "https://meehelp.in/jobs/" },
     { hreflang: "hi", href: "https://meehelp.in/hi/jobs/" },
     { hreflang: "mr", href: "https://meehelp.in/mr/jobs/" },
+    { hreflang: "kn", href: "https://meehelp.in/kn/jobs/" },
     { hreflang: "x-default", href: "https://meehelp.in/jobs/" },
   ]);
   assert.deepEqual(helperHreflang("production"), []);
@@ -171,7 +174,7 @@ test("structured data is WebPage and breadcrumbs only: no JobPosting", () => {
 });
 
 test("city names cover the active cities and helper facts are in the evidence ledger", () => {
-  for (const lang of ["en", "hi", "mr"] as const) assert.deepEqual(Object.keys(helperCityNames[lang]).sort(), cities.map((c) => c.slug).sort(), lang);
+  for (const lang of ["en", "hi", "mr", "kn"] as const) assert.deepEqual(Object.keys(helperCityNames[lang]).sort(), cities.map((c) => c.slug).sort(), lang);
   const ids = evidence.map((e) => e.id);
   const used = new Set<string>(Object.values(helperEvidence).flat());
   for (const id of used) assert.ok(ids.includes(id), id);

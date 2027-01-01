@@ -26,7 +26,7 @@ export const intentTargets: Record<ServiceSlug, Record<BusinessModel, IntentTarg
     marketplace: {
       primaryIntent: "Find and hire a maid / house help directly for a regular arrangement",
       primaryKeyword: "maid near me",
-      supportingKeywords: ["hire maid", "find maid", "house help near me", "domestic helper near me", "maid hiring app", "domestic helper app", "find maid directly", "full-time maid", "24-hour maid", "live-in maid", "part-time maid"],
+      supportingKeywords: ["hire maid", "find maid", "house help near me", "domestic helper near me", "maid hiring app", "domestic helper app", "find maid directly", "part-time maid"],
       proposition: "Search helpers, buy a contact plan, contact and hire directly; salary agreed with the helper",
       cityKeywords: ["maid in {city}", "house help in {city}", "domestic helper in {city}"],
     },
@@ -105,6 +105,16 @@ export const intentTargets: Record<ServiceSlug, Record<BusinessModel, IntentTarg
   },
 };
 
+/** Hiring pages (src/data/hiring-pages.ts): one way of hiring each. Moved off /maid/, which keeps "maid near me". */
+export const hiringIntents = {
+  "full-time-maid": {
+    primaryIntent: "Find and hire a full-time maid who lives in",
+    primaryKeyword: "full-time maid",
+    supportingKeywords: ["24-hour maid", "live-in maid", "permanent maid for home", "full-time maid near me", "stay at home maid", "live-in maid agency"],
+    proposition: "What full-time and live-in mean, what to agree first, then contact helpers directly in the app",
+  },
+} as const;
+
 /** On-demand product pages (src/data/products.ts). Separate intents from their service hub — never canonical to it. */
 export const productIntents = {
   "one-time-cleaning": {
@@ -143,7 +153,7 @@ export const guideIntents: Record<string, { primaryIntent: string; primaryKeywor
  * targets; no search volume is claimed.
  */
 export const helperJobsIntents: Record<
-  "en" | "hi" | "mr",
+  "en" | "hi" | "mr" | "kn",
   { primaryIntent: string; primaryKeyword: string; supportingKeywords: readonly string[]; proposition: string }
 > = {
   en: {
@@ -189,6 +199,19 @@ export const helperJobsIntents: Record<
       "पार्ट टाइम घरकाम",
     ],
     proposition: "MeeHelp Partner ॲपमधून घराजवळचे काम, कमाईचे उदाहरण आणि सर्व शुल्क आधीच लिहिलेले",
+  },
+  kn: {
+    primaryIntent: "ಮನೆ ಹತ್ತಿರ ಮನೆ ಕೆಲಸ ಹುಡುಕುವುದು (ಕೆಲಸ ಹುಡುಕುವವರು)",
+    primaryKeyword: "ಮನೆ ಕೆಲಸ ಬೇಕಾಗಿದೆ",
+    supportingKeywords: [
+      "ಮನೆ ಕೆಲಸ ಬೇಕು",
+      "mane kelasa jobs",
+      "ಅಡುಗೆ ಕೆಲಸ",
+      "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಕೆಲಸ ಬೇಕಾಗಿದೆ",
+      "ಪಾರ್ಟ್ ಟೈಮ್ ಕೆಲಸ",
+      "ಮಗು ನೋಡಿಕೊಳ್ಳುವ ಕೆಲಸ",
+    ],
+    proposition: "MeeHelp Partner ಆ್ಯಪ್‌ನಿಂದ ಮನೆ ಹತ್ತಿರದ ಕೆಲಸ, ಉದಾಹರಣೆ ಲೆಕ್ಕ ಮತ್ತು ಎಲ್ಲಾ ಶುಲ್ಕ ಮೊದಲೇ ಬರೆದಿದೆ",
   },
 };
 

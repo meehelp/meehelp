@@ -5,6 +5,7 @@
 import { cities } from "@/data/cities";
 import { home } from "@/data/home";
 import { pricingPage } from "@/data/plans";
+import { hiringPagePath, hiringPages } from "@/data/hiring-pages";
 import { productPath, products } from "@/data/products";
 import { salaryGuides } from "@/data/salary-guides";
 import { localities } from "@/data/localities";
@@ -23,6 +24,7 @@ import type {
   BusinessModel,
   City,
   CitySlug,
+  HiringPage,
   Locality,
   LocalityServiceContent,
   OnDemandProduct,
@@ -163,7 +165,7 @@ export function getVisibleTestimonials(stage: SiteStage = siteStage): Testimonia
   return testimonials;
 }
 
-export type RouteKind = "home" | "service" | "service-city" | "locality" | "pricing" | "product" | "guide" | "jobs";
+export type RouteKind = "home" | "service" | "service-city" | "locality" | "pricing" | "product" | "guide" | "hiring" | "jobs";
 
 /** The pricing page is held in review until prices may be shown on production. */
 export function pricingPageStatus(stage: SiteStage = siteStage): PublishStatus {
@@ -204,6 +206,16 @@ export function isSalaryGuideBuilt(g: SalaryGuide, stage: SiteStage = siteStage)
 
 export function getBuiltSalaryGuides(stage: SiteStage = siteStage): SalaryGuide[] {
   return salaryGuides.filter((g) => isSalaryGuideBuilt(g, stage));
+}
+
+/** A hiring page (/full-time-maid/) is only as published as its own copy AND its service's marketplace hub. */
+export function hiringPageStatus(p: HiringPage): PublishStatus {
+  const service = getService(p.service);
+  return service ? combineStatus(p.publishStatus, serviceHubStatus(service)) : "draft";
+}
+
+export function getBuiltHiringPages(stage: SiteStage = siteStage): HiringPage[] {
+  return hiringPages.filter((p) => isBuilt(hiringPageStatus(p), stage) && inStageScope(hiringPagePath(p.slug), stage));
 }
 
 /** Whether /pricing/ is built for the stage. */
@@ -254,7 +266,10 @@ export function getSiteRoutes(stage: SiteStage = siteStage): SiteRoute[] {
   for (const g of getBuiltSalaryGuides(stage)) {
     add({ path: salaryGuidePath(g), kind: "guide", model: "marketplace", ...guideSeo(g), status: salaryGuideStatus(g), updatedAt: g.updatedAt });
   }
-  // Helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/): in review until the business publishes them.
+  for (const p of getBuiltHiringPages(stage)) {
+    add({ path: hiringPagePath(p.slug), kind: "hiring", model: "marketplace", ...p.seo, status: hiringPageStatus(p), updatedAt: p.updatedAt });
+  }
+  // Helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/, /kn/jobs/): in review until the business publishes them.
   for (const p of getBuiltHelperJobs(stage)) {
     add({ path: p.path, kind: "jobs", model: "both", ...p.seo, status: p.publishStatus, updatedAt: p.updatedAt });
   }

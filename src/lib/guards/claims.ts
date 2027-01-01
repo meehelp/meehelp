@@ -276,12 +276,12 @@ export const salaryGuideClaimPattern =
   /\baverages?\b|\bminimum (?:wages?|salary|salaries|pay|rates?)\b|\bgovernment(?:-| )?(?:rates?|fixed|approved|notified|mandated)\b|\b(?:legal|statutory|official|prescribed|recommended) (?:rates?|salary|salaries|wages?|minimum)\b|\blegally (?:required|must|obliged)\b|\byou must (?:legally )?pay\b/i;
 
 /**
- * Helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/). Income and job promises that must
- * never appear, in any of the three languages. The page's own denials ("it is not a promise")
+ * Helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/, /kn/jobs/). Income and job promises that must
+ * never appear, in any of the four languages. The page's own denials ("it is not a promise")
  * use other words, so they pass.
  */
 export const helperPromisePattern =
-  /\bguarantee(?:d|s)?\b|\bassured\b|\b(?:fixed|average|typical|minimum|usual) (?:monthly )?(?:income|earnings?|pay)\b|\bearn up to\b|\bdaily work\b|\bvacanc(?:y|ies)\b|\bhiring now\b|\bimmediate joining\b|गारंटी|गॅरंटी|हमखास|पक्की (?:कमाई|नौकरी)|खात्रीशीर|औसत|सरासरी/i;
+  /\bguarantee(?:d|s)?\b|\bassured\b|\b(?:fixed|average|typical|minimum|usual) (?:monthly )?(?:income|earnings?|pay)\b|\bearn up to\b|\bdaily work\b|\bvacanc(?:y|ies)\b|\bhiring now\b|\bimmediate joining\b|गारंटी|गॅरंटी|हमखास|पक्की (?:कमाई|नौकरी)|खात्रीशीर|औसत|सरासरी|ಗ್ಯಾರಂಟಿ|ಖಾತರಿ|ಖಚಿತ (?:ಆದಾಯ|ಸಂಪಾದನೆ|ಕೆಲಸ)|ಸರಾಸರಿ|ಖಾಲಿ ಹುದ್ದೆ/i;
 
 /**
  * GST may be named on helper pages only as part of what the app takes from the
@@ -290,6 +290,6 @@ export const helperPromisePattern =
  */
 export const helperGstPhrase = /\b5% GST\b|(?<=15%|\u20b9100) \+ GST\b/g;
 
-/** Helpers mark days and shifts; they do not set their own hours. English, Hindi, Marathi. */
+/** Helpers mark days and shifts; they do not set their own hours. English, Hindi, Marathi, Kannada. */
 export const helperOwnHoursPattern =
-  /\b(?:choose|set|pick|decide) your (?:own )?(?:hours|timings?|working hours)\b|\bflexible (?:hours|timings?|work)\b|\bwork (?:whenever|any ?time) you (?:want|like)\b|घंटे (?:आप )?(?:खुद|अपनी मर्ज़ी)|जब (?:चाहें|मन हो) (?:तब )?काम|तास तुम्ही(?:च)? (?:निवडा|ठरवा)|हवे तेव्हा काम/i;
+  /\b(?:choose|set|pick|decide) your (?:own )?(?:hours|timings?|working hours)\b|\bflexible (?:hours|timings?|work)\b|\bwork (?:whenever|any ?time) you (?:want|like)\b|घंटे (?:आप )?(?:खुद|अपनी मर्ज़ी)|जब (?:चाहें|मन हो) (?:तब )?काम|तास तुम्ही(?:च)? (?:निवडा|ठरवा)|हवे तेव्हा काम|ಬೇಕಾದಾಗ ಕೆಲಸ|ಗಂಟೆಗಳನ್ನು ನೀವೇ|ಸಮಯವನ್ನು ನೀವೇ/i;

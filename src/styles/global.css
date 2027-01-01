@@ -1536,6 +1536,13 @@ code {
   text-align: right;
   white-space: nowrap;
 }
+.hiring-table :is(td, thead th):last-child {
+  text-align: left;
+  white-space: normal;
+}
+.hiring-table :is(th, td) {
+  vertical-align: top;
+}
 .salary-table tbody tr:last-child > * {
   border-bottom: 0;
 }

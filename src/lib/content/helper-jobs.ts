@@ -1,5 +1,5 @@
 /**
- * Helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/): publishing state,
+ * Helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/, /kn/jobs/): publishing state,
  * token filling, the earnings sum and the hreflang set. Amounts come from
  * `helperFigures` in src/data/helper-jobs.ts and are formatted only here.
  */
@@ -18,7 +18,7 @@ export function getBuiltHelperJobs(stage: SiteStage = siteStage): HelperJobsPage
   return helperJobsPages.filter((p) => isHelperJobsBuilt(p, stage));
 }
 
-/** The page for URL segments ["jobs"], ["hi","jobs"] or ["mr","jobs"], whatever its status. */
+/** The page for URL segments ["jobs"], ["hi","jobs"], ["mr","jobs"] or ["kn","jobs"], whatever its status. */
 export function findHelperJobs(segments: string[]): HelperJobsPage | undefined {
   const path = `/${segments.join("/")}/`;
   return helperJobsPages.find((p) => p.path === path);
@@ -39,8 +39,8 @@ const month = (o: { pay: number; charge: number }) => {
 /** The worked example: 2 orders a day × 26 days, at the 2-hour and the 3-hour rate. */
 export const helperExample = { orders, twoHour: month(f.twoHour), threeHour: month(f.threeHour) } as const;
 
-const joinWord: Record<HelperLang, string> = { en: "or", hi: "या", mr: "किंवा" };
-const andWord: Record<HelperLang, string> = { en: "and", hi: "और", mr: "आणि" };
+const joinWord: Record<HelperLang, string> = { en: "or", hi: "या", mr: "किंवा", kn: "ಅಥವಾ" };
+const andWord: Record<HelperLang, string> = { en: "and", hi: "और", mr: "आणि", kn: "ಮತ್ತು" };
 const list = (items: string[], word: string) => `${items.slice(0, -1).join(", ")} ${word} ${items.at(-1)}`;
 
 const tokens = (lang: HelperLang): Record<string, string> => ({

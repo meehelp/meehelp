@@ -1,5 +1,6 @@
 /**
- * HELPER RECRUITMENT PAGES — /jobs/ (English), /hi/jobs/ (Hindi), /mr/jobs/ (Marathi).
+ * HELPER RECRUITMENT PAGES — /jobs/ (English), /hi/jobs/ (Hindi), /mr/jobs/ (Marathi),
+ * /kn/jobs/ (Kannada).
  * For people looking for domestic work. The one action is getting the MeeHelp
  * Partner app; nothing here sells the customer app.
  *
@@ -20,13 +21,13 @@
  *   - Short sentences and large icons first, details in labelled sections.
  *   - No vacancies, employers, joining dates or JobPosting markup.
  *   - Each language is written for its readers. They are not word-for-word
- *     translations, so change all three when a fact changes.
+ *     translations, so change all four when a fact changes.
  *
  * Every mechanic is backed by the hp.* and biz.helper-* items in src/data/evidence.ts.
  */
 import type { PublishStatus } from "@/lib/content/types";
 
-export type HelperLang = "en" | "hi" | "mr";
+export type HelperLang = "en" | "hi" | "mr" | "kn";
 
 /** Amounts shown in the MeeHelp Partner app, checked on `checkedOn`. Update them together. */
 export const helperFigures = {
@@ -83,7 +84,7 @@ export interface HelperJobsPage {
   /** <html lang> */
   htmlLang: string;
   /** Open Graph locale */
-  ogLocale: "en_IN" | "hi_IN" | "mr_IN";
+  ogLocale: "en_IN" | "hi_IN" | "mr_IN" | "kn_IN";
   /** The language's own name, for the language switch. */
   languageName: string;
   /** Google Play page language. */
@@ -556,11 +557,150 @@ const mr: HelperJobsPage = {
   closing: { title: "MeeHelp Partner ॲपने सुरुवात करा", text: "आधी शुल्क वाचा, मग तयार असाल तेव्हा नोंदणी करा." },
 };
 
-export const helperJobsPages: HelperJobsPage[] = [en, hi, mr];
+const kn: HelperJobsPage = {
+  lang: "kn",
+  path: "/kn/jobs/",
+  htmlLang: "kn-IN",
+  ogLocale: "kn_IN",
+  languageName: "ಕನ್ನಡ",
+  playLanguage: "kn",
+  publishStatus: "review",
+  updatedAt: "2027-01-01",
+  seo: {
+    title: "ಮನೆ ಹತ್ತಿರ ಮನೆ ಕೆಲಸ, ಅಡುಗೆ, ಆರೈಕೆ ಕೆಲಸ | MeeHelp Partner",
+    description:
+      "ಮನೆ ಕೆಲಸ ಬೇಕಾ? ಮನೆ ಹತ್ತಿರ ಸ್ವಚ್ಛತೆ, ಅಡುಗೆ, ಮಕ್ಕಳ ಮತ್ತು ವೃದ್ಧರ ಆರೈಕೆ ಕೆಲಸ ಹುಡುಕಿ. ಆ್ಯಪ್‌ನಲ್ಲಿ ದಿನ ಮತ್ತು ಶಿಫ್ಟ್ ಆರಿಸಿ. ನೋಂದಣಿ, ಕೆಲಸದ ಶುಲ್ಕ ಇದೆ.",
+  },
+  linkText: "ಕೆಲಸ ಹುಡುಕಿ",
+  breadcrumb: "ಕೆಲಸ ಹುಡುಕಿ",
+  ui: {
+    skip: "ನೇರವಾಗಿ ಮಾಹಿತಿಗೆ ಹೋಗಿ",
+    helperLabel: "ಕೆಲಸ ಮಾಡುವವರಿಗೆ",
+    languageLabel: "ನಿಮ್ಮ ಭಾಷೆ ಆರಿಸಿ",
+    otherLanguages: "ಈ ಪುಟವನ್ನು ಬೇರೆ ಭಾಷೆಯಲ್ಲಿ ಓದಿ:",
+    familyPrompt: "ನಿಮ್ಮ ಮನೆಗೆ ಕೆಲಸದವರು ಬೇಕಾ?",
+    familyLink: "ಕುಟುಂಬಗಳ ಪುಟ ತೆರೆಯಿರಿ",
+    downloadSmall: "Google Play ನಲ್ಲಿ MeeHelp Partner",
+    download: "ಆ್ಯಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    privacy: "ಪ್ರೈವಸಿ ಪಾಲಿಸಿ (ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ)",
+  },
+  hero: {
+    headline: "ನಿಮ್ಮ ಮನೆ ಹತ್ತಿರ ಮನೆ ಕೆಲಸ, ಅಡುಗೆ ಮತ್ತು ಆರೈಕೆ ಕೆಲಸ ಹುಡುಕಿ",
+    points: [
+      { icon: "pin", text: "ನಿಮ್ಮ ಏರಿಯಾ ಹತ್ತಿರದ ಕೆಲಸ ನೋಡಿ" },
+      { icon: "calendar", text: "ನೀವು ಕೆಲಸ ಮಾಡಬಹುದಾದ ದಿನ ಮತ್ತು ಶಿಫ್ಟ್ ಆರಿಸಿ" },
+      { icon: "rupee", text: "ಮುಗಿಸಿದ ಪ್ರತಿ ಆರ್ಡರ್‌ಗೆ ಹಣ." },
+    ],
+    exampleLink: "ಉದಾಹರಣೆ ನೋಡಿ",
+    requirement: "Android ಫೋನ್ ಬೇಕು. ವಯಸ್ಸು 18 ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು ಇರಬೇಕು.",
+    chargesNote: "ನೋಂದಣಿ ಮತ್ತು ಕೆಲಸದ ಶುಲ್ಕ ಇದೆ.",
+    chargesLink: "ಎಲ್ಲಾ ಶುಲ್ಕ ನೋಡಿ",
+    imageAlt: "ಮನೆಯ ಅಡುಗೆಮನೆಯಲ್ಲಿ ಅಡುಗೆ ಮಾಡುತ್ತಿರುವ ಇಬ್ಬರು",
+  },
+  earnings: {
+    title: "ಎಷ್ಟು ಹಣ ಸಿಗಬಹುದು?",
+    label: "ಉದಾಹರಣೆ ಮಾತ್ರ",
+    amount: "ತಿಂಗಳಿಗೆ ಸುಮಾರು {min}–{max}, ಶುಲ್ಕ ಕಳೆಯುವ ಮೊದಲು",
+    condition: "ನೀವು {days} ದಿನ, ದಿನಕ್ಕೆ {perDay} ಆರ್ಡರ್ ಮುಗಿಸಿದರೆ. ಪ್ರತಿ ಆರ್ಡರ್ 2 ರಿಂದ 3 ಗಂಟೆ ಇದ್ದರೆ.",
+    columns: ["ನಿಮ್ಮ ಆರ್ಡರ್‌ಗಳು", "2 ಗಂಟೆಯದು", "3 ಗಂಟೆಯದು"],
+    rowPay: "ಒಂದು ಆರ್ಡರ್‌ನ ಹಣ",
+    rowMonth: "{perDay} ಆರ್ಡರ್ × {days} ದಿನ = {orders} ಆರ್ಡರ್",
+    rowCharges: "ಆ್ಯಪ್ ಶುಲ್ಕ ({commission}% + GST)",
+    rowLeft: "ಶುಲ್ಕ ಕಳೆದ ನಂತರ",
+    notes: [
+      "ಇದು ಭರವಸೆ ಅಲ್ಲ. ಎಲ್ಲರಿಗೂ ಸಾಮಾನ್ಯವಾಗಿ ಇಷ್ಟು ಸಿಗುತ್ತದೆ ಎಂದೂ ಅಲ್ಲ.",
+      "ಇದು ನಿಮ್ಮ ಏರಿಯಾ, ಕೆಲಸದ ದಿನ ಮತ್ತು ಶಿಫ್ಟ್ ಮೇಲೆ ಅವಲಂಬಿಸಿದೆ. ದಿನವೂ {perDay} ಆರ್ಡರ್ ಸಿಗದೇ ಇರಬಹುದು.",
+      "ಆ ತಿಂಗಳು ಆ್ಯಪ್ ವಾಲೆಟ್‌ಗೆ ಹಣ ಹಾಕದಿದ್ದರೆ, ಪ್ರತಿ ಆರ್ಡರ್‌ಗೆ {extra} + GST ಹೆಚ್ಚಾಗಿ ಕಡಿತವಾಗುತ್ತದೆ.",
+      "ನೋಂದಣಿ, ಕೆಲಸದ ಜಾಕೆಟ್ ಮತ್ತು ಓಡಾಟದ ಖರ್ಚನ್ನು ಇಲ್ಲಿ ಕಳೆದಿಲ್ಲ.",
+    ],
+    moreTitle: "ಈ ಲೆಕ್ಕ ಹೇಗೆ ಮಾಡಿದೆವು?",
+    more: [
+      "ಆ್ಯಪ್ ಶುಲ್ಕ ಅಂದರೆ {commission}% ಕಮಿಷನ್ ಮತ್ತು ಆ ಕಮಿಷನ್ ಮೇಲೆ {gst}% GST. ಇದು ನಿಮ್ಮ ಆ್ಯಪ್ ವಾಲೆಟ್‌ನಿಂದ ಕಡಿತವಾಗುತ್ತದೆ.",
+      "ನಿಮ್ಮ ಏರಿಯಾದಲ್ಲಿ ಎಷ್ಟು ಆರ್ಡರ್ ಇದೆ, ನೀವು ಯಾವುದನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತೀರಿ ಮತ್ತು ಎಷ್ಟು ದಿನ ಕೆಲಸ ಮಾಡುತ್ತೀರಿ ಎಂಬುದರ ಮೇಲೆ ಹಣ ಬದಲಾಗುತ್ತದೆ.",
+      "ಈ ದರಗಳು MeeHelp Partner ಆ್ಯಪ್‌ನವು. 31 ಡಿಸೆಂಬರ್ 2026 ರಂದು ನೋಡಿದ್ದೇವೆ. ಇವು ಬದಲಾಗಬಹುದು.",
+    ],
+  },
+  work: {
+    title: "ಯಾವ ಕೆಲಸ ಸಿಗಬಹುದು?",
+    tiles: [
+      { icon: "maid", label: "ಸ್ವಚ್ಛತೆ, ಮನೆ ಕೆಲಸ" },
+      { icon: "cook", label: "ಅಡುಗೆ ಕೆಲಸ" },
+      { icon: "nanny", label: "ಮಕ್ಕಳನ್ನು ನೋಡಿಕೊಳ್ಳುವುದು" },
+      { icon: "patient", label: "ವೃದ್ಧರ, ರೋಗಿಗಳ ಆರೈಕೆ" },
+    ],
+    moreTitle: "ಪ್ರತಿ ಕೆಲಸದಲ್ಲಿ ಏನು ಮಾಡಬೇಕು?",
+    items: [
+      { title: "ಸ್ವಚ್ಛತೆ ಮತ್ತು ಮನೆ ಕೆಲಸ", text: "ಕಸ ಗುಡಿಸುವುದು, ನೆಲ ಒರೆಸುವುದು, ಪಾತ್ರೆ, ಬಟ್ಟೆ, ಧೂಳು ಒರೆಸುವುದು ಮತ್ತು ಬಾತ್‌ರೂಮ್ ಸ್ವಚ್ಛತೆ." },
+      { title: "ಅಡುಗೆ ಕೆಲಸ", text: "ತಿಂಡಿ, ಮಧ್ಯಾಹ್ನದ ಮತ್ತು ರಾತ್ರಿಯ ಊಟ, ಟಿಫಿನ್. ಮನೆಯವರಿಗೆ ಇಷ್ಟವಾಗುವ ರೀತಿಯಲ್ಲಿ." },
+      { title: "ಮಕ್ಕಳನ್ನು ನೋಡಿಕೊಳ್ಳುವ ಕೆಲಸ", text: "ಮಗುವಿಗೆ ಊಟ ಮಾಡಿಸುವುದು, ಸ್ನಾನ ಮಾಡಿಸುವುದು, ಆಟ ಆಡಿಸುವುದು ಮತ್ತು ಮಲಗಿಸುವುದು." },
+      { title: "ವೃದ್ಧರ ಆರೈಕೆ", text: "ನಡೆಯಲು, ಊಟ ಮಾಡಲು, ಸ್ನಾನ ಮಾಡಲು ಮತ್ತು ದಿನದ ಕೆಲಸಗಳಿಗೆ ಸಹಾಯ.", note: "ಆ್ಯಪ್‌ನಲ್ಲಿ “ರೋಗಿಗಳ ಆರೈಕೆ” ಆರಿಸಿ." },
+      { title: "ರೋಗಿಗಳ ಆರೈಕೆ", text: "ಮನೆಯಲ್ಲಿ ಹುಷಾರಿಲ್ಲದವರಿಗೆ ಊಟ, ಸ್ನಾನ ಮತ್ತು ಓಡಾಡಲು ಸಹಾಯ. ಇಂಜೆಕ್ಷನ್ ಕೊಡುವುದು ಅಥವಾ ನರ್ಸ್ ಕೆಲಸ ಇಲ್ಲ." },
+    ],
+    imageAlt: "ಮನೆಯಲ್ಲಿ ಮಗುವನ್ನು ನೋಡಿ ನಗುತ್ತಿರುವ ಇಬ್ಬರು ಮಹಿಳೆಯರು",
+  },
+  ways: {
+    title: "ಪಾರ್ಟ್ ಟೈಮ್, ಫುಲ್ ಟೈಮ್ ಮತ್ತು ಆರ್ಡರ್ ಕೆಲಸ: ವ್ಯತ್ಯಾಸ ಏನು?",
+    items: [
+      { title: "ಪಾರ್ಟ್ ಟೈಮ್ ಕೆಲಸ", text: "ಪ್ರತಿ ತಿಂಗಳು ಒಂದೇ ಮನೆಯಲ್ಲಿ ಕೆಲಸ. ದಿನಕ್ಕೆ 2, 4, 6, 8, 10 ಅಥವಾ 12 ಗಂಟೆ ಆರಿಸಿ. ಸಂಬಳವನ್ನು ನೀವು ಮತ್ತು ಕುಟುಂಬ ಮಾತಾಡಿ ನಿರ್ಧರಿಸುತ್ತೀರಿ." },
+      { title: "ಫುಲ್ ಟೈಮ್ ಕೆಲಸ", text: "ಗ್ರಾಹಕರ ಮನೆಯಲ್ಲೇ ಇದ್ದು ಕೆಲಸ (24 ಗಂಟೆ). ಶುರು ಮಾಡುವ ಮೊದಲು ಸಂಬಳ, ವಿಶ್ರಾಂತಿ ಸಮಯ ಮತ್ತು ರಜೆ ಮಾತಾಡಿಕೊಳ್ಳಿ." },
+      { title: "ಗಂಟೆ ಲೆಕ್ಕದ ಆರ್ಡರ್", text: "ಒಂದು ಸಲಕ್ಕೆ ಒಂದು ಕೆಲಸ, 2 ಗಂಟೆಯಿಂದ. ಕೆಲಸ ಮುಗಿದ ಮೇಲೆ ಗ್ರಾಹಕರು ನಿಮಗೆ ಹಣ ಕೊಡುತ್ತಾರೆ." },
+    ],
+    note: "ಆ್ಯಪ್‌ನಲ್ಲಿ ಪಾರ್ಟ್ ಟೈಮ್ ಮತ್ತು ಫುಲ್ ಟೈಮ್ ಕೆಲಸವನ್ನು “ನಿಯಮಿತ ಕೆಲಸ” ಅಥವಾ “ಸ್ಥಿರ ಕೆಲಸ” ಎಂದು, ಗಂಟೆ ಲೆಕ್ಕದ ಕೆಲಸವನ್ನು “ಆರ್ಡರ್ ಕೆಲಸ” ಎಂದು ಬರೆದಿದೆ.",
+  },
+  start: {
+    title: "ಹೇಗೆ ಶುರು ಮಾಡುವುದು?",
+    steps: [
+      { icon: "download", title: "MeeHelp Partner ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ", text: "ಈ ಪುಟದ ಬಟನ್ ಒತ್ತಿ. Google Play ತೆರೆಯುತ್ತದೆ." },
+      { icon: "language", title: "ನಿಮ್ಮ ಭಾಷೆ ಆರಿಸಿ", text: "ಕನ್ನಡ, ಹಿಂದಿ, English ಮತ್ತು ಬೇರೆ ಭಾಷೆಗಳಿವೆ." },
+      { icon: "mobile", title: "ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ", text: "SMS ನಲ್ಲಿ ಒಂದು ಕೋಡ್ ಬರುತ್ತದೆ. ಅದನ್ನು ಆ್ಯಪ್‌ನಲ್ಲಿ ಹಾಕಿ." },
+      { icon: "card", title: "ಆಧಾರ್ ಕಾರ್ಡ್ ಮತ್ತು ನಿಮ್ಮ ಫೋಟೋ ಕೊಡಿ", text: "ಕಾರ್ಡ್‌ನ ಮುಂದಿನ ಮತ್ತು ಹಿಂದಿನ ಫೋಟೋ, ಜೊತೆಗೆ ನಿಮ್ಮ ಒಂದು ಫೋಟೋ ತೆಗೆಯಿರಿ." },
+      { icon: "bag", title: "ನಿಮ್ಮ ಕೆಲಸ ಆರಿಸಿ", text: "ನಿಮಗೆ ಗೊತ್ತಿರುವ ಕೆಲಸ ಆರಿಸಿ. ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಆರಿಸಬಹುದು. ನಂತರ ಗಂಟೆ ಮತ್ತು ಏರಿಯಾ ತುಂಬಿ." },
+      { icon: "read", title: "ಶುಲ್ಕ ಓದಿ, ನಂತರ ಹಣ ಕಟ್ಟಿ", text: "ಈಗ ಆ್ಯಪ್ ನೋಂದಣಿ ಹಣ ಕೇಳುತ್ತದೆ. ಮೊದಲು ಈ ಪುಟದಲ್ಲಿರುವ ಶುಲ್ಕ ಓದಿ." },
+    ],
+    moreTitle: "ಪ್ರತಿ ಹಂತದ ಬಗ್ಗೆ ಇನ್ನಷ್ಟು ಓದಿ",
+    after: "ನೋಂದಣಿ ಆದ ಮೇಲೆ ತರಬೇತಿಯಲ್ಲಿ ಆರ್ಡರ್, ಸ್ಥಿರ ಕೆಲಸ ಮತ್ತು ಪ್ಲಾನ್ ಬಗ್ಗೆ ವಿವರಿಸುತ್ತಾರೆ.",
+  },
+  charges: {
+    title: "ನೀವು ಎಷ್ಟು ಹಣ ಕಟ್ಟಬೇಕು?",
+    intro: "ಆ್ಯಪ್‌ನಲ್ಲಿ ಹಣ ಕಟ್ಟುವ ಮೊದಲು ಇದನ್ನು ಓದಿ.",
+    items: [
+      { name: "ನೋಂದಣಿ", amount: "{registration}", brief: "ಸ್ಥಿರ ಕೆಲಸ ಮತ್ತು ಆರ್ಡರ್ ಎರಡೂ ಆರಿಸಿದರೆ {registrationBoth}.", text: "ಸ್ಥಿರ ಕೆಲಸಕ್ಕೆ ಅಥವಾ ಆರ್ಡರ್ ಕೆಲಸಕ್ಕೆ. ಎರಡೂ ಆರಿಸಿದರೆ {registrationBoth}. ವಿವರ ತುಂಬಿದ ಮೇಲೆ ಆ್ಯಪ್ ಇದನ್ನು ಕೇಳುತ್ತದೆ." },
+      { name: "ಕೆಲಸದ ಜಾಕೆಟ್", amount: "{jacket}", brief: "ಆರ್ಡರ್ ಕೆಲಸಕ್ಕೆ ಮಾತ್ರ, ಮೊದಲ ಆರ್ಡರ್‌ಗೆ ಮುಂಚೆ.", text: "ಆರ್ಡರ್ ಕೆಲಸಕ್ಕೆ ಮಾತ್ರ. ಆರ್ಡರ್ ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ಜಾಕೆಟ್ ಖರೀದಿಸಬೇಕು." },
+      { name: "ಪ್ರತಿ ಆರ್ಡರ್ ಮೇಲೆ ಕಮಿಷನ್", amount: "{commission}% + GST", brief: "{pay2} ಆರ್ಡರ್‌ಗೆ ಸುಮಾರು {charge2}.", text: "ಆರ್ಡರ್ ಹಣದ {commission}%, ಮತ್ತು ಆ ಕಮಿಷನ್ ಮೇಲೆ {gst}% GST. {pay2} ಆರ್ಡರ್‌ಗೆ ಸುಮಾರು {charge2}. ಇದು ನಿಮ್ಮ ಆ್ಯಪ್ ವಾಲೆಟ್‌ನಿಂದ ಕಡಿತವಾಗುತ್ತದೆ." },
+      { name: "ವಾಲೆಟ್‌ಗೆ ಹಣ ಹಾಕದಿದ್ದರೆ", amount: "ಪ್ರತಿ ಆರ್ಡರ್‌ಗೆ {extra} + GST", brief: "ಹಣ ಹಾಕದ ತಿಂಗಳಲ್ಲಿ, {commission}% ಜೊತೆಗೆ.", text: "ನೀವು ವಾಲೆಟ್‌ಗೆ {topups} ಹಾಕದ ತಿಂಗಳಲ್ಲಿ, ಕಮಿಷನ್ ಜೊತೆಗೆ ಇದೂ ಕಡಿತವಾಗುತ್ತದೆ, {gst}% GST ಸೇರಿ. ಆರ್ಡರ್ ರದ್ದು ಮಾಡಿದ ನಂತರವೂ ಇದು ಬರಬಹುದು." },
+      { name: "ದಂಡ", amount: "ಆ್ಯಪ್‌ನಲ್ಲಿ ನೋಡಿ", brief: "ತಡವಾಗಿ ಬಂದರೆ, ರದ್ದು ಮಾಡಿದರೆ ಅಥವಾ ಕೊಟ್ಟ ಆರ್ಡರ್ ತೆಗೆದುಕೊಳ್ಳದಿದ್ದರೆ.", text: "ತಡವಾಗಿ ತಲುಪಿದರೆ, ಆರ್ಡರ್ ರದ್ದು ಮಾಡಿದರೆ ಅಥವಾ ನಿಮಗೆ ಕೊಟ್ಟ ಆರ್ಡರ್ ತೆಗೆದುಕೊಳ್ಳದಿದ್ದರೆ ಆ್ಯಪ್ ದಂಡ ಹಾಕಬಹುದು. ಮೊದಲು ಆ್ಯಪ್‌ನಲ್ಲಿ ನಿಯಮ ಓದಿ." },
+      { name: "ಸ್ಥಿರ ಕೆಲಸದ ಪ್ಲಾನ್", amount: "ನಿಮ್ಮ ಇಷ್ಟ", brief: "ಬೆಲೆ ಮೊದಲು ಆ್ಯಪ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ.", text: "ಕುಟುಂಬಗಳಿಗೆ ನೀವೇ ಮೆಸೇಜ್ ಮಾಡಲು ಪ್ಲಾನ್ ತೆಗೆದುಕೊಳ್ಳಬಹುದು. ಹಣ ಕಟ್ಟುವ ಮೊದಲು ಆ್ಯಪ್ ಬೆಲೆ ತೋರಿಸುತ್ತದೆ." },
+    ],
+    after: "ಈ ಹಣ ಕಟ್ಟಿದರೆ ಕೆಲಸ ಸಿಕ್ಕೇ ಸಿಗುತ್ತದೆ ಎಂದು ಅರ್ಥವಲ್ಲ. ಹಣ ಕಟ್ಟುವ ಮೊದಲು ಸ್ಕ್ರೀನ್ ಮೇಲಿನ ಮೊತ್ತ ನೋಡಿ.",
+    moreTitle: "ಪ್ರತಿ ಶುಲ್ಕದ ಬಗ್ಗೆ ಇನ್ನಷ್ಟು ಓದಿ",
+    checked: "ಈ ಮೊತ್ತಗಳನ್ನು 31 ಡಿಸೆಂಬರ್ 2026 ರಂದು ನೋಡಿದ್ದೇವೆ.",
+  },
+  faqs: {
+    title: "ಕೆಲಸ ಹುಡುಕುವವರು ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು",
+    items: [
+      { question: "ನನಗೆ ಮನೆ ಕೆಲಸ ಬೇಕಾಗಿದೆ. ಹೇಗೆ ಸಿಗುತ್ತದೆ?", answer: "MeeHelp Partner ಆ್ಯಪ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಏರಿಯಾ ಹಾಕಿ. ಆ್ಯಪ್ ಹತ್ತಿರದ ಕೆಲಸ ಮತ್ತು ಅದು ಸುಮಾರು ಎಷ್ಟು ದೂರ ಎಂದು ತೋರಿಸುತ್ತದೆ. ಕೆಲವು ಆರ್ಡರ್ ದೂರ ಇರುತ್ತವೆ, ಹಾಗಾಗಿ ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ದೂರ ನೋಡಿ." },
+      { question: "ಮನೆ ಕೆಲಸಕ್ಕೆ ಯಾವ ನಂಬರ್‌ಗೆ ಫೋನ್ ಮಾಡಬೇಕು?", answer: "ಫೋನ್ ಮಾಡಬೇಕಾಗಿಲ್ಲ. ಕೆಲಸ MeeHelp Partner ಆ್ಯಪ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ. ಆ್ಯಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ನಿಮ್ಮ ಮೊಬೈಲ್ ನಂಬರ್‌ನಿಂದ ನೋಂದಣಿ ಮಾಡಿ." },
+      { question: "ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ಮಾತ್ರ ಕೆಲಸ ಮಾಡಬಹುದಾ?", answer: "ಆರ್ಡರ್ ಕೆಲಸಕ್ಕೆ ನೀವು ಕೆಲಸ ಮಾಡಬಹುದಾದ ದಿನ ಮತ್ತು ಶಿಫ್ಟ್ ಆರಿಸಿ: ಬೆಳಿಗ್ಗೆ, ಮಧ್ಯಾಹ್ನ ಅಥವಾ ಸಂಜೆ. ಆರ್ಡರ್ ಕೊಡುವಾಗ ಆ್ಯಪ್ ಇದನ್ನು ನೋಡುತ್ತದೆ. ಶಿಫ್ಟ್ ಆರಿಸಿದರೆ ಆರ್ಡರ್ ಸಿಕ್ಕೇ ಸಿಗುತ್ತದೆ ಎಂದಲ್ಲ. ಆರ್ಡರ್ ಸಿಕ್ಕ ಮೇಲೆ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ತಲುಪಬೇಕು. ಪಾರ್ಟ್ ಟೈಮ್ ಕೆಲಸಕ್ಕೆ ದಿನಕ್ಕೆ ಎಷ್ಟು ಗಂಟೆ ಎಂದು ತಿಳಿಸಿ, ಸಮಯವನ್ನು ಕುಟುಂಬದ ಜೊತೆ ಮಾತಾಡಿ." },
+      { question: "ಸಂಬಳ ಎಷ್ಟು? ಯಾರು ಕೊಡುತ್ತಾರೆ?", answer: "ಪಾರ್ಟ್ ಟೈಮ್ ಮತ್ತು ಫುಲ್ ಟೈಮ್ ಕೆಲಸದಲ್ಲಿ ಸಂಬಳವನ್ನು ನೀವು ಮತ್ತು ಕುಟುಂಬ ನಿರ್ಧರಿಸುತ್ತೀರಿ. ಆರ್ಡರ್ ಕೆಲಸದಲ್ಲಿ ಪ್ರತಿ ಆರ್ಡರ್‌ನ ಹಣ ಆ್ಯಪ್‌ನಲ್ಲಿ ಬರೆದಿರುತ್ತದೆ. ಕೆಲಸ ಮುಗಿದ ಮೇಲೆ ಗ್ರಾಹಕರು ಕೊಡುತ್ತಾರೆ." },
+      { question: "ಸೇರಲು ಹಣ ಕಟ್ಟಬೇಕಾ?", answer: "ಹೌದು. ನೋಂದಣಿ ಶುಲ್ಕ ಇದೆ, ಆರ್ಡರ್ ಕೆಲಸಕ್ಕೆ ಬೇರೆ ಶುಲ್ಕಗಳೂ ಇವೆ. ಎಲ್ಲವೂ ಇದೇ ಪುಟದ “ನೀವು ಎಷ್ಟು ಹಣ ಕಟ್ಟಬೇಕು?” ಭಾಗದಲ್ಲಿದೆ." },
+      { question: "ಯಾವ ದಾಖಲೆ ಬೇಕು?", answer: "ಆಧಾರ್ ಕಾರ್ಡ್, ನಿಮ್ಮ ಒಂದು ಫೋಟೋ ಮತ್ತು ನಿಮ್ಮ ಸ್ವಂತ ಮೊಬೈಲ್ ನಂಬರ್. ವಯಸ್ಸು 18 ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು ಇರಬೇಕು." },
+      { question: "ಬೆಂಗಳೂರು ಬಿಟ್ಟು ಬೇರೆ ಯಾವ ಊರಲ್ಲಿ ಕೆಲಸ ಸಿಗುತ್ತದೆ?", answer: "MeeHelp ಈ ಊರುಗಳಲ್ಲಿ ಇದೆ: {cities}. ಕೆಲವು ಕಡೆ ಕೆಲಸ ಹೆಚ್ಚು, ಕೆಲವು ಕಡೆ ಕಡಿಮೆ." },
+    ],
+  },
+  apps: {
+    title: "MeeHelp ಅಥವಾ MeeHelp Partner: ನಿಮಗೆ ಯಾವ ಆ್ಯಪ್ ಬೇಕು?",
+    helper: { title: "ನನಗೆ ಕೆಲಸ ಬೇಕು", text: "MeeHelp Partner ಆ್ಯಪ್ ತೆಗೆದುಕೊಳ್ಳಿ. ಅದರ ಚಿಹ್ನೆಯ ಮೇಲೆ “Partner” ಎಂದು ಬರೆದಿದೆ." },
+    family: { title: "ನನ್ನ ಮನೆಗೆ ಕೆಲಸದವರು ಬೇಕು", text: "ಕುಟುಂಬಗಳಿಗೆ ಬೇರೆ ಆ್ಯಪ್ ಇದೆ. ಅದರ ಹೆಸರು MeeHelp.", link: "ಕುಟುಂಬಗಳ ಪುಟ ತೆರೆಯಿರಿ" },
+  },
+  closing: { title: "MeeHelp Partner ಆ್ಯಪ್‌ನಿಂದ ಶುರು ಮಾಡಿ", text: "ಮೊದಲು ಶುಲ್ಕ ಓದಿ, ನಂತರ ನಿಮಗೆ ಸರಿ ಅನಿಸಿದಾಗ ನೋಂದಣಿ ಮಾಡಿ." },
+};
+
+export const helperJobsPages: HelperJobsPage[] = [en, hi, mr, kn];
 
 /** City names per language, in the order of src/data/cities.ts. A test keeps the two lists in step. */
 export const helperCityNames: Record<HelperLang, Record<string, string>> = {
   en: { mumbai: "Mumbai", "delhi-ncr": "Delhi NCR", bengaluru: "Bengaluru", pune: "Pune", hyderabad: "Hyderabad", chennai: "Chennai", kolkata: "Kolkata", ahmedabad: "Ahmedabad" },
   hi: { mumbai: "मुंबई", "delhi-ncr": "दिल्ली NCR", bengaluru: "बेंगलुरु", pune: "पुणे", hyderabad: "हैदराबाद", chennai: "चेन्नई", kolkata: "कोलकाता", ahmedabad: "अहमदाबाद" },
   mr: { mumbai: "मुंबई", "delhi-ncr": "दिल्ली NCR", bengaluru: "बेंगळुरू", pune: "पुणे", hyderabad: "हैदराबाद", chennai: "चेन्नई", kolkata: "कोलकाता", ahmedabad: "अहमदाबाद" },
+  kn: { mumbai: "ಮುಂಬೈ", "delhi-ncr": "ದೆಹಲಿ NCR", bengaluru: "ಬೆಂಗಳೂರು", pune: "ಪುಣೆ", hyderabad: "ಹೈದರಾಬಾದ್", chennai: "ಚೆನ್ನೈ", kolkata: "ಕೋಲ್ಕತ್ತಾ", ahmedabad: "ಅಹಮದಾಬಾದ್" },
 };

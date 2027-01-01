@@ -1,0 +1,120 @@
+---
+/**
+ * Hiring page (/full-time-maid/): explains one way of hiring, then sends the
+ * reader to the app and to the service hub. Marketplace only. Content lives in
+ * src/data/hiring-pages.ts; app mechanics are product facts.
+ */
+import { factById } from "@/data/product-facts";
+import { hiringPagePath } from "@/data/hiring-pages";
+import { marketplaceSteps } from "@/data/how-it-works";
+import AppDownloadSection from "@/components/app/AppDownloadSection.astro";
+import BulletList from "@/components/content/BulletList.astro";
+import Cta from "@/components/content/Cta.astro";
+import FaqList from "@/components/content/FaqList.astro";
+import Icon from "@/components/content/Icon.astro";
+import ProductFacts from "@/components/content/ProductFacts.astro";
+import Section from "@/components/content/Section.astro";
+import Steps from "@/components/content/Steps.astro";
+import Breadcrumbs from "@/components/layout/Breadcrumbs.astro";
+import Safeguards from "@/components/trust/Safeguards.astro";
+import VerificationSummary from "@/components/trust/VerificationSummary.astro";
+import { cityName, getBuiltSalaryGuides, getBuiltServiceCities, isHubBuilt, isPricingBuilt } from "@/lib/content";
+import { pricingPath, serviceCityPath, servicePath } from "@/lib/content/paths";
+import type { ResolvedRoute } from "@/lib/content/resolve";
+import { salaryGuidePath } from "@/lib/content/salary-guides";
+
+interface Props {
+  route: Extract<ResolvedRoute, { kind: "hiring" }>;
+}
+
+const { page, service } = Astro.props.route;
+const path = hiringPagePath(page.slug);
+const placement = page.slug.replaceAll("-", "_");
+const facts = page.factIds.map(factById);
+const guides = getBuiltSalaryGuides().filter((g) => g.service === service.slug);
+const cityPages = getBuiltServiceCities().filter((sc) => sc.service === service.slug && sc.model === "marketplace");
+const [blank, first, second] = page.comparison.columns;
+---
+
+<Breadcrumbs items={[{ name: "Home", path: "/" }, ...(isHubBuilt(service) ? [{ name: service.name, path: servicePath(service.slug) }] : []), { name: page.name, path }]} />
+
+<div data-model="marketplace">
+  <section class="hero hero--compact">
+    <div class="container">
+      <span class="hero__icon"><Icon name={service.icon} size={36} /></span>
+      <p class="eyebrow">Find and hire directly</p>
+      <h1>{page.headline}</h1>
+      {page.intro.map((p) => <p class="lead">{p}</p>)}
+      <div class="cta-row">
+        <Cta ctaKey="findService" role={service.roleWithArticle} placement={`${placement}_hero`} />
+        <a class="text-link" href="#which">Full-time or part-time?</a>
+      </div>
+    </div>
+  </section>
+
+  <Section id="which" title={page.comparison.title} tone="tint">
+    <div class="salary-table-wrap">
+      <table class="salary-table hiring-table">
+        <caption class="visually-hidden">Full-time and part-time maids compared</caption>
+        <thead>
+          <tr>
+            <td>{blank}</td>
+            <th scope="col">{first}</th>
+            <th scope="col">{second}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            page.comparison.rows.map(([label, a, b]) => (
+              <tr>
+                <th scope="row">{label}</th>
+                <td>{a}</td>
+                <td>{b}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="note">{page.comparison.note}</p>
+  </Section>
+
+  {
+    page.sections.map((s, i) => (
+      <Section id={s.id} title={s.title} tone={i % 2 === 1 ? "tint" : "plain"}>
+        {s.paragraphs.map((p) => <p>{p}</p>)}
+        {s.bullets ? <BulletList items={s.bullets} /> : null}
+      </Section>
+    ))
+  }
+
+  <Section id="how-it-works" title={`How to hire ${service.roleWithArticle} on MeeHelp`} tone="tint">
+    <Steps steps={marketplaceSteps} />
+    <h3>What you see and choose in the app</h3>
+    <ProductFacts facts={facts} />
+    {isPricingBuilt() ? <p><a href={pricingPath}>See MeeHelp's contact plans</a></p> : null}
+  </Section>
+
+  <Section id="checks" title="How helpers are checked">
+    <VerificationSummary />
+    <h3>Tips for hiring</h3>
+    <Safeguards extra={service.safeguards} />
+  </Section>
+
+  {
+    guides.length + cityPages.length > 0 ? (
+      <Section id="more" title="Salaries and cities" tone="warm">
+        <ul class="link-list">
+          {guides.map((g) => <li><a href={salaryGuidePath(g)}>What families in {cityName(g.city)} may pay a {service.shortName.toLowerCase()}</a></li>)}
+          {cityPages.map((sc) => <li><a href={serviceCityPath(sc.service, sc.city, sc.model)}>Find a {service.shortName.toLowerCase()} in {cityName(sc.city)}</a></li>)}
+        </ul>
+      </Section>
+    ) : null
+  }
+
+  <Section id="faqs" title={`${page.name}: questions families ask`} tone="tint">
+    <FaqList faqs={page.faqs} />
+  </Section>
+
+  <AppDownloadSection model="marketplace" placement={`${placement}_app_section`} title={`Find a ${page.name.toLowerCase()} in the MeeHelp app`} />
+</div>

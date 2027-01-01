@@ -11,7 +11,7 @@ export const defaultOgImage = {
   alt: "MeeHelp — house help, cooks, nannies and care attendants near you",
 };
 
-export type PageLocale = "en_IN" | "hi_IN" | "mr_IN";
+export type PageLocale = "en_IN" | "hi_IN" | "mr_IN" | "kn_IN";
 
 /**
  * Framework-neutral page metadata. Rendered into <head> by

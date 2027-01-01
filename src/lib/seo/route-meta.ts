@@ -1,5 +1,6 @@
 /** PageMeta for each resolved route kind (title/description come from src/data, never templates). */
 import { pricingPage } from "@/data/plans";
+import { hiringPagePath } from "@/data/hiring-pages";
 import { productPath } from "@/data/products";
 import { localityPath, pricingPath, serviceCityPath, servicePath } from "@/lib/content/paths";
 import { isIndexable } from "@/lib/content/publishing";
@@ -26,6 +27,8 @@ export function routeMetadata(route: ResolvedRoute): PageMeta {
       return buildPageMetadata({ ...route.product.seo, path: productPath(route.product.slug), indexable });
     case "guide":
       return buildPageMetadata({ ...guideSeo(route.guide), path: salaryGuidePath(route.guide), indexable });
+    case "hiring":
+      return buildPageMetadata({ ...route.page.seo, path: hiringPagePath(route.page.slug), indexable });
     case "service": {
       const seo = route.model === "marketplace" ? route.service.seo : route.service.onDemand.seo;
       return buildPageMetadata({ ...seo, path: servicePath(route.service.slug, route.model), indexable });

@@ -166,7 +166,7 @@ Business-confirmed facts are never presented as code evidence, and screenshot va
 - `shot.hourly-options`: Hour options confirm od.hourly-durations (published). Amounts are server values (rt_hour_rate) for one address/date — not universal across cities, categories or promotions. Not published.
 - `shot.cancellation`: Published narrowly: the refund applies to an auto-cancellation when no helper was assigned — not to every cancellation before acceptance. Rescheduling stays unknown.
 - `hp.play-listing`: Listing opened 2026-12-31. No public App Store listing was found, so the pages say Google Play and Android only.
-- `hp.languages`: The pages name Hindi, Marathi and English and say there are others.
+- `hp.languages`: The pages name the reader's own language, Hindi or Marathi, and English, and say there are others.
 - `hp.no-elder-category`: See biz.elder-pool.
 - `hp.availability`: Not the same as choosing one's own hours: a helper must be on time for an order they have, and the app can fine a helper who does not take an order given to them (hp.fines). The pages say that marking a shift does not promise an order.
 - `hp.distance`: The pages say 'near your home' as what helpers look for, and tell them to check the distance before accepting.

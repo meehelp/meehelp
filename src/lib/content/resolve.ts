@@ -1,14 +1,17 @@
 import { siteStage, type SiteStage } from "@/lib/site";
+import { hiringPages } from "@/data/hiring-pages";
 import { products } from "@/data/products";
 import type { HelperJobsPage } from "@/data/helper-jobs";
 import { salaryGuides } from "@/data/salary-guides";
 import { services } from "@/data/services";
 import {
   pricingPageStatus,
+  getBuiltHiringPages,
   getCity,
   getLocalityPage,
   getServiceCity,
   getServiceCityContent,
+  hiringPageStatus,
   getService,
   getSiteRoutes,
   productStatus,
@@ -21,13 +24,14 @@ import { findHelperJobs, isHelperJobsBuilt } from "./helper-jobs";
 import { isBuilt } from "./publishing";
 import { inStageScope } from "./release-scope";
 import { salaryGuidePath } from "./salary-guides";
-import type { BusinessModel, City, OnDemandProduct, PublishStatus, SalaryGuide, Service, ServiceCity, ServiceCityContent } from "./types";
+import type { BusinessModel, City, HiringPage, OnDemandProduct, PublishStatus, SalaryGuide, Service, ServiceCity, ServiceCityContent } from "./types";
 
 export type ResolvedRoute =
   | { kind: "pricing"; status: PublishStatus }
   | { kind: "jobs"; model: "both"; page: HelperJobsPage; status: PublishStatus }
   | { kind: "product"; model: "onDemand"; product: OnDemandProduct; service: Service; status: PublishStatus }
   | { kind: "guide"; model: "marketplace"; guide: SalaryGuide; service: Service; city: City; status: PublishStatus }
+  | { kind: "hiring"; model: "marketplace"; page: HiringPage; service: Service; status: PublishStatus }
   | { kind: "service"; model: BusinessModel; service: Service; status: PublishStatus }
   | {
       kind: "service-city";
@@ -55,7 +59,8 @@ function serviceForSlug(slug: string): { service: Service; model: BusinessModel 
  *   /hourly-maid/, /hourly-maid/mumbai/                      on-demand
  *   /one-time-cleaning/                                      on-demand product page
  *   /maid-salary/mumbai/                                     salary guide (no /maid-salary/ index yet)
- *   /jobs/, /hi/jobs/, /mr/jobs/                             helper recruitment (own page file)
+ *   /full-time-maid/                                         hiring page (src/data/hiring-pages.ts)
+ *   /jobs/, /hi/jobs/, /mr/jobs/, /kn/jobs/                  helper recruitment (own page file)
  */
 export function resolveRoute(segments: string[], stage: SiteStage = siteStage): ResolvedRoute | null {
   const [serviceSlug, citySlug, localitySlug, ...extra] = segments;
@@ -90,6 +95,13 @@ export function resolveRoute(segments: string[], stage: SiteStage = siteStage): 
     if (!service || !city) return null;
     const status = salaryGuideStatus(guide);
     return isBuilt(status, stage) && inStageScope(salaryGuidePath(guide), stage) ? { kind: "guide", model: "marketplace", guide, service, city, status } : null;
+  }
+
+  // Hiring pages (/full-time-maid/) are single-segment marketplace pages of their own.
+  if (hiringPages.some((p) => p.slug === serviceSlug)) {
+    const page = getBuiltHiringPages(stage).find((p) => p.slug === serviceSlug);
+    const service = page && getService(page.service);
+    return !citySlug && page && service ? { kind: "hiring", model: "marketplace", page, service, status: hiringPageStatus(page) } : null;
   }
 
   const match = serviceForSlug(serviceSlug);

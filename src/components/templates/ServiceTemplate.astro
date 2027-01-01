@@ -25,7 +25,8 @@ import Claims from "@/components/trust/Claims.astro";
 import Safeguards from "@/components/trust/Safeguards.astro";
 import Testimonials from "@/components/trust/Testimonials.astro";
 import VerificationSummary from "@/components/trust/VerificationSummary.astro";
-import { getServiceCategories, isHubBuilt } from "@/lib/content";
+import { hiringPagePath } from "@/data/hiring-pages";
+import { getBuiltHiringPages, getServiceCategories, isHubBuilt } from "@/lib/content";
 import { servicePath } from "@/lib/content/paths";
 import type { ResolvedRoute } from "@/lib/content/resolve";
 import { faqPageSchema, serviceSchema } from "@/lib/seo/schema";
@@ -38,6 +39,8 @@ const { service } = Astro.props.route;
 const path = servicePath(service.slug);
 const related = getServiceCategories().filter((c) => c.service.slug !== service.slug && c.href);
 const onDemandBuilt = isHubBuilt(service, "onDemand");
+// Pages about one way of hiring (e.g. /full-time-maid/), linked when built.
+const hiring = getBuiltHiringPages().filter((p) => p.service === service.slug);
 const appFacts = factsFor(service.slug, "marketplace");
 const schema = [
   ...(schemaSettings.service ? [serviceSchema({ service, path, name: service.name, description: service.seo.description })] : []),
@@ -95,6 +98,7 @@ const schema = [
 
   <Section id="arrangements" title="Arrangements you can agree with a helper">
     <ArrangementList keys={service.arrangements} />
+    {hiring.map((p) => <p><a href={hiringPagePath(p.slug)}>{p.linkText}</a></p>)}
   </Section>
 
   <Section id="hiring-safely" title="Hiring safely" tone="tint">

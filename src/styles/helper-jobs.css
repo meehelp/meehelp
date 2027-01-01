@@ -21,12 +21,20 @@
   padding-bottom: 0;
 }
 
-/* Lexend has no Devanagari: use the phone's own font, nothing to download. */
+/* Lexend has no Devanagari or Kannada: use the phone's own font, nothing to download. */
 .helper:lang(hi),
 .helper:lang(mr) {
   --font-heading: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif;
   --font-head: var(--font-heading);
   --font-body: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif;
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+.helper:lang(kn) {
+  --font-heading: "Noto Sans Kannada", "Kannada Sangam MN", "Nirmala UI", "Tunga", system-ui, sans-serif;
+  --font-head: var(--font-heading);
+  --font-body: "Noto Sans Kannada", "Kannada Sangam MN", "Nirmala UI", "Tunga", system-ui, sans-serif;
   font-family: var(--font-body);
   line-height: 1.7;
 }
@@ -47,7 +55,8 @@
 }
 
 .helper:lang(hi) :is(h1, h2, h3),
-.helper:lang(mr) :is(h1, h2, h3) {
+.helper:lang(mr) :is(h1, h2, h3),
+.helper:lang(kn) :is(h1, h2, h3) {
   letter-spacing: 0;
   line-height: 1.35;
 }
