@@ -26,7 +26,7 @@ export const intentTargets: Record<ServiceSlug, Record<BusinessModel, IntentTarg
     marketplace: {
       primaryIntent: "Find and hire a maid / house help directly for a regular arrangement",
       primaryKeyword: "maid near me",
-      supportingKeywords: ["hire maid", "find maid", "house help near me", "domestic helper near me", "maid hiring app", "domestic helper app", "find maid directly", "full-time maid", "part-time maid"],
+      supportingKeywords: ["hire maid", "find maid", "house help near me", "domestic helper near me", "maid hiring app", "domestic helper app", "find maid directly", "full-time maid", "24-hour maid", "live-in maid", "part-time maid"],
       proposition: "Search helpers, buy a contact plan, contact and hire directly; salary agreed with the helper",
       cityKeywords: ["maid in {city}", "house help in {city}", "domestic helper in {city}"],
     },
@@ -43,7 +43,7 @@ export const intentTargets: Record<ServiceSlug, Record<BusinessModel, IntentTarg
     marketplace: {
       primaryIntent: "Find and hire a home cook directly for regular meals",
       primaryKeyword: "cook for home",
-      supportingKeywords: ["find cook", "cook near me", "home cook", "hire cook", "live-in cook", "part-time cook"],
+      supportingKeywords: ["find cook", "cook near me", "home cook", "hire cook", "female cook", "live-in cook", "part-time cook"],
       proposition: "Search cooks by household size, contact them directly, agree a trial meal and the salary yourself",
       cityKeywords: ["cook in {city}", "home cook in {city}"],
     },
@@ -59,7 +59,7 @@ export const intentTargets: Record<ServiceSlug, Record<BusinessModel, IntentTarg
     marketplace: {
       primaryIntent: "Find and hire a babysitter or nanny directly for regular childcare",
       primaryKeyword: "nanny near me",
-      supportingKeywords: ["babysitter near me", "babysitter for home", "nanny for home", "full-time nanny", "baby care at home"],
+      supportingKeywords: ["babysitter near me", "babysitter for home", "nanny for home", "full-time nanny", "maid for baby care", "nanny charges", "baby care at home"],
       proposition: "Search nannies, contact and meet them, agree hours and salary directly",
       cityKeywords: ["nanny in {city}", "babysitter in {city}"],
     },

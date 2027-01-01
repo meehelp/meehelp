@@ -60,8 +60,8 @@
         "max": 0.969
       },
       "overlap": {
-        "low": 0,
-        "medium": 12,
+        "low": 1,
+        "medium": 11,
         "high": 68,
         "median": 0.658,
         "max": 0.747
@@ -140,7 +140,7 @@
       "metaDescription": "Find a maid or house help near you for cleaning, dishes and laundry. Review profiles, contact helpers directly and agree the salary yourself on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1383,
+      "wordCount": 1429,
       "factualEvidenceCount": 12,
       "evidenceIds": [
         "cat.helper-categories",
@@ -164,10 +164,10 @@
       "internalLinks": 15,
       "sameServiceCrossCity": null,
       "sameCityCrossService": {
-        "shingles": 1178,
-        "maxSimilarity": 0.451,
+        "shingles": 1228,
+        "maxSimilarity": 0.437,
         "mostSimilarTo": "/cook/",
-        "uniqueShare": 0.358,
+        "uniqueShare": 0.379,
         "risk": "medium"
       },
       "readiness": "READY",
@@ -210,7 +210,7 @@
       "sameServiceCrossCity": null,
       "sameCityCrossService": {
         "shingles": 1178,
-        "maxSimilarity": 0.451,
+        "maxSimilarity": 0.437,
         "mostSimilarTo": "/maid/",
         "uniqueShare": 0.368,
         "risk": "medium"
@@ -230,7 +230,7 @@
       "metaDescription": "Find a babysitter or nanny near you. Review profiles, contact nannies directly, meet them and hire the right person for your child with MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1499,
+      "wordCount": 1639,
       "factualEvidenceCount": 13,
       "evidenceIds": [
         "biz.scope-baby",
@@ -255,11 +255,11 @@
       "internalLinks": 15,
       "sameServiceCrossCity": null,
       "sameCityCrossService": {
-        "shingles": 1303,
-        "maxSimilarity": 0.422,
+        "shingles": 1446,
+        "maxSimilarity": 0.392,
         "mostSimilarTo": "/patient-care/",
-        "uniqueShare": 0.416,
-        "risk": "medium"
+        "uniqueShare": 0.467,
+        "risk": "low"
       },
       "readiness": "READY",
       "reasons": []
@@ -305,8 +305,8 @@
       "sameServiceCrossCity": null,
       "sameCityCrossService": {
         "shingles": 1303,
-        "maxSimilarity": 0.423,
-        "mostSimilarTo": "/maid/",
+        "maxSimilarity": 0.414,
+        "mostSimilarTo": "/patient-care/",
         "uniqueShare": 0.413,
         "risk": "medium"
       },
@@ -354,7 +354,7 @@
         "shingles": 1231,
         "maxSimilarity": 0.427,
         "mostSimilarTo": "/cook/",
-        "uniqueShare": 0.382,
+        "uniqueShare": 0.38,
         "risk": "medium"
       },
       "readiness": "READY",
@@ -1196,11 +1196,11 @@
       "city": "mumbai",
       "status": "published",
       "title": "Cook in Mumbai – Hire a Home Cook Near You | MeeHelp",
-      "h1": "Home cooks in Mumbai for everyday family meals",
+      "h1": "Hire a home cook in Mumbai for everyday meals",
       "metaDescription": "Hire a home cook in Mumbai, Thane or Navi Mumbai for breakfast, tiffins or dinner — part-time or live-in. Find cooks near you through the MeeHelp app.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 595,
+      "wordCount": 731,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1220,18 +1220,18 @@
       ],
       "internalLinks": 16,
       "sameServiceCrossCity": {
-        "shingles": 463,
-        "maxSimilarity": 0.366,
+        "shingles": 599,
+        "maxSimilarity": 0.295,
         "mostSimilarTo": "/cook/pune/",
-        "uniqueShare": 0.538,
+        "uniqueShare": 0.643,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 459,
-        "maxSimilarity": 0.475,
+        "shingles": 592,
+        "maxSimilarity": 0.384,
         "mostSimilarTo": "/babysitter-nanny/mumbai/",
-        "uniqueShare": 0.399,
-        "risk": "medium"
+        "uniqueShare": 0.535,
+        "risk": "low"
       },
       "readiness": "READY",
       "reasons": []

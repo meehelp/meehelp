@@ -41,6 +41,12 @@ const cookQuestion: Faq = {
     "Yes. You can find a cook and hire them directly for a regular arrangement, or book a cook by the hour for a single visit, scheduled at least 2 hours ahead.",
 };
 
+const appOrServiceQuestion: Faq = {
+  question: "Is MeeHelp a maid app or a maid service?",
+  answer:
+    "It's an app. To find someone for every day, you contact helpers near you and agree the work and salary with them yourself. For a single visit, you book help in the app.",
+};
+
 const oneHourQuestion: Faq = {
   question: "Can I book a maid for one hour?",
   answer:
@@ -64,7 +70,7 @@ export const homeOptions: HomeOption[] = [
     categoriesTitle: "Who do you need at home?",
     cityLinks: true,
     salaryGuide: false,
-    faqs: [cookQuestion, oneHourQuestion],
+    faqs: [appOrServiceQuestion, cookQuestion, oneHourQuestion],
   },
   {
     id: "b",

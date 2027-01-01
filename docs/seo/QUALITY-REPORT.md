@@ -15,7 +15,7 @@ Every page is still `publishStatus: review`; readiness is a content judgement to
 | Measure | Phase 4 | Phase 4.5 (before) | Phase 4.6 (after) |
 |---|---|---|---|
 | Doorway similarity — 80 city pages | low 4 · medium 46 · high 30 (median 0.556, max 0.719) | low 3 · medium 0 · high 77 (median 0.832, max 0.968) | low 3 · medium 0 · high 77 (median 0.836, max 0.969) |
-| Same-city service overlap — 80 city pages | low 3 · medium 41 · high 36 (median 0.564, max 0.78) | low 0 · medium 26 · high 54 (median 0.63, max 0.712) | low 0 · medium 12 · high 68 (median 0.658, max 0.747) |
+| Same-city service overlap — 80 city pages | low 3 · medium 41 · high 36 (median 0.564, max 0.78) | low 0 · medium 26 · high 54 (median 0.63, max 0.712) | low 1 · medium 11 · high 68 (median 0.658, max 0.747) |
 | Evidence-backed claims (distinct evidence items per page, summed over 97 pages) | 0 (not tracked) | 452 | 620 |
 | Unsupported claims found | not measured | 0 (Phase 4.5 guards) | 0 (Phase 4.6 guards) |
 | Readiness | — | READY 11 · REVIEW 25 · HOLD 56 | READY 17 · REVIEW 27 · HOLD 53 |
@@ -127,10 +127,10 @@ city pages: city-page similarity is essentially unchanged, and near-duplicate ci
 |---|---|---|---|---|---|---|---|---|---|---|
 | `/` | both | 1269 | 0 | 0 | — | — | — | yes | 12 | **READY** |
 | `/pricing/` | marketplace | 755 | 0 | 0 | — | — | — | yes | 6 | **READY** |
-| `/maid/` | marketplace | 1383 | 12 | 0 | — | — | 0.451 (medium) | yes | 15 | **READY** |
-| `/cook/` | marketplace | 1377 | 12 | 0 | — | — | 0.451 (medium) | yes | 15 | **READY** |
-| `/babysitter-nanny/` | marketplace | 1499 | 13 | 0 | — | — | 0.422 (medium) | yes | 15 | **READY** |
-| `/elder-care/` | marketplace | 1540 | 16 | 0 | — | — | 0.423 (medium) | yes | 15 | **READY** |
+| `/maid/` | marketplace | 1429 | 12 | 0 | — | — | 0.437 (medium) | yes | 15 | **READY** |
+| `/cook/` | marketplace | 1377 | 12 | 0 | — | — | 0.437 (medium) | yes | 15 | **READY** |
+| `/babysitter-nanny/` | marketplace | 1639 | 13 | 0 | — | — | 0.392 (low) | yes | 15 | **READY** |
+| `/elder-care/` | marketplace | 1540 | 16 | 0 | — | — | 0.414 (medium) | yes | 15 | **READY** |
 | `/patient-care/` | marketplace | 1451 | 14 | 0 | — | — | 0.427 (medium) | yes | 15 | **READY** |
 | `/hourly-maid/` | onDemand | 1019 | 10 | 0 | — | — | 0.379 (low) | yes | 15 | **READY** |
 | `/hourly-cook/` | onDemand | 891 | 9 | 0 | — | — | 0.379 (low) | yes | 14 | **READY** |
@@ -155,7 +155,7 @@ city pages: city-page similarity is essentially unchanged, and near-duplicate ci
 | `/maid/pune/` | marketplace | 499 | 5 | 0 | 2 | 0.775 (high) | 0.58 (medium) | yes | 16 | **REVIEW** |
 | `/maid/kolkata/` | marketplace | 487 | 5 | 0 | 2 | 0.802 (high) | 0.63 (high) | yes | 16 | **REVIEW** |
 | `/maid/ahmedabad/` | marketplace | 451 | 5 | 0 | 1 | 0.824 (high) | 0.681 (high) | yes | 16 | **HOLD** |
-| `/cook/mumbai/` | marketplace | 595 | 5 | 0 | 2 + hand-written | 0.366 (low) | 0.475 (medium) | yes | 16 | **READY** |
+| `/cook/mumbai/` | marketplace | 731 | 5 | 0 | 2 + hand-written | 0.295 (low) | 0.384 (low) | yes | 16 | **READY** |
 | `/cook/delhi-ncr/` | marketplace | 507 | 5 | 0 | 2 | 0.77 (high) | 0.692 (high) | yes | 16 | **REVIEW** |
 | `/cook/bengaluru/` | marketplace | 474 | 5 | 0 | 2 | 0.82 (high) | 0.697 (high) | yes | 16 | **REVIEW** |
 | `/cook/hyderabad/` | marketplace | 444 | 5 | 0 | 1 | 0.889 (high) | 0.659 (high) | yes | 16 | **HOLD** |

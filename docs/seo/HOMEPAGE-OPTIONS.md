@@ -23,7 +23,7 @@ The address stays `/` whichever is chosen. No other address changes.
 | --- | --- |
 | house help app | A (title, H1, description) |
 | maid app | A by meaning; B by name |
-| maid service app | C by name. MeeHelp does not employ helpers, so A and B avoid "maid service" |
+| maid service app | C by name. MeeHelp does not employ helpers, so A and B do not call MeeHelp a maid service. A answers the question "Is MeeHelp a maid app or a maid service?" |
 | cooking maid app | Already strong on `/`. Every option keeps "cooks" in the title or H1 and answers "Can I find a cook or cooking maid in the app?" |
 | hire maid online | B by name. `/maid/` stays the page for hiring a maid |
 | hourly maid service | `/hourly-maid/`, linked from every option. The homepage does not target it |

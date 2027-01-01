@@ -70,6 +70,8 @@
         "domestic helper app",
         "find maid directly",
         "full-time maid",
+        "24-hour maid",
+        "live-in maid",
         "part-time maid"
       ],
       "proposition": "Search helpers, buy a contact plan, contact and hire directly; salary agreed with the helper",
@@ -94,6 +96,7 @@
         "cook near me",
         "home cook",
         "hire cook",
+        "female cook",
         "live-in cook",
         "part-time cook"
       ],
@@ -119,6 +122,8 @@
         "babysitter for home",
         "nanny for home",
         "full-time nanny",
+        "maid for baby care",
+        "nanny charges",
         "baby care at home"
       ],
       "proposition": "Search nannies, contact and meet them, agree hours and salary directly",
@@ -633,7 +638,7 @@
         "home cook"
       ],
       "proposition": "Search cooks by household size, contact them directly, agree a trial meal and the salary yourself",
-      "h1": "Home cooks in Mumbai for everyday family meals"
+      "h1": "Hire a home cook in Mumbai for everyday meals"
     },
     {
       "path": "/cook/delhi-ncr/",

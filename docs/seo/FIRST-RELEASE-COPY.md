@@ -442,6 +442,10 @@ Most house help covers daily cleaning: sweeping, mopping, dusting, dishes, bathr
 
 Yes. Part-time help can be hired for 2 to 12 hours a day — choose the hours when you search, then agree the exact time slot with the helper.
 
+**Q: Can I get a full-time or 24-hour maid?**
+
+Yes, as live-in help: choose full-time when you search. The helper stays in your home, but nobody works for 24 hours. Agree the working hours, rest, meals, a place to sleep and a weekly off before they start.
+
 **Q: Who decides the maid's salary?**
 
 You and the helper agree the salary directly. MeeHelp doesn't take a placement fee — you choose a plan for the number of helper contacts you need.
@@ -835,6 +839,18 @@ A babysitter usually looks after a child for some hours on certain days. A nanny
 **Q: Can a nanny look after my child for the whole day?**
 
 Yes. Discuss the hours you need with the nanny, and agree meal breaks and a weekly off before they start.
+
+**Q: Can I hire a maid for baby care?**
+
+Choose baby care, not housework, when you search, so you see helpers who look after children. A small child needs someone's full attention. If you also want help with cleaning or cooking, agree that separately.
+
+**Q: How much does a nanny or babysitter charge?**
+
+There is no fixed rate. You and the nanny agree the salary directly. Talk about the hours each day, whether they will live in, your child's age, how many children there are and any other work, then agree one monthly amount that covers it all.
+
+**Q: Should I choose a part-time or a full-time nanny?**
+
+Part-time suits fixed hours, from 2 to 12 a day, such as while you are at work. A full-time nanny lives in with you. They still need set working hours, rest and a weekly off.
 
 **Q: How should I choose a nanny for my baby?**
 
@@ -2624,11 +2640,11 @@ _Meta description:_ Hire a home cook in Mumbai, Thane or Navi Mumbai for breakfa
 
 Cook · Mumbai & MMR
 
-## Home cooks in Mumbai for everyday family meals
+## Hire a home cook in Mumbai for everyday meals
 
 Mumbai kitchens are often small and mealtimes are tied to long commutes, so many families want a cook who prepares the day's food in one visit — tiffins packed before you leave, or dinner ready before you get home.
 
-Tell the app how many people the cook will cook for, contact cooks near you, and agree a trial meal, the timings and the salary with them directly.
+Tell the app how many people you need food for, then contact cooks near you in Mumbai, Thane or Navi Mumbai. Agree a trial meal, the timings and the salary with them directly.
 
 [CTA: Find a cook]
 
@@ -2685,6 +2701,18 @@ Home plans give you 10, 15, 20 helper contacts — from ₹499 for 10 contacts, 
 MeeHelp reviews the helper's Aadhaar document to check their identity. It is not a police verification or a background check, and MeeHelp does not separately check where the helper lives — so follow the tips below as well.
 
 ### Cook in Mumbai: frequently asked questions
+
+**Q: How do I hire a cook in Mumbai?**
+
+Search near your address in the MeeHelp app, choose a contact plan and call the cooks you like. Agree a trial meal first. If you like the food, agree the days, timings, dishes and salary, and hire the cook yourself.
+
+**Q: How much does a cook in Mumbai charge?**
+
+There is no fixed rate, and MeeHelp doesn't set one. What a cook asks for depends on the number of people, the meals a day, the days a week and how far they travel. Agree one monthly amount after the trial meal.
+
+**Q: Can I ask for a female cook?**
+
+Yes. You can set a preference for a male or female cook in the app. Who is available depends on the cooks near your address.
 
 **Q: Can a cook prepare lunch and dinner in one visit?**
 

@@ -391,7 +391,7 @@ Key business claims used:
 
 | | |
 |---|---|
-| H1 | Home cooks in Mumbai for everyday family meals |
+| H1 | Hire a home cook in Mumbai for everyday meals |
 | Title | Cook in Mumbai – Hire a Home Cook Near You | MeeHelp |
 | Meta description | Hire a home cook in Mumbai, Thane or Navi Mumbai for breakfast, tiffins or dinner — part-time or live-in. Find cooks near you through the MeeHelp app. |
 | Primary intent | Find and hire a home cook directly for regular meals in Mumbai & MMR |

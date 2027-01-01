@@ -83,10 +83,10 @@ const handwritten: Record<string, Partial<ServiceCityContent>> = {
     },
   },
   "cook/mumbai/marketplace": {
-    headline: "Home cooks in Mumbai for everyday family meals",
+    headline: "Hire a home cook in Mumbai for everyday meals",
     introduction: [
       "Mumbai kitchens are often small and mealtimes are tied to long commutes, so many families want a cook who prepares the day's food in one visit — tiffins packed before you leave, or dinner ready before you get home.",
-      "Tell the app how many people the cook will cook for, contact cooks near you, and agree a trial meal, the timings and the salary with them directly.",
+      "Tell the app how many people you need food for, then contact cooks near you in Mumbai, Thane or Navi Mumbai. Agree a trial meal, the timings and the salary with them directly.",
     ],
     points: [
       "Morning visits to cook breakfast and pack tiffins for office and school",
@@ -95,6 +95,21 @@ const handwritten: Record<string, Partial<ServiceCityContent>> = {
       "A live-in cook for a family that eats at home all day",
     ],
     localFaqs: [
+      {
+        question: "How do I hire a cook in Mumbai?",
+        answer:
+          "Search near your address in the MeeHelp app, choose a contact plan and call the cooks you like. Agree a trial meal first. If you like the food, agree the days, timings, dishes and salary, and hire the cook yourself.",
+      },
+      {
+        question: "How much does a cook in Mumbai charge?",
+        answer:
+          "There is no fixed rate, and MeeHelp doesn't set one. What a cook asks for depends on the number of people, the meals a day, the days a week and how far they travel. Agree one monthly amount after the trial meal.",
+      },
+      {
+        question: "Can I ask for a female cook?",
+        answer:
+          "Yes. You can set a preference for a male or female cook in the app. Who is available depends on the cooks near your address.",
+      },
       {
         question: "Can a cook prepare lunch and dinner in one visit?",
         answer:

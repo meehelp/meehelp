@@ -66,7 +66,7 @@ Key approved claims:
 | Main CTA | Find a maid |
 | Canonical / robots | self-referencing · `noindex, nofollow, noarchive` |
 | Schema types | BreadcrumbList, Service |
-| Word count (main) | 1373 |
+| Word count (main) | 1419 |
 | Internal links (in main content) | 9: `/`, `/babysitter-nanny/`, `/cook/`, `/elder-care/`, `/hourly-maid/`, `/maid/delhi-ncr/`, `/maid/mumbai/`, `/patient-care/`, `/pricing/` |
 | Evidence IDs | `cat.helper-categories`, `cov.address-check`, `mkt.contact`, `mkt.distance-sort`, `mkt.employer-checks`, `mkt.full-time-live-in`, `mkt.no-advance`, `mkt.no-trial-feature`, `mkt.outcome-survey`, `mkt.part-time-hours`, `mkt.preferences`, `mkt.profile-fields` |
 | Approval status | Approved |
@@ -132,7 +132,7 @@ Key approved claims:
 | Main CTA | Find a babysitter or nanny |
 | Canonical / robots | self-referencing · `noindex, nofollow, noarchive` |
 | Schema types | BreadcrumbList, Service |
-| Word count (main) | 1504 |
+| Word count (main) | 1644 |
 | Internal links (in main content) | 7: `/`, `/cook/`, `/elder-care/`, `/hourly-babysitter/`, `/maid/`, `/patient-care/`, `/pricing/` |
 | Evidence IDs | `biz.scope-baby`, `cat.helper-categories`, `cov.address-check`, `mkt.contact`, `mkt.distance-sort`, `mkt.employer-checks`, `mkt.full-time-live-in`, `mkt.no-advance`, `mkt.no-trial-feature`, `mkt.outcome-survey`, `mkt.part-time-hours`, `mkt.preferences`, `mkt.profile-fields` |
 | Approval status | Approved |
@@ -491,13 +491,13 @@ Key approved claims:
 | URL | https://meehelp.in/cook/mumbai/ |
 | Title | Cook in Mumbai – Hire a Home Cook Near You | MeeHelp (52 chars) |
 | Meta description | Hire a home cook in Mumbai, Thane or Navi Mumbai for breakfast, tiffins or dinner — part-time or live-in. Find cooks near you through the MeeHelp app. (150 chars) |
-| H1 | Home cooks in Mumbai for everyday family meals |
+| H1 | Hire a home cook in Mumbai for everyday meals |
 | Primary intent | Find and hire a home cook directly for regular meals in Mumbai & MMR |
 | Business model | Marketplace — find and hire directly |
 | Main CTA | Find a cook |
 | Canonical / robots | self-referencing · `noindex, nofollow, noarchive` |
 | Schema types | BreadcrumbList, Service |
-| Word count (main) | 542 |
+| Word count (main) | 678 |
 | Internal links (in main content) | 4: `/`, `/cook/`, `/maid/mumbai/`, `/pricing/` |
 | Evidence IDs | `cat.helper-categories`, `cov.address-check`, `mkt.contact`, `mkt.full-time-live-in`, `mkt.part-time-hours` |
 | Approval status | Approved |

@@ -84,6 +84,11 @@ const marketplaceContent: Omit<Service, "onDemand" | "cityPage">[] = [
           "Yes. Part-time help can be hired for 2 to 12 hours a day — choose the hours when you search, then agree the exact time slot with the helper.",
       },
       {
+        question: "Can I get a full-time or 24-hour maid?",
+        answer:
+          "Yes, as live-in help: choose full-time when you search. The helper stays in your home, but nobody works for 24 hours. Agree the working hours, rest, meals, a place to sleep and a weekly off before they start.",
+      },
+      {
         question: "Who decides the maid's salary?",
         answer:
           "You and the helper agree the salary directly. MeeHelp doesn't take a placement fee — you choose a plan for the number of helper contacts you need.",
@@ -105,7 +110,7 @@ const marketplaceContent: Omit<Service, "onDemand" | "cityPage">[] = [
         "Find a maid or house help near you for cleaning, dishes and laundry. Review profiles, contact helpers directly and agree the salary yourself on MeeHelp.",
     },
     publishStatus: "published",
-    updatedAt: "2026-10-17",
+    updatedAt: "2027-01-01",
   },
   {
     slug: "cook",
@@ -228,6 +233,21 @@ const marketplaceContent: Omit<Service, "onDemand" | "cityPage">[] = [
           "Yes. Discuss the hours you need with the nanny, and agree meal breaks and a weekly off before they start.",
       },
       {
+        question: "Can I hire a maid for baby care?",
+        answer:
+          "Choose baby care, not housework, when you search, so you see helpers who look after children. A small child needs someone's full attention. If you also want help with cleaning or cooking, agree that separately.",
+      },
+      {
+        question: "How much does a nanny or babysitter charge?",
+        answer:
+          "There is no fixed rate. You and the nanny agree the salary directly. Talk about the hours each day, whether they will live in, your child's age, how many children there are and any other work, then agree one monthly amount that covers it all.",
+      },
+      {
+        question: "Should I choose a part-time or a full-time nanny?",
+        answer:
+          "Part-time suits fixed hours, from 2 to 12 a day, such as while you are at work. A full-time nanny lives in with you. They still need set working hours, rest and a weekly off.",
+      },
+      {
         question: "How should I choose a nanny for my baby?",
         answer:
           "Speak to a few nannies, meet them in person and watch how they interact with your child. Ask about their experience with children of the same age, and plan a trial while you are at home.",
@@ -244,7 +264,7 @@ const marketplaceContent: Omit<Service, "onDemand" | "cityPage">[] = [
         "Find a babysitter or nanny near you. Review profiles, contact nannies directly, meet them and hire the right person for your child with MeeHelp.",
     },
     publishStatus: "published",
-    updatedAt: "2026-10-17",
+    updatedAt: "2027-01-01",
   },
   {
     slug: "elder-care",
