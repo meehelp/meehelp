@@ -1546,6 +1546,16 @@ code {
 .salary-table tbody tr:last-child > * {
   border-bottom: 0;
 }
+/* Small phones: keep the amounts inside the screen. */
+@media (max-width: 30rem) {
+  .salary-table th,
+  .salary-table td {
+    padding: 0.625rem 0.5rem;
+  }
+  .salary-table thead th:last-child {
+    white-space: normal;
+  }
+}
 .salary-range {
   display: inline-block;
   font-weight: 600;
