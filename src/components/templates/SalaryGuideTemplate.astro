@@ -13,7 +13,8 @@ import FaqList from "@/components/content/FaqList.astro";
 import ProductFacts from "@/components/content/ProductFacts.astro";
 import Section from "@/components/content/Section.astro";
 import Breadcrumbs from "@/components/layout/Breadcrumbs.astro";
-import { isPricingBuilt } from "@/lib/content";
+import { hiringPagePath } from "@/data/hiring-pages";
+import { cityName, getBuiltHiringPages, getBuiltSalaryGuides, isPricingBuilt } from "@/lib/content";
 import { pricingPath, serviceCityPath, servicePath } from "@/lib/content/paths";
 import type { ResolvedRoute } from "@/lib/content/resolve";
 import { fillGuideText, formatRange, reviewedLabel, salaryGuidePath } from "@/lib/content/salary-guides";
@@ -28,6 +29,9 @@ const t = (text: string) => fillGuideText(guide, text);
 const rangeOf = (key: string) => guide.ranges.find((r) => r.key === key)!;
 const cityPagePath = serviceCityPath(guide.service, guide.city);
 const pricingBuilt = isPricingBuilt();
+// Hiring pages for the same helper and the same guide for other cities, linked when built.
+const hiring = getBuiltHiringPages().filter((p) => p.service === guide.service);
+const otherGuides = getBuiltSalaryGuides().filter((g) => g.service === guide.service && g.city !== guide.city);
 // How MeeHelp works for the reader: salary isn't on profiles, contacts come from a plan.
 const meehelpFacts = [factById("m.profile"), factById("m.contact"), factById("m.advance")];
 const faqs = guide.faqs.map((f) => ({ question: t(f.question), answer: t(f.answer) }));
@@ -108,6 +112,14 @@ const faqs = guide.faqs.map((f) => ({ question: t(f.question), answer: t(f.answe
     <div class="cta-row">
       <a class="button" href={cityPagePath}>Find maids in {city.name}</a>
     </div>
+    {
+      hiring.length + otherGuides.length > 0 ? (
+        <ul class="link-list">
+          {hiring.map((p) => <li><a href={hiringPagePath(p.slug)}>{p.linkText}</a></li>)}
+          {otherGuides.map((g) => <li><a href={salaryGuidePath(g)}>What families in {cityName(g.city)} may pay a {service.shortName.toLowerCase()}</a></li>)}
+        </ul>
+      ) : null
+    }
   </Section>
 
   <Section id="faqs" title={`${guide.name}: frequently asked questions`} tone="tint">

@@ -60,10 +60,10 @@
         "max": 0.969
       },
       "overlap": {
-        "low": 7,
-        "medium": 11,
-        "high": 62,
-        "median": 0.649,
+        "low": 8,
+        "medium": 12,
+        "high": 60,
+        "median": 0.646,
         "max": 0.747
       },
       "evidence": 658,
@@ -631,7 +631,7 @@
       "metaDescription": "See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help in 2026, plus the factors that affect what families may pay.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1548,
+      "wordCount": 1589,
       "factualEvidenceCount": 3,
       "evidenceIds": [
         "mkt.contact",
@@ -643,7 +643,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 4,
+      "internalLinks": 8,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -661,7 +661,7 @@
       "metaDescription": "Indicative maid salary and charges in Delhi, Gurgaon and Noida in 2027 for part-time, full-time and live-in help, and how home size and hours change them.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1329,
+      "wordCount": 1369,
       "factualEvidenceCount": 3,
       "evidenceIds": [
         "mkt.contact",
@@ -673,7 +673,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 4,
+      "internalLinks": 8,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -691,7 +691,7 @@
       "metaDescription": "Indicative maid salary and charges in Bangalore (Bengaluru) in 2027 for part-time, full-time and live-in help, and what cleaning with cooking changes.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1249,
+      "wordCount": 1290,
       "factualEvidenceCount": 3,
       "evidenceIds": [
         "mkt.contact",
@@ -703,7 +703,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 4,
+      "internalLinks": 8,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -721,7 +721,7 @@
       "metaDescription": "Find a full-time, live-in or 24-hour maid near you. See what each means, what to agree before they move in, and contact helpers directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1337,
+      "wordCount": 1349,
       "factualEvidenceCount": 8,
       "evidenceIds": [
         "cat.helper-categories",
@@ -738,7 +738,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 14,
+      "internalLinks": 15,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -756,7 +756,7 @@
       "metaDescription": "How to find and hire a maid for your home: what to write down, questions to ask, ID, a paid trial day, a one-page agreement and police verification.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1554,
+      "wordCount": 1566,
       "factualEvidenceCount": 7,
       "evidenceIds": [
         "cat.helper-categories",
@@ -772,7 +772,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 14,
+      "internalLinks": 15,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -974,7 +974,7 @@
       "metaDescription": "Find a part-time or live-in maid in Mumbai, Thane or Navi Mumbai for cleaning, dishes and laundry. See helpers near your building on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 663,
+      "wordCount": 687,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -993,19 +993,19 @@
         "Flats are often compact, so say exactly how many rooms and bathrooms there are — a 1 BH…",
         "Thane, Navi Mumbai and the island city are a long commute apart. The app shows each hel…"
       ],
-      "internalLinks": 17,
+      "internalLinks": 19,
       "sameServiceCrossCity": {
-        "shingles": 531,
-        "maxSimilarity": 0.328,
+        "shingles": 557,
+        "maxSimilarity": 0.354,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.54,
+        "uniqueShare": 0.515,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 525,
-        "maxSimilarity": 0.371,
+        "shingles": 550,
+        "maxSimilarity": 0.358,
         "mostSimilarTo": "/patient-care/mumbai/",
-        "uniqueShare": 0.488,
+        "uniqueShare": 0.511,
         "risk": "low"
       },
       "readiness": "READY",
@@ -1023,7 +1023,7 @@
       "metaDescription": "Find a maid in Delhi, Gurugram or Noida for daily cleaning, dishes and laundry. Part-time or live-in house help near you through the MeeHelp app.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 742,
+      "wordCount": 766,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1042,19 +1042,19 @@
         "Homes range from compact flats to independent floors on several storeys. Count the floo…",
         "Delhi, Gurugram and Noida are far apart. The app shows each helper's distance in km, so…"
       ],
-      "internalLinks": 17,
+      "internalLinks": 19,
       "sameServiceCrossCity": {
-        "shingles": 588,
-        "maxSimilarity": 0.296,
+        "shingles": 614,
+        "maxSimilarity": 0.321,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.577,
+        "uniqueShare": 0.552,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 580,
-        "maxSimilarity": 0.362,
+        "shingles": 605,
+        "maxSimilarity": 0.349,
         "mostSimilarTo": "/patient-care/delhi-ncr/",
-        "uniqueShare": 0.526,
+        "uniqueShare": 0.545,
         "risk": "low"
       },
       "readiness": "READY",
@@ -1072,7 +1072,7 @@
       "metaDescription": "Find a maid in Bangalore for cleaning, cooking or both, part-time or live-in. See helpers near your apartment and contact them directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 646,
+      "wordCount": 670,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1090,20 +1090,20 @@
         "Apartment complexes typically register household staff at security and may ask for a ph…",
         "Peak-hour traffic makes even short distances slow. The app shows each helper's distance…"
       ],
-      "internalLinks": 17,
+      "internalLinks": 19,
       "sameServiceCrossCity": {
-        "shingles": 516,
-        "maxSimilarity": 0.351,
+        "shingles": 542,
+        "maxSimilarity": 0.378,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.516,
+        "uniqueShare": 0.491,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 507,
-        "maxSimilarity": 0.407,
+        "shingles": 532,
+        "maxSimilarity": 0.391,
         "mostSimilarTo": "/patient-care/bengaluru/",
-        "uniqueShare": 0.503,
-        "risk": "medium"
+        "uniqueShare": 0.526,
+        "risk": "low"
       },
       "readiness": "READY",
       "reasons": []
@@ -1120,7 +1120,7 @@
       "metaDescription": "Find a maid in Hyderabad and Secunderabad. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 472,
+      "wordCount": 496,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1137,25 +1137,24 @@
         "Gated communities usually register household staff and may issue ID cards or app-based …",
         "Homes range from large gated-community flats to older independent houses. Describe the …"
       ],
-      "internalLinks": 16,
+      "internalLinks": 18,
       "sameServiceCrossCity": {
-        "shingles": 338,
-        "maxSimilarity": 0.824,
+        "shingles": 364,
+        "maxSimilarity": 0.836,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.124,
+        "uniqueShare": 0.115,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 331,
-        "maxSimilarity": 0.622,
+        "shingles": 356,
+        "maxSimilarity": 0.57,
         "mostSimilarTo": "/babysitter-nanny/hyderabad/",
-        "uniqueShare": 0.254,
-        "risk": "high"
+        "uniqueShare": 0.317,
+        "risk": "medium"
       },
       "readiness": "REVIEW",
       "reasons": [
-        "Doorway risk high (similarity 0.824 with /maid/ahmedabad/)",
-        "Template overlap high with /babysitter-nanny/hyderabad/ (0.622)",
+        "Doorway risk high (similarity 0.836 with /maid/ahmedabad/)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1171,7 +1170,7 @@
       "metaDescription": "Find a maid in Chennai. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 450,
+      "wordCount": 474,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1187,25 +1186,25 @@
       "differentiationNotes": [
         "Apartment associations often keep a register of household staff, and some ask for a pho…"
       ],
-      "internalLinks": 16,
+      "internalLinks": 18,
       "sameServiceCrossCity": {
-        "shingles": 319,
-        "maxSimilarity": 0.811,
+        "shingles": 345,
+        "maxSimilarity": 0.824,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.107,
+        "uniqueShare": 0.099,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 312,
-        "maxSimilarity": 0.685,
+        "shingles": 337,
+        "maxSimilarity": 0.625,
         "mostSimilarTo": "/babysitter-nanny/chennai/",
-        "uniqueShare": 0.179,
+        "uniqueShare": 0.252,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.811 with /maid/ahmedabad/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /babysitter-nanny/chennai/ (0.685)",
+        "Near-duplicate of other city pages (similarity 0.824 with /maid/ahmedabad/) and only 1 local note — no genuine local information to add",
+        "Template overlap high with /babysitter-nanny/chennai/ (0.625)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1221,7 +1220,7 @@
       "metaDescription": "Find a maid in Pune and Pimpri-Chinchwad. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 499,
+      "wordCount": 523,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1238,24 +1237,24 @@
         "Large housing societies, especially in newer areas, usually register household staff at…",
         "If you share a flat, agree between flatmates who the main contact is and how the helper…"
       ],
-      "internalLinks": 16,
+      "internalLinks": 18,
       "sameServiceCrossCity": {
-        "shingles": 365,
-        "maxSimilarity": 0.775,
+        "shingles": 391,
+        "maxSimilarity": 0.79,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.186,
+        "uniqueShare": 0.174,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 358,
-        "maxSimilarity": 0.58,
+        "shingles": 383,
+        "maxSimilarity": 0.533,
         "mostSimilarTo": "/babysitter-nanny/pune/",
-        "uniqueShare": 0.313,
+        "uniqueShare": 0.368,
         "risk": "medium"
       },
       "readiness": "REVIEW",
       "reasons": [
-        "Doorway risk high (similarity 0.775 with /maid/ahmedabad/)",
+        "Doorway risk high (similarity 0.79 with /maid/ahmedabad/)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1271,7 +1270,7 @@
       "metaDescription": "Find a maid in Kolkata, Salt Lake and New Town. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 487,
+      "wordCount": 511,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1288,25 +1287,24 @@
         "Apartment buildings and housing complexes often register household staff and may ask fo…",
         "Many older houses and flats have high ceilings and large rooms. Describe your home so y…"
       ],
-      "internalLinks": 16,
+      "internalLinks": 18,
       "sameServiceCrossCity": {
-        "shingles": 341,
-        "maxSimilarity": 0.802,
+        "shingles": 367,
+        "maxSimilarity": 0.815,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.138,
+        "uniqueShare": 0.128,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 334,
-        "maxSimilarity": 0.63,
+        "shingles": 359,
+        "maxSimilarity": 0.577,
         "mostSimilarTo": "/babysitter-nanny/kolkata/",
-        "uniqueShare": 0.237,
-        "risk": "high"
+        "uniqueShare": 0.301,
+        "risk": "medium"
       },
       "readiness": "REVIEW",
       "reasons": [
-        "Doorway risk high (similarity 0.802 with /maid/ahmedabad/)",
-        "Template overlap high with /babysitter-nanny/kolkata/ (0.63)",
+        "Doorway risk high (similarity 0.815 with /maid/ahmedabad/)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1322,7 +1320,7 @@
       "metaDescription": "Find a maid in Ahmedabad and Gandhinagar. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 451,
+      "wordCount": 475,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1338,25 +1336,25 @@
       "differentiationNotes": [
         "Housing societies often register household staff at the gate and may ask for a photo ID."
       ],
-      "internalLinks": 16,
+      "internalLinks": 18,
       "sameServiceCrossCity": {
-        "shingles": 315,
-        "maxSimilarity": 0.824,
+        "shingles": 341,
+        "maxSimilarity": 0.836,
         "mostSimilarTo": "/maid/hyderabad/",
-        "uniqueShare": 0.035,
+        "uniqueShare": 0.032,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 308,
-        "maxSimilarity": 0.681,
+        "shingles": 333,
+        "maxSimilarity": 0.621,
         "mostSimilarTo": "/babysitter-nanny/ahmedabad/",
-        "uniqueShare": 0.182,
+        "uniqueShare": 0.255,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.824 with /maid/hyderabad/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /babysitter-nanny/ahmedabad/ (0.681)",
+        "Near-duplicate of other city pages (similarity 0.836 with /maid/hyderabad/) and only 1 local note — no genuine local information to add",
+        "Template overlap high with /babysitter-nanny/ahmedabad/ (0.621)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1592,15 +1590,15 @@
       },
       "sameCityCrossService": {
         "shingles": 317,
-        "maxSimilarity": 0.673,
-        "mostSimilarTo": "/maid/chennai/",
+        "maxSimilarity": 0.663,
+        "mostSimilarTo": "/elder-care/chennai/",
         "uniqueShare": 0.202,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.809 with /cook/ahmedabad/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /maid/chennai/ (0.673)",
+        "Template overlap high with /elder-care/chennai/ (0.663)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1742,15 +1740,15 @@
       },
       "sameCityCrossService": {
         "shingles": 313,
-        "maxSimilarity": 0.669,
-        "mostSimilarTo": "/maid/ahmedabad/",
+        "maxSimilarity": 0.66,
+        "mostSimilarTo": "/elder-care/ahmedabad/",
         "uniqueShare": 0.204,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.898 with /cook/pune/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /maid/ahmedabad/ (0.669)",
+        "Template overlap high with /elder-care/ahmedabad/ (0.66)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1986,15 +1984,15 @@
       },
       "sameCityCrossService": {
         "shingles": 313,
-        "maxSimilarity": 0.685,
-        "mostSimilarTo": "/maid/chennai/",
+        "maxSimilarity": 0.67,
+        "mostSimilarTo": "/elder-care/chennai/",
         "uniqueShare": 0.188,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.814 with /babysitter-nanny/ahmedabad/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /maid/chennai/ (0.685)",
+        "Template overlap high with /elder-care/chennai/ (0.67)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2136,15 +2134,15 @@
       },
       "sameCityCrossService": {
         "shingles": 309,
-        "maxSimilarity": 0.681,
-        "mostSimilarTo": "/maid/ahmedabad/",
+        "maxSimilarity": 0.667,
+        "mostSimilarTo": "/elder-care/ahmedabad/",
         "uniqueShare": 0.191,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.899 with /babysitter-nanny/pune/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /maid/ahmedabad/ (0.681)",
+        "Template overlap high with /elder-care/ahmedabad/ (0.667)",
         "Composed page: no hand-written local copy"
       ]
     },

@@ -15,7 +15,7 @@ Every page is still `publishStatus: review`; readiness is a content judgement to
 | Measure | Phase 4 | Phase 4.5 (before) | Phase 4.6 (after) |
 |---|---|---|---|
 | Doorway similarity — 80 city pages | low 4 · medium 46 · high 30 (median 0.556, max 0.719) | low 3 · medium 0 · high 77 (median 0.832, max 0.968) | low 9 · medium 0 · high 71 (median 0.836, max 0.969) |
-| Same-city service overlap — 80 city pages | low 3 · medium 41 · high 36 (median 0.564, max 0.78) | low 0 · medium 26 · high 54 (median 0.63, max 0.712) | low 7 · medium 11 · high 62 (median 0.649, max 0.747) |
+| Same-city service overlap — 80 city pages | low 3 · medium 41 · high 36 (median 0.564, max 0.78) | low 0 · medium 26 · high 54 (median 0.63, max 0.712) | low 8 · medium 12 · high 60 (median 0.646, max 0.747) |
 | Evidence-backed claims (distinct evidence items per page, summed over 102 pages) | 0 (not tracked) | 452 | 658 |
 | Unsupported claims found | not measured | 0 (Phase 4.5 guards) | 0 (Phase 4.6 guards) |
 | Readiness | — | READY 11 · REVIEW 25 · HOLD 56 | READY 27 · REVIEW 22 · HOLD 53 |
@@ -37,18 +37,18 @@ city pages: city-page similarity is essentially unchanged, and near-duplicate ci
 
 ## HOLD pages and why
 
-- `/maid/chennai/`: Near-duplicate of other city pages (similarity 0.811 with /maid/ahmedabad/) and only 1 local note — no genuine local information to add; Template overlap high with /babysitter-nanny/chennai/ (0.685); Composed page: no hand-written local copy
-- `/maid/ahmedabad/`: Near-duplicate of other city pages (similarity 0.824 with /maid/hyderabad/) and only 1 local note — no genuine local information to add; Template overlap high with /babysitter-nanny/ahmedabad/ (0.681); Composed page: no hand-written local copy
+- `/maid/chennai/`: Near-duplicate of other city pages (similarity 0.824 with /maid/ahmedabad/) and only 1 local note — no genuine local information to add; Template overlap high with /babysitter-nanny/chennai/ (0.625); Composed page: no hand-written local copy
+- `/maid/ahmedabad/`: Near-duplicate of other city pages (similarity 0.836 with /maid/hyderabad/) and only 1 local note — no genuine local information to add; Template overlap high with /babysitter-nanny/ahmedabad/ (0.621); Composed page: no hand-written local copy
 - `/cook/hyderabad/`: Near-duplicate of other city pages (similarity 0.889 with /cook/pune/) and only 1 local note — no genuine local information to add; Template overlap high with /elder-care/hyderabad/ (0.659); Composed page: no hand-written local copy
-- `/cook/chennai/`: Near-duplicate of other city pages (similarity 0.809 with /cook/ahmedabad/) and only 1 local note — no genuine local information to add; Template overlap high with /maid/chennai/ (0.673); Composed page: no hand-written local copy
+- `/cook/chennai/`: Near-duplicate of other city pages (similarity 0.809 with /cook/ahmedabad/) and only 1 local note — no genuine local information to add; Template overlap high with /elder-care/chennai/ (0.663); Composed page: no hand-written local copy
 - `/cook/pune/`: Near-duplicate of other city pages (similarity 0.898 with /cook/ahmedabad/) and only 1 local note — no genuine local information to add; Template overlap high with /elder-care/pune/ (0.658); Composed page: no hand-written local copy
 - `/cook/kolkata/`: Near-duplicate of other city pages (similarity 0.876 with /cook/ahmedabad/) and only 1 local note — no genuine local information to add; Template overlap high with /babysitter-nanny/kolkata/ (0.662); Composed page: no hand-written local copy
-- `/cook/ahmedabad/`: Near-duplicate of other city pages (similarity 0.898 with /cook/pune/) and only 1 local note — no genuine local information to add; Template overlap high with /maid/ahmedabad/ (0.669); Composed page: no hand-written local copy
+- `/cook/ahmedabad/`: Near-duplicate of other city pages (similarity 0.898 with /cook/pune/) and only 1 local note — no genuine local information to add; Template overlap high with /elder-care/ahmedabad/ (0.66); Composed page: no hand-written local copy
 - `/babysitter-nanny/hyderabad/`: Near-duplicate of other city pages (similarity 0.89 with /babysitter-nanny/pune/) and only 1 local note — no genuine local information to add; Template overlap high with /elder-care/hyderabad/ (0.666); Composed page: no hand-written local copy
-- `/babysitter-nanny/chennai/`: Near-duplicate of other city pages (similarity 0.814 with /babysitter-nanny/ahmedabad/) and only 1 local note — no genuine local information to add; Template overlap high with /maid/chennai/ (0.685); Composed page: no hand-written local copy
+- `/babysitter-nanny/chennai/`: Near-duplicate of other city pages (similarity 0.814 with /babysitter-nanny/ahmedabad/) and only 1 local note — no genuine local information to add; Template overlap high with /elder-care/chennai/ (0.67); Composed page: no hand-written local copy
 - `/babysitter-nanny/pune/`: Near-duplicate of other city pages (similarity 0.899 with /babysitter-nanny/ahmedabad/) and only 1 local note — no genuine local information to add; Template overlap high with /elder-care/pune/ (0.665); Composed page: no hand-written local copy
 - `/babysitter-nanny/kolkata/`: Near-duplicate of other city pages (similarity 0.878 with /babysitter-nanny/ahmedabad/) and only 1 local note — no genuine local information to add; Template overlap high with /cook/kolkata/ (0.662); Composed page: no hand-written local copy
-- `/babysitter-nanny/ahmedabad/`: Near-duplicate of other city pages (similarity 0.899 with /babysitter-nanny/pune/) and only 1 local note — no genuine local information to add; Template overlap high with /maid/ahmedabad/ (0.681); Composed page: no hand-written local copy
+- `/babysitter-nanny/ahmedabad/`: Near-duplicate of other city pages (similarity 0.899 with /babysitter-nanny/pune/) and only 1 local note — no genuine local information to add; Template overlap high with /elder-care/ahmedabad/ (0.667); Composed page: no hand-written local copy
 - `/elder-care/delhi-ncr/`: Near-duplicate of other city pages (similarity 0.819 with /elder-care/pune/) and only 1 local note — no genuine local information to add; Template overlap high with /patient-care/delhi-ncr/ (0.671); Composed page: no hand-written local copy
 - `/elder-care/bengaluru/`: Near-duplicate of other city pages (similarity 0.919 with /elder-care/chennai/) and only 1 local note — no genuine local information to add; Template overlap high with /patient-care/bengaluru/ (0.651); Composed page: no hand-written local copy
 - `/elder-care/hyderabad/`: Near-duplicate of other city pages (similarity 0.89 with /elder-care/pune/) and only 1 local note — no genuine local information to add; Template overlap high with /patient-care/hyderabad/ (0.722); Composed page: no hand-written local copy
@@ -97,9 +97,9 @@ city pages: city-page similarity is essentially unchanged, and near-duplicate ci
 - `/hi/jobs/`: Helper recruitment page: open checks in docs/seo/HELPER-JOBS.md before publishing
 - `/mr/jobs/`: Helper recruitment page: open checks in docs/seo/HELPER-JOBS.md before publishing
 - `/kn/jobs/`: Helper recruitment page: open checks in docs/seo/HELPER-JOBS.md before publishing
-- `/maid/hyderabad/`: Doorway risk high (similarity 0.824 with /maid/ahmedabad/); Template overlap high with /babysitter-nanny/hyderabad/ (0.622); Composed page: no hand-written local copy
-- `/maid/pune/`: Doorway risk high (similarity 0.775 with /maid/ahmedabad/); Composed page: no hand-written local copy
-- `/maid/kolkata/`: Doorway risk high (similarity 0.802 with /maid/ahmedabad/); Template overlap high with /babysitter-nanny/kolkata/ (0.63); Composed page: no hand-written local copy
+- `/maid/hyderabad/`: Doorway risk high (similarity 0.836 with /maid/ahmedabad/); Composed page: no hand-written local copy
+- `/maid/pune/`: Doorway risk high (similarity 0.79 with /maid/ahmedabad/); Composed page: no hand-written local copy
+- `/maid/kolkata/`: Doorway risk high (similarity 0.815 with /maid/ahmedabad/); Composed page: no hand-written local copy
 - `/elder-care/mumbai/`: Doorway risk high (similarity 0.716 with /elder-care/kolkata/); Template overlap high with /patient-care/mumbai/ (0.713); Composed page: no hand-written local copy
 - `/elder-care/kolkata/`: Doorway risk high (similarity 0.786 with /elder-care/ahmedabad/); Template overlap high with /patient-care/kolkata/ (0.747); Composed page: no hand-written local copy
 - `/patient-care/mumbai/`: Doorway risk high (similarity 0.667 with /patient-care/kolkata/); Template overlap high with /elder-care/mumbai/ (0.713); Composed page: no hand-written local copy
@@ -133,11 +133,11 @@ city pages: city-page similarity is essentially unchanged, and near-duplicate ci
 | `/hourly-elder-care/` | onDemand | 1094 | 12 | 0 | — | — | 0.347 (low) | yes | 14 | **READY** |
 | `/hourly-patient-care/` | onDemand | 1052 | 11 | 0 | — | — | 0.36 (low) | yes | 14 | **READY** |
 | `/one-time-cleaning/` | onDemand | 1089 | 15 | 0 | — | — | — | yes | 11 | **READY** |
-| `/maid-salary/mumbai/` | marketplace | 1548 | 3 | 0 | — | — | — | yes | 4 | **READY** |
-| `/maid-salary/delhi-ncr/` | marketplace | 1329 | 3 | 0 | — | — | — | yes | 4 | **READY** |
-| `/maid-salary/bengaluru/` | marketplace | 1249 | 3 | 0 | — | — | — | yes | 4 | **READY** |
-| `/full-time-maid/` | marketplace | 1337 | 8 | 0 | — | — | — | yes | 14 | **READY** |
-| `/how-to-hire-a-maid/` | marketplace | 1554 | 7 | 0 | — | — | — | yes | 14 | **READY** |
+| `/maid-salary/mumbai/` | marketplace | 1589 | 3 | 0 | — | — | — | yes | 8 | **READY** |
+| `/maid-salary/delhi-ncr/` | marketplace | 1369 | 3 | 0 | — | — | — | yes | 8 | **READY** |
+| `/maid-salary/bengaluru/` | marketplace | 1290 | 3 | 0 | — | — | — | yes | 8 | **READY** |
+| `/full-time-maid/` | marketplace | 1349 | 8 | 0 | — | — | — | yes | 15 | **READY** |
+| `/how-to-hire-a-maid/` | marketplace | 1566 | 7 | 0 | — | — | — | yes | 15 | **READY** |
 | `/jobs/` | both | 1200 | 17 | 0 | — | — | — | yes | 4 | **REVIEW** |
 | `/hi/jobs/` | both | 1280 | 17 | 0 | — | — | — | yes | 4 | **REVIEW** |
 | `/mr/jobs/` | both | 991 | 17 | 0 | — | — | — | yes | 4 | **REVIEW** |
@@ -147,30 +147,30 @@ city pages: city-page similarity is essentially unchanged, and near-duplicate ci
 
 | Page | Prop. | Words | Evidence | Unsupported | Local notes | Cross-city sim. | Cross-service sim. | Title/meta unique | Links | Readiness |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `/maid/mumbai/` | marketplace | 663 | 5 | 0 | 3 + hand-written | 0.328 (low) | 0.371 (low) | yes | 17 | **READY** |
-| `/maid/delhi-ncr/` | marketplace | 742 | 5 | 0 | 3 + hand-written | 0.296 (low) | 0.362 (low) | yes | 17 | **READY** |
-| `/maid/bengaluru/` | marketplace | 646 | 5 | 0 | 2 + hand-written | 0.351 (low) | 0.407 (medium) | yes | 17 | **READY** |
-| `/maid/hyderabad/` | marketplace | 472 | 5 | 0 | 2 | 0.824 (high) | 0.622 (high) | yes | 16 | **REVIEW** |
-| `/maid/chennai/` | marketplace | 450 | 5 | 0 | 1 | 0.811 (high) | 0.685 (high) | yes | 16 | **HOLD** |
-| `/maid/pune/` | marketplace | 499 | 5 | 0 | 2 | 0.775 (high) | 0.58 (medium) | yes | 16 | **REVIEW** |
-| `/maid/kolkata/` | marketplace | 487 | 5 | 0 | 2 | 0.802 (high) | 0.63 (high) | yes | 16 | **REVIEW** |
-| `/maid/ahmedabad/` | marketplace | 451 | 5 | 0 | 1 | 0.824 (high) | 0.681 (high) | yes | 16 | **HOLD** |
+| `/maid/mumbai/` | marketplace | 687 | 5 | 0 | 3 + hand-written | 0.354 (low) | 0.358 (low) | yes | 19 | **READY** |
+| `/maid/delhi-ncr/` | marketplace | 766 | 5 | 0 | 3 + hand-written | 0.321 (low) | 0.349 (low) | yes | 19 | **READY** |
+| `/maid/bengaluru/` | marketplace | 670 | 5 | 0 | 2 + hand-written | 0.378 (low) | 0.391 (low) | yes | 19 | **READY** |
+| `/maid/hyderabad/` | marketplace | 496 | 5 | 0 | 2 | 0.836 (high) | 0.57 (medium) | yes | 18 | **REVIEW** |
+| `/maid/chennai/` | marketplace | 474 | 5 | 0 | 1 | 0.824 (high) | 0.625 (high) | yes | 18 | **HOLD** |
+| `/maid/pune/` | marketplace | 523 | 5 | 0 | 2 | 0.79 (high) | 0.533 (medium) | yes | 18 | **REVIEW** |
+| `/maid/kolkata/` | marketplace | 511 | 5 | 0 | 2 | 0.815 (high) | 0.577 (medium) | yes | 18 | **REVIEW** |
+| `/maid/ahmedabad/` | marketplace | 475 | 5 | 0 | 1 | 0.836 (high) | 0.621 (high) | yes | 18 | **HOLD** |
 | `/cook/mumbai/` | marketplace | 731 | 5 | 0 | 2 + hand-written | 0.295 (low) | 0.349 (low) | yes | 16 | **READY** |
 | `/cook/delhi-ncr/` | marketplace | 783 | 5 | 0 | 2 + hand-written | 0.278 (low) | 0.349 (low) | yes | 16 | **READY** |
 | `/cook/bengaluru/` | marketplace | 640 | 5 | 0 | 2 + hand-written | 0.342 (low) | 0.417 (medium) | yes | 16 | **READY** |
 | `/cook/hyderabad/` | marketplace | 444 | 5 | 0 | 1 | 0.889 (high) | 0.659 (high) | yes | 16 | **HOLD** |
-| `/cook/chennai/` | marketplace | 445 | 5 | 0 | 1 | 0.809 (high) | 0.673 (high) | yes | 16 | **HOLD** |
+| `/cook/chennai/` | marketplace | 445 | 5 | 0 | 1 | 0.809 (high) | 0.663 (high) | yes | 16 | **HOLD** |
 | `/cook/pune/` | marketplace | 444 | 5 | 0 | 1 | 0.898 (high) | 0.658 (high) | yes | 16 | **HOLD** |
 | `/cook/kolkata/` | marketplace | 460 | 5 | 0 | 1 | 0.876 (high) | 0.662 (high) | yes | 16 | **HOLD** |
-| `/cook/ahmedabad/` | marketplace | 446 | 5 | 0 | 1 | 0.898 (high) | 0.669 (high) | yes | 16 | **HOLD** |
+| `/cook/ahmedabad/` | marketplace | 446 | 5 | 0 | 1 | 0.898 (high) | 0.66 (high) | yes | 16 | **HOLD** |
 | `/babysitter-nanny/mumbai/` | marketplace | 772 | 5 | 0 | 2 + hand-written | 0.3 (low) | 0.335 (low) | yes | 16 | **READY** |
 | `/babysitter-nanny/delhi-ncr/` | marketplace | 737 | 5 | 0 | 2 + hand-written | 0.315 (low) | 0.379 (low) | yes | 16 | **READY** |
 | `/babysitter-nanny/bengaluru/` | marketplace | 728 | 5 | 0 | 2 + hand-written | 0.31 (low) | 0.368 (low) | yes | 16 | **READY** |
 | `/babysitter-nanny/hyderabad/` | marketplace | 457 | 5 | 0 | 1 | 0.89 (high) | 0.666 (high) | yes | 16 | **HOLD** |
-| `/babysitter-nanny/chennai/` | marketplace | 456 | 5 | 0 | 1 | 0.814 (high) | 0.685 (high) | yes | 16 | **HOLD** |
+| `/babysitter-nanny/chennai/` | marketplace | 456 | 5 | 0 | 1 | 0.814 (high) | 0.67 (high) | yes | 16 | **HOLD** |
 | `/babysitter-nanny/pune/` | marketplace | 457 | 5 | 0 | 1 | 0.899 (high) | 0.665 (high) | yes | 16 | **HOLD** |
 | `/babysitter-nanny/kolkata/` | marketplace | 473 | 5 | 0 | 1 | 0.878 (high) | 0.662 (high) | yes | 16 | **HOLD** |
-| `/babysitter-nanny/ahmedabad/` | marketplace | 459 | 5 | 0 | 1 | 0.899 (high) | 0.681 (high) | yes | 16 | **HOLD** |
+| `/babysitter-nanny/ahmedabad/` | marketplace | 459 | 5 | 0 | 1 | 0.899 (high) | 0.667 (high) | yes | 16 | **HOLD** |
 | `/elder-care/mumbai/` | marketplace | 580 | 5 | 0 | 2 | 0.716 (high) | 0.713 (high) | yes | 16 | **REVIEW** |
 | `/elder-care/delhi-ncr/` | marketplace | 494 | 5 | 0 | 1 | 0.819 (high) | 0.671 (high) | yes | 16 | **HOLD** |
 | `/elder-care/bengaluru/` | marketplace | 456 | 5 | 0 | 1 | 0.919 (high) | 0.651 (high) | yes | 16 | **HOLD** |

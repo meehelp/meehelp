@@ -18,7 +18,7 @@ import Steps from "@/components/content/Steps.astro";
 import Breadcrumbs from "@/components/layout/Breadcrumbs.astro";
 import Safeguards from "@/components/trust/Safeguards.astro";
 import VerificationSummary from "@/components/trust/VerificationSummary.astro";
-import { cityName, getBuiltSalaryGuides, getBuiltServiceCities, isHubBuilt, isPricingBuilt } from "@/lib/content";
+import { cityName, getBuiltHiringPages, getBuiltSalaryGuides, getBuiltServiceCities, isHubBuilt, isPricingBuilt } from "@/lib/content";
 import { pricingPath, serviceCityPath, servicePath } from "@/lib/content/paths";
 import type { ResolvedRoute } from "@/lib/content/resolve";
 import { salaryGuidePath } from "@/lib/content/salary-guides";
@@ -33,6 +33,7 @@ const placement = page.slug.replaceAll("-", "_");
 const facts = page.factIds.map(factById);
 const guides = getBuiltSalaryGuides().filter((g) => g.service === service.slug);
 const cityPages = getBuiltServiceCities().filter((sc) => sc.service === service.slug && sc.model === "marketplace");
+const otherPages = getBuiltHiringPages().filter((p) => p.service === service.slug && p.slug !== page.slug);
 const [blank, first, second] = page.comparison.columns;
 ---
 
@@ -102,9 +103,10 @@ const [blank, first, second] = page.comparison.columns;
   </Section>
 
   {
-    guides.length + cityPages.length > 0 ? (
-      <Section id="more" title="Salaries and cities" tone="warm">
+    otherPages.length + guides.length + cityPages.length > 0 ? (
+      <Section id="more" title="Guides and cities" tone="warm">
         <ul class="link-list">
+          {otherPages.map((p) => <li><a href={hiringPagePath(p.slug)}>{p.linkText}</a></li>)}
           {guides.map((g) => <li><a href={salaryGuidePath(g)}>What families in {cityName(g.city)} may pay a {service.shortName.toLowerCase()}</a></li>)}
           {cityPages.map((sc) => <li><a href={serviceCityPath(sc.service, sc.city, sc.model)}>Find a {service.shortName.toLowerCase()} in {cityName(sc.city)}</a></li>)}
         </ul>
