@@ -122,20 +122,20 @@ city pages: city-page similarity is essentially unchanged, and near-duplicate ci
 |---|---|---|---|---|---|---|---|---|---|---|
 | `/` | both | 1269 | 0 | 0 | — | — | — | yes | 12 | **READY** |
 | `/pricing/` | marketplace | 755 | 0 | 0 | — | — | — | yes | 6 | **READY** |
-| `/maid/` | marketplace | 1453 | 12 | 0 | — | — | 0.427 (medium) | yes | 17 | **READY** |
-| `/cook/` | marketplace | 1377 | 12 | 0 | — | — | 0.427 (medium) | yes | 15 | **READY** |
+| `/maid/` | marketplace | 1453 | 12 | 0 | — | — | 0.406 (medium) | yes | 17 | **READY** |
+| `/cook/` | marketplace | 1470 | 12 | 0 | — | — | 0.406 (medium) | yes | 15 | **READY** |
 | `/babysitter-nanny/` | marketplace | 1639 | 13 | 0 | — | — | 0.392 (low) | yes | 15 | **READY** |
 | `/elder-care/` | marketplace | 1540 | 16 | 0 | — | — | 0.414 (medium) | yes | 15 | **READY** |
-| `/patient-care/` | marketplace | 1451 | 14 | 0 | — | — | 0.427 (medium) | yes | 15 | **READY** |
+| `/patient-care/` | marketplace | 1451 | 14 | 0 | — | — | 0.414 (medium) | yes | 15 | **READY** |
 | `/hourly-maid/` | onDemand | 1019 | 10 | 0 | — | — | 0.379 (low) | yes | 15 | **READY** |
 | `/hourly-cook/` | onDemand | 891 | 9 | 0 | — | — | 0.379 (low) | yes | 14 | **READY** |
 | `/hourly-babysitter/` | onDemand | 1070 | 10 | 0 | — | — | 0.37 (low) | yes | 14 | **READY** |
 | `/hourly-elder-care/` | onDemand | 1094 | 12 | 0 | — | — | 0.347 (low) | yes | 14 | **READY** |
 | `/hourly-patient-care/` | onDemand | 1052 | 11 | 0 | — | — | 0.36 (low) | yes | 14 | **READY** |
 | `/one-time-cleaning/` | onDemand | 1089 | 15 | 0 | — | — | — | yes | 11 | **READY** |
-| `/maid-salary/mumbai/` | marketplace | 1589 | 3 | 0 | — | — | — | yes | 8 | **READY** |
-| `/maid-salary/delhi-ncr/` | marketplace | 1369 | 3 | 0 | — | — | — | yes | 8 | **READY** |
-| `/maid-salary/bengaluru/` | marketplace | 1290 | 3 | 0 | — | — | — | yes | 8 | **READY** |
+| `/maid-salary/mumbai/` | marketplace | 1585 | 3 | 0 | — | — | — | yes | 8 | **READY** |
+| `/maid-salary/delhi-ncr/` | marketplace | 1365 | 3 | 0 | — | — | — | yes | 8 | **READY** |
+| `/maid-salary/bengaluru/` | marketplace | 1286 | 3 | 0 | — | — | — | yes | 8 | **READY** |
 | `/full-time-maid/` | marketplace | 1349 | 8 | 0 | — | — | — | yes | 15 | **READY** |
 | `/how-to-hire-a-maid/` | marketplace | 1566 | 7 | 0 | — | — | — | yes | 15 | **READY** |
 | `/jobs/` | both | 1200 | 17 | 0 | — | — | — | yes | 4 | **REVIEW** |

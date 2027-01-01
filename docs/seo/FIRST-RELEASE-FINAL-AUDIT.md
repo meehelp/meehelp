@@ -99,7 +99,7 @@ Key approved claims:
 | Main CTA | Find a cook |
 | Canonical / robots | self-referencing · `noindex, nofollow, noarchive` |
 | Schema types | BreadcrumbList, Service |
-| Word count (main) | 1379 |
+| Word count (main) | 1472 |
 | Internal links (in main content) | 8: `/`, `/babysitter-nanny/`, `/cook/mumbai/`, `/elder-care/`, `/hourly-cook/`, `/maid/`, `/patient-care/`, `/pricing/` |
 | Evidence IDs | `cat.helper-categories`, `cov.address-check`, `mkt.contact`, `mkt.distance-sort`, `mkt.employer-checks`, `mkt.full-time-live-in`, `mkt.no-advance`, `mkt.no-trial-feature`, `mkt.outcome-survey`, `mkt.part-time-hours`, `mkt.preferences`, `mkt.profile-fields` |
 | Approval status | Approved |
@@ -464,15 +464,15 @@ Key approved claims:
 | Field | Value |
 |---|---|
 | URL | https://meehelp.in/maid-salary/mumbai/ |
-| Title | Maid Salary in Mumbai 2026: Part-Time, Full-Time & Live-In (58 chars) |
-| Meta description | See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help in 2026, plus the factors that affect what families may pay. (151 chars) |
-| H1 | Maid salary in Mumbai: what families may pay in 2026 |
+| Title | Maid Salary in Mumbai: Part-Time, Full-Time & Live-In (53 chars) |
+| Meta description | See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help, plus the factors that affect what families may pay. (143 chars) |
+| H1 | Maid salary in Mumbai: what families may pay |
 | Primary intent | Find out what a maid costs in Mumbai before hiring (salary guide) |
 | Business model | Marketplace — find and hire directly |
 | Main CTA | Find maids in Mumbai |
 | Canonical / robots | self-referencing · `noindex, nofollow, noarchive` |
 | Schema types | BreadcrumbList |
-| Word count (main) | 1539 |
+| Word count (main) | 1535 |
 | Internal links (in main content) | 4: `/`, `/maid/`, `/maid/mumbai/`, `/pricing/` |
 | Evidence IDs | `mkt.contact`, `mkt.no-advance`, `mkt.profile-fields` |
 | Approval status | Approved |

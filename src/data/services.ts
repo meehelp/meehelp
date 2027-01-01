@@ -161,9 +161,19 @@ const marketplaceContent: Omit<Service, "onDemand" | "cityPage">[] = [
           "Profiles don't show food preferences, so ask about it on your first call. Explain your rules — such as Jain food or no onion and garlic — and ask for a trial meal before you decide.",
       },
       {
-        question: "How is a cook's salary decided?",
+        question: "How much does a home cook charge per month?",
         answer:
-          "You agree it directly with the cook, usually based on the number of people and meals and the type of food. MeeHelp doesn't take a placement fee.",
+          "There is no fixed rate. You agree the salary directly with the cook. It usually depends on the number of people and meals, the type of food, and whether the cook also cleans up. MeeHelp doesn't take a placement fee.",
+      },
+      {
+        question: "Can I hire a full-time cook?",
+        answer:
+          "Yes. In the app, full-time means a cook who lives in your home. For a cook who goes home at night, choose part-time and pick the hours, from 2 to 12 a day.",
+      },
+      {
+        question: "Can one person cook and clean?",
+        answer:
+          "Some helpers do both, so ask on your first call. Agree the meals, the cleaning and the time for each before the first day. A short slot is rarely enough for both.",
       },
       {
         question: "Does the cook buy groceries?",
@@ -182,7 +192,7 @@ const marketplaceContent: Omit<Service, "onDemand" | "cityPage">[] = [
         "Hire a home cook near you for daily meals and tiffins, part-time or live-in. Contact cooks directly, agree a trial meal and the salary yourself on MeeHelp.",
     },
     publishStatus: "published",
-    updatedAt: "2026-10-17",
+    updatedAt: "2027-01-01",
   },
   {
     slug: "babysitter-nanny",

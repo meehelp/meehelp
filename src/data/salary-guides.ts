@@ -12,22 +12,23 @@ import type { SalaryGuide, SalaryRange } from "@/lib/content/types";
  *     the only place those words may appear.
  *   - Rupee figures appear only on the guide page, and only these ranges.
  *   - MeeHelp's own charges (contact plans) are linked, never quoted here.
- *   - {year}, {reviewed} and {range:<key>} tokens are filled in by
- *     src/lib/content/salary-guides.ts, so the year and ranges are updated in one place.
- *   - Publishing needs a current evidenceReviewedOn date in the guide's year.
+ *   - No year in a title, headline, description or table heading: the sources are never
+ *     all from one year. The page shows when the ranges were last reviewed instead.
+ *   - {reviewed} and {range:<key>} tokens are filled in by src/lib/content/salary-guides.ts,
+ *     so the review date and ranges are updated in one place.
+ *   - Publishing needs an evidenceReviewedOn date less than a year old.
  */
 export const salaryGuides: SalaryGuide[] = [
   {
     slug: "maid-salary",
     service: "maid",
     city: "mumbai",
-    year: 2026,
     evidenceReviewedOn: "2026-10-22",
     name: "Maid Salary in Mumbai",
-    headline: "Maid salary in Mumbai: what families may pay in {year}",
+    headline: "Maid salary in Mumbai: what families may pay",
     intro: [
       "There is no single maid rate in Mumbai. What a household pays depends on how many hours the helper works, which tasks are included, how many days a week, and whether the helper goes home each day or lives in. Pin those down first, then compare salaries.",
-      "As a rough guide for {year}: {range:part-time} a month for part-time help, {range:full-time-live-out} for a full-time maid who goes home each evening, and {range:live-in} for a live-in maid.",
+      "As a rough guide: {range:part-time} a month for part-time help, {range:full-time-live-out} for a full-time maid who goes home each evening, and {range:live-in} for a live-in maid.",
     ],
     ranges: [
       { key: "part-time", arrangement: "Part-time maid / household help", min: 4500, max: 9000 },
@@ -151,7 +152,7 @@ export const salaryGuides: SalaryGuide[] = [
       {
         question: "How much does a maid cost in Mumbai?",
         answer:
-          "It depends on the arrangement. As an indicative guide for {year}: {range:part-time} a month for part-time help, {range:full-time-live-out} for a full-time maid who goes home each evening, and {range:live-in} for a live-in maid. Hours, tasks and whether the helper lives in make the biggest difference.",
+          "It depends on the arrangement. As an indicative guide: {range:part-time} a month for part-time help, {range:full-time-live-out} for a full-time maid who goes home each evening, and {range:live-in} for a live-in maid. Hours, tasks and whether the helper lives in make the biggest difference.",
       },
       {
         question: "What is the salary of a 24-hour maid in Mumbai?",
@@ -174,9 +175,9 @@ export const salaryGuides: SalaryGuide[] = [
       },
     ],
     seo: {
-      title: "Maid Salary in Mumbai {year}: Part-Time, Full-Time & Live-In",
+      title: "Maid Salary in Mumbai: Part-Time, Full-Time & Live-In",
       description:
-        "See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help in {year}, plus the factors that affect what families may pay.",
+        "See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help, plus the factors that affect what families may pay.",
     },
     publishStatus: "published",
     updatedAt: "2026-10-22",
@@ -187,13 +188,12 @@ export const salaryGuides: SalaryGuide[] = [
     slug: "maid-salary",
     service: "maid",
     city: "delhi-ncr",
-    year: 2027,
     evidenceReviewedOn: "2027-01-01",
     name: "Maid Salary in Delhi NCR",
-    headline: "Maid salary in Delhi NCR: what families may pay in {year}",
+    headline: "Maid salary in Delhi NCR: what families may pay",
     intro: [
       "A maid in Delhi NCR may be asked to clean a two-room flat in an hour or a house on three floors in half a day. That is why two neighbours can pay very different salaries. Start with the hours your home really needs.",
-      "As a rough guide for {year}: {range:part-time} a month for part-time help of about two to four hours a day, {range:full-time-live-out} for a full-time maid who goes home each evening, and {range:live-in} for a live-in maid.",
+      "As a rough guide: {range:part-time} a month for part-time help of about two to four hours a day, {range:full-time-live-out} for a full-time maid who goes home each evening, and {range:live-in} for a live-in maid.",
     ],
     ranges: [
       { key: "part-time", arrangement: "Part-time maid / household help", min: 4000, max: 11000 },
@@ -288,7 +288,7 @@ export const salaryGuides: SalaryGuide[] = [
       {
         question: "How much does a maid cost in Delhi, Gurgaon or Noida?",
         answer:
-          "As an indicative guide for {year}: {range:part-time} a month for part-time help, {range:full-time-live-out} for a full-time maid who goes home, and {range:live-in} for a live-in maid. The size of your home and the hours change it most.",
+          "As an indicative guide: {range:part-time} a month for part-time help, {range:full-time-live-out} for a full-time maid who goes home, and {range:live-in} for a live-in maid. The size of your home and the hours change it most.",
       },
       {
         question: "What is the salary of a 24-hour maid in Delhi?",
@@ -312,9 +312,9 @@ export const salaryGuides: SalaryGuide[] = [
       },
     ],
     seo: {
-      title: "Maid Salary in Delhi NCR {year}: Delhi, Gurgaon & Noida",
+      title: "Maid Salary in Delhi NCR: Delhi, Gurgaon & Noida",
       description:
-        "Indicative maid salary and charges in Delhi, Gurgaon and Noida in {year} for part-time, full-time and live-in help, and how home size and hours change them.",
+        "Indicative maid salary and charges in Delhi, Gurgaon and Noida for part-time, full-time and live-in help, and how home size and hours change them.",
     },
     publishStatus: "review",
     updatedAt: "2027-01-01",
@@ -323,13 +323,12 @@ export const salaryGuides: SalaryGuide[] = [
     slug: "maid-salary",
     service: "maid",
     city: "bengaluru",
-    year: 2027,
     evidenceReviewedOn: "2027-01-01",
     name: "Maid Salary in Bangalore (Bengaluru)",
-    headline: "Maid salary in Bangalore (Bengaluru): what families may pay in {year}",
+    headline: "Maid salary in Bangalore (Bengaluru): what families may pay",
     intro: [
       "In Bengaluru the same person is often asked to clean and cook, and that changes the salary more than anything else. Decide whether you want one helper for both or two helpers for shorter visits, then compare.",
-      "As a rough guide for {year}: {range:part-time} a month for part-time help of about two to four hours a day, {range:full-time-live-out} for a full-time maid who goes home each evening, and {range:live-in} for a live-in maid.",
+      "As a rough guide: {range:part-time} a month for part-time help of about two to four hours a day, {range:full-time-live-out} for a full-time maid who goes home each evening, and {range:live-in} for a live-in maid.",
     ],
     ranges: [
       { key: "part-time", arrangement: "Part-time maid / household help", min: 6000, max: 14000 },
@@ -425,7 +424,7 @@ export const salaryGuides: SalaryGuide[] = [
       {
         question: "How much does a maid cost in Bangalore?",
         answer:
-          "As an indicative guide for {year}: {range:part-time} a month for part-time help, {range:full-time-live-out} for a full-time maid who goes home, and {range:live-in} for a live-in maid. Cooking, hours and the size of your home change it most.",
+          "As an indicative guide: {range:part-time} a month for part-time help, {range:full-time-live-out} for a full-time maid who goes home, and {range:live-in} for a live-in maid. Cooking, hours and the size of your home change it most.",
       },
       {
         question: "What does a maid charge for cleaning and cooking together?",
@@ -449,9 +448,9 @@ export const salaryGuides: SalaryGuide[] = [
       },
     ],
     seo: {
-      title: "Maid Salary in Bangalore {year}: Part-Time, Full-Time, Live-In",
+      title: "Maid Salary in Bangalore: Part-Time, Full-Time, Live-In",
       description:
-        "Indicative maid salary and charges in Bangalore (Bengaluru) in {year} for part-time, full-time and live-in help, and what cleaning with cooking changes.",
+        "Indicative maid salary and charges in Bangalore (Bengaluru) for part-time, full-time and live-in help, and what cleaning with cooking changes.",
     },
     publishStatus: "review",
     updatedAt: "2027-01-01",

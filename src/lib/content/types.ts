@@ -165,7 +165,7 @@ export interface SalaryRange {
   openEnded?: boolean;
 }
 
-/** A section of a salary guide. Text may use {range:<key>}, {year} and {reviewed} tokens. */
+/** A section of a salary guide. Text may use {range:<key>} and {reviewed} tokens. */
 export interface SalaryGuideSection {
   id: string;
   title: string;
@@ -186,7 +186,7 @@ export interface SalarySource {
 /**
  * An informational salary guide for one service in one city, e.g.
  * /maid-salary/mumbai/. Market salary ranges only — never MeeHelp prices,
- * never legal or government rates. Ranges, year and review date live here so
+ * never legal or government rates. Ranges and the review date live here so
  * they can be refreshed without touching the template.
  */
 export interface SalaryGuide {
@@ -194,8 +194,6 @@ export interface SalaryGuide {
   slug: "maid-salary";
   service: ServiceSlug;
   city: CitySlug;
-  /** The year the guide speaks for: used in title, description and H1 via {year}. */
-  year: number;
   /** When the ranges were last checked against the sources (YYYY-MM-DD). Publishing requires a current date. */
   evidenceReviewedOn: string;
   /** Breadcrumb / short name. */

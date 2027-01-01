@@ -312,8 +312,8 @@
       "canonical": "https://meehelp.in/maid-salary/mumbai/",
       "kind": "guide",
       "model": "marketplace",
-      "title": "Maid Salary in Mumbai 2026: Part-Time, Full-Time & Live-In",
-      "metaDescription": "See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help in 2026, plus the factors that affect what families may pay.",
+      "title": "Maid Salary in Mumbai: Part-Time, Full-Time & Live-In",
+      "metaDescription": "See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help, plus the factors that affect what families may pay.",
       "status": "published",
       "indexable": false,
       "note": "intent targets — not search-volume estimates",
@@ -331,15 +331,15 @@
         "how much does a maid cost in Mumbai"
       ],
       "proposition": "Indicative Mumbai market salary ranges by arrangement, what changes them and what to agree; then find maids on /maid/mumbai/",
-      "h1": "Maid salary in Mumbai: what families may pay in 2026"
+      "h1": "Maid salary in Mumbai: what families may pay"
     },
     {
       "path": "/maid-salary/delhi-ncr/",
       "canonical": "https://meehelp.in/maid-salary/delhi-ncr/",
       "kind": "guide",
       "model": "marketplace",
-      "title": "Maid Salary in Delhi NCR 2027: Delhi, Gurgaon & Noida",
-      "metaDescription": "Indicative maid salary and charges in Delhi, Gurgaon and Noida in 2027 for part-time, full-time and live-in help, and how home size and hours change them.",
+      "title": "Maid Salary in Delhi NCR: Delhi, Gurgaon & Noida",
+      "metaDescription": "Indicative maid salary and charges in Delhi, Gurgaon and Noida for part-time, full-time and live-in help, and how home size and hours change them.",
       "status": "review",
       "indexable": false,
       "note": "intent targets — not search-volume estimates",
@@ -356,15 +356,15 @@
         "house maid salary in Delhi"
       ],
       "proposition": "Indicative Delhi NCR market salary ranges, how the type of home and the hours change them; then find maids on /maid/delhi-ncr/",
-      "h1": "Maid salary in Delhi NCR: what families may pay in 2027"
+      "h1": "Maid salary in Delhi NCR: what families may pay"
     },
     {
       "path": "/maid-salary/bengaluru/",
       "canonical": "https://meehelp.in/maid-salary/bengaluru/",
       "kind": "guide",
       "model": "marketplace",
-      "title": "Maid Salary in Bangalore 2027: Part-Time, Full-Time, Live-In",
-      "metaDescription": "Indicative maid salary and charges in Bangalore (Bengaluru) in 2027 for part-time, full-time and live-in help, and what cleaning with cooking changes.",
+      "title": "Maid Salary in Bangalore: Part-Time, Full-Time, Live-In",
+      "metaDescription": "Indicative maid salary and charges in Bangalore (Bengaluru) for part-time, full-time and live-in help, and what cleaning with cooking changes.",
       "status": "review",
       "indexable": false,
       "note": "intent targets — not search-volume estimates",
@@ -380,7 +380,7 @@
         "house maid cost in Bangalore"
       ],
       "proposition": "Indicative Bengaluru market salary ranges, with cleaning and cooking together or apart; then find maids on /maid/bengaluru/",
-      "h1": "Maid salary in Bangalore (Bengaluru): what families may pay in 2027"
+      "h1": "Maid salary in Bangalore (Bengaluru): what families may pay"
     },
     {
       "path": "/full-time-maid/",

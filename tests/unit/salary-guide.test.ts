@@ -46,17 +46,22 @@ test("the guide is one registered route per city, with no /maid-salary/ index", 
 
 test("title, meta, H1 and canonical follow the brief", () => {
   const meta = routeMetadata(resolveRoute(["maid-salary", "mumbai"], "production")!);
-  assert.equal(meta.title, "Maid Salary in Mumbai 2026: Part-Time, Full-Time & Live-In");
+  assert.equal(meta.title, "Maid Salary in Mumbai: Part-Time, Full-Time & Live-In");
   assert.equal(
     meta.description,
-    "See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help in 2026, plus the factors that affect what families may pay.",
+    "See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help, plus the factors that affect what families may pay.",
   );
   assert.equal(meta.canonical, "https://meehelp.in/maid-salary/mumbai/");
   // robots depends on the build stage (SITE_STAGE); production "index, follow" is checked by `npm run seo` on the built page.
-  assert.equal(fillGuideText(guide, guide.headline), "Maid salary in Mumbai: what families may pay in 2026");
-  // The year is a token: changing guide.year changes title, meta and H1 together.
-  for (const t of [guide.seo.title, guide.seo.description, guide.headline]) assert.match(t, /\{year\}/);
-  assert.deepEqual(guideSeo({ ...guide, year: 2027 }).title, "Maid Salary in Mumbai 2027: Part-Time, Full-Time & Live-In");
+  assert.equal(fillGuideText(guide, guide.headline), "Maid salary in Mumbai: what families may pay");
+});
+
+test("no guide puts a year in its title, headline, description, intro or table heading", () => {
+  for (const g of salaryGuides)
+    for (const t of [guideSeo(g).title, guideSeo(g).description, g.headline, ...g.intro, ...g.sections.map((s) => s.title)]) assert.doesNotMatch(t, /\b20\d\d\b|\{year\}/, `${g.city}: ${t}`);
+  // The review date is what tells the reader how current the ranges are.
+  const template = readFileSync("src/components/templates/SalaryGuideTemplate.astro", "utf8");
+  assert.match(template, /Last reviewed \{reviewedLabel\(guide\)\}/);
 });
 
 test("the salary table is exactly the approved indicative ranges", () => {
@@ -114,11 +119,9 @@ test("sources and methodology are present, dated and link only checked pages", (
   assert.match(template, /rel="nofollow noopener noreferrer"/);
 });
 
-test("publishing requires a current evidence date in the guide's year", () => {
+test("publishing requires an evidence date less than a year old", () => {
   assert.deepEqual(salaryGuideProblems(guide), [], "the live guide must pass");
-  assert.equal(guide.evidenceReviewedOn.slice(0, 4), String(guide.year));
   assert.ok(salaryGuideProblems({ ...guide, evidenceReviewedOn: "2026-10-22" }, new Date("2027-11-01")).some((p) => /days old/.test(p)));
-  assert.ok(salaryGuideProblems({ ...guide, year: 2027 }).some((p) => /does not match/.test(p)));
   assert.ok(salaryGuideProblems({ ...guide, evidenceReviewedOn: "" }).length > 0);
 });
 
@@ -163,6 +166,5 @@ test("every guide keeps the same honesty rules", () => {
     assert.ok(g.methodology.some((m) => /No single source is treated as authoritative/.test(m)), g.city);
     assert.ok(text.some((t) => /24-hour maid/.test(t)), g.city);
     assert.ok(text.some((t) => /not someone who works for 24 hours|Nobody works for 24 hours/.test(t)), g.city);
-    assert.equal(g.evidenceReviewedOn.slice(0, 4), String(g.year), g.city);
   }
 });

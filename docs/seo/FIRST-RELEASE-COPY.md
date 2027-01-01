@@ -629,9 +629,17 @@ Yes. Many households hire a cook for one or two meals a day. Tell the cook which
 
 Profiles don't show food preferences, so ask about it on your first call. Explain your rules — such as Jain food or no onion and garlic — and ask for a trial meal before you decide.
 
-**Q: How is a cook's salary decided?**
+**Q: How much does a home cook charge per month?**
 
-You agree it directly with the cook, usually based on the number of people and meals and the type of food. MeeHelp doesn't take a placement fee.
+There is no fixed rate. You agree the salary directly with the cook. It usually depends on the number of people and meals, the type of food, and whether the cook also cleans up. MeeHelp doesn't take a placement fee.
+
+**Q: Can I hire a full-time cook?**
+
+Yes. In the app, full-time means a cook who lives in your home. For a cook who goes home at night, choose part-time and pick the hours, from 2 to 12 a day.
+
+**Q: Can one person cook and clean?**
+
+Some helpers do both, so ask on your first call. Agree the meals, the cleaning and the time for each before the first day. A short slot is rarely enough for both.
 
 **Q: Does the cook buy groceries?**
 
@@ -2454,20 +2462,20 @@ There is no fixed rate across Delhi NCR, and MeeHelp doesn't set one. Tell the h
 
 # /maid-salary/mumbai/
 
-_Title:_ Maid Salary in Mumbai 2026: Part-Time, Full-Time & Live-In
-_Meta description:_ See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help in 2026, plus the factors that affect what families may pay.
+_Title:_ Maid Salary in Mumbai: Part-Time, Full-Time & Live-In
+_Meta description:_ See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help, plus the factors that affect what families may pay.
 
 Salary guide · Mumbai & MMR · Last reviewed October 2026
 
-## Maid salary in Mumbai: what families may pay in 2026
+## Maid salary in Mumbai: what families may pay
 
 There is no single maid rate in Mumbai. What a household pays depends on how many hours the helper works, which tasks are included, how many days a week, and whether the helper goes home each day or lives in. Pin those down first, then compare salaries.
 
-As a rough guide for 2026: ₹4,500–₹9,000 a month for part-time help, ₹14,000–₹22,000 for a full-time maid who goes home each evening, and ₹18,000–₹28,000+ for a live-in maid.
+As a rough guide: ₹4,500–₹9,000 a month for part-time help, ₹14,000–₹22,000 for a full-time maid who goes home each evening, and ₹18,000–₹28,000+ for a live-in maid.
 
 [CTA: Find maids in Mumbai]
 
-### Indicative maid salary in Mumbai, 2026
+### Indicative maid salary in Mumbai
 
 These are indicative Mumbai market ranges, not fixed MeeHelp rates or guaranteed quotes. They are not averages, government rates or statutory minimum wages. Actual salary is agreed between the household and helper and can vary substantially with working hours, duties, experience, locality and household requirements.
 
@@ -2601,7 +2609,7 @@ When you know the hours, tasks and arrangement you need, look for helpers near y
 
 **Q: How much does a maid cost in Mumbai?**
 
-It depends on the arrangement. As an indicative guide for 2026: ₹4,500–₹9,000 a month for part-time help, ₹14,000–₹22,000 for a full-time maid who goes home each evening, and ₹18,000–₹28,000+ for a live-in maid. Hours, tasks and whether the helper lives in make the biggest difference.
+It depends on the arrangement. As an indicative guide: ₹4,500–₹9,000 a month for part-time help, ₹14,000–₹22,000 for a full-time maid who goes home each evening, and ₹18,000–₹28,000+ for a live-in maid. Hours, tasks and whether the helper lives in make the biggest difference.
 
 **Q: What is the salary of a 24-hour maid in Mumbai?**
 

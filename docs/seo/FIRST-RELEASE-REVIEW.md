@@ -370,9 +370,9 @@ Key business claims used:
 
 | | |
 |---|---|
-| H1 | Maid salary in Mumbai: what families may pay in 2026 |
-| Title | Maid Salary in Mumbai 2026: Part-Time, Full-Time & Live-In |
-| Meta description | See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help in 2026, plus the factors that affect what families may pay. |
+| H1 | Maid salary in Mumbai: what families may pay |
+| Title | Maid Salary in Mumbai: Part-Time, Full-Time & Live-In |
+| Meta description | See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help, plus the factors that affect what families may pay. |
 | Primary intent | Find out what a maid costs in Mumbai before hiring (salary guide) |
 | Readiness | **READY** |
 | CTA | Find maids in Mumbai |

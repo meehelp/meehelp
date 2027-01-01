@@ -52,10 +52,10 @@ const faqs = guide.faqs.map((f) => ({ question: t(f.question), answer: t(f.answe
     </div>
   </section>
 
-  <Section id="salary-table" title={`Indicative maid salary in ${city.name}, ${guide.year}`} tone="tint">
+  <Section id="salary-table" title={`Indicative maid salary in ${city.name}`} tone="tint">
     <div class="salary-table-wrap">
       <table class="salary-table" data-salary-guide>
-        <caption class="visually-hidden">Indicative monthly salary ranges for maids in {city.name}, {guide.year}</caption>
+        <caption class="visually-hidden">Indicative monthly salary ranges for maids in {city.name}, last reviewed {reviewedLabel(guide)}</caption>
         <thead>
           <tr>
             <th scope="col">Arrangement</th>
