@@ -113,6 +113,12 @@ export const hiringIntents = {
     supportingKeywords: ["24-hour maid", "live-in maid", "permanent maid for home", "full-time maid near me", "stay at home maid", "live-in maid agency"],
     proposition: "What full-time and live-in mean, what to agree first, then contact helpers directly in the app",
   },
+  "how-to-hire-a-maid": {
+    primaryIntent: "Learn how to find and hire a maid safely, step by step",
+    primaryKeyword: "how to hire a maid",
+    supportingKeywords: ["how to find a maid for home", "hire a maid without an agency", "questions to ask a maid", "agreement with maid", "maid police verification", "maid agency or app"],
+    proposition: "Six steps from the list of work to the written agreement, then contact helpers directly in the app",
+  },
 } as const;
 
 /** On-demand product pages (src/data/products.ts). Separate intents from their service hub — never canonical to it. */
@@ -144,6 +150,31 @@ export const guideIntents: Record<string, { primaryIntent: string; primaryKeywor
       "how much does a maid cost in Mumbai",
     ],
     proposition: "Indicative Mumbai market salary ranges by arrangement, what changes them and what to agree; then find maids on /maid/mumbai/",
+  },
+  "maid-salary/delhi-ncr": {
+    primaryIntent: "Find out what a maid costs in Delhi NCR before hiring (salary guide)",
+    primaryKeyword: "maid salary in Delhi",
+    supportingKeywords: [
+      "maid charges in Delhi",
+      "maid salary in Gurgaon",
+      "maid salary in Noida",
+      "full time maid salary in Delhi",
+      "24 hour maid salary Delhi",
+      "house maid salary in Delhi",
+    ],
+    proposition: "Indicative Delhi NCR market salary ranges, how the type of home and the hours change them; then find maids on /maid/delhi-ncr/",
+  },
+  "maid-salary/bengaluru": {
+    primaryIntent: "Find out what a maid costs in Bengaluru before hiring (salary guide)",
+    primaryKeyword: "maid salary in Bangalore",
+    supportingKeywords: [
+      "maid charges in Bangalore",
+      "full time maid salary in Bangalore",
+      "cooking maid salary in Bangalore",
+      "live in maid salary Bangalore",
+      "house maid cost in Bangalore",
+    ],
+    proposition: "Indicative Bengaluru market salary ranges, with cleaning and cooking together or apart; then find maids on /maid/bengaluru/",
   },
 };
 

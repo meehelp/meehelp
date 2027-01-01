@@ -1,5 +1,5 @@
 /**
- * Phase 4 content architecture: business configuration, the 92-page preview (93 with /one-time-cleaning/, 94 with /maid-salary/mumbai/, 97 with three helper pages, 99 with /full-time-maid/ and /kn/jobs/)
+ * Phase 4 content architecture: business configuration, the 92-page preview (93 with /one-time-cleaning/, 94 with /maid-salary/mumbai/, 97 with three helper pages, 99 with /full-time-maid/ and /kn/jobs/, 102 with the Delhi NCR and Bengaluru salary guides and /how-to-hire-a-maid/)
  * inventory, wording guards, intent map, canonical separation and the
  * similarity analyser used by npm run seo and npm run report.
  */
@@ -116,11 +116,12 @@ test("no 'free hiring' or guarantee claims in evergreen copy", () => {
   }
 });
 
-test("city route inventory is complete: 5 + 5 hubs, 40 + 40 city pages, home, pricing, /one-time-cleaning/, /maid-salary/mumbai/, /full-time-maid/ and 4 helper pages = 99", () => {
+test("city route inventory is complete: 5 + 5 hubs, 40 + 40 city pages, home, pricing, /one-time-cleaning/, 3 salary guides, 2 hiring pages and 4 helper pages = 102", () => {
   const routes = getSiteRoutes("preview");
-  assert.equal(routes.length, 99);
+  assert.equal(routes.length, 102);
   assert.deepEqual(routes.filter((r) => r.kind === "jobs").map((r) => r.path), ["/jobs/", "/hi/jobs/", "/mr/jobs/", "/kn/jobs/"]);
-  assert.ok(routes.some((r) => r.path === "/maid-salary/mumbai/" && r.kind === "guide"));
+  assert.deepEqual(routes.filter((r) => r.kind === "guide").map((r) => r.path), ["/maid-salary/mumbai/", "/maid-salary/delhi-ncr/", "/maid-salary/bengaluru/"]);
+  assert.deepEqual(routes.filter((r) => r.kind === "hiring").map((r) => r.path), ["/full-time-maid/", "/how-to-hire-a-maid/"]);
   assert.ok(routes.some((r) => r.path === "/one-time-cleaning/" && r.kind === "product"));
   const paths = new Set(routes.map((r) => r.path));
   for (const s of services) {

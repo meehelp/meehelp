@@ -47,7 +47,7 @@ const [blank, first, second] = page.comparison.columns;
       {page.intro.map((p) => <p class="lead">{p}</p>)}
       <div class="cta-row">
         <Cta ctaKey="findService" role={service.roleWithArticle} placement={`${placement}_hero`} />
-        <a class="text-link" href="#which">Full-time or part-time?</a>
+        <a class="text-link" href="#which">{page.jump}</a>
       </div>
     </div>
   </section>
@@ -55,7 +55,7 @@ const [blank, first, second] = page.comparison.columns;
   <Section id="which" title={page.comparison.title} tone="tint">
     <div class="salary-table-wrap">
       <table class="salary-table hiring-table">
-        <caption class="visually-hidden">Full-time and part-time maids compared</caption>
+        <caption class="visually-hidden">{page.comparison.caption}</caption>
         <thead>
           <tr>
             <td>{blank}</td>
@@ -116,5 +116,5 @@ const [blank, first, second] = page.comparison.columns;
     <FaqList faqs={page.faqs} />
   </Section>
 
-  <AppDownloadSection model="marketplace" placement={`${placement}_app_section`} title={`Find a ${page.name.toLowerCase()} in the MeeHelp app`} />
+  <AppDownloadSection model="marketplace" placement={`${placement}_app_section`} title={page.appTitle} />
 </div>

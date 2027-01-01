@@ -134,14 +134,18 @@ export interface OnDemandProduct {
  */
 export interface HiringPage {
   /** Route slug: /full-time-maid/. */
-  slug: "full-time-maid";
+  slug: "full-time-maid" | "how-to-hire-a-maid";
   service: ServiceSlug;
   name: string;
   /** Text of the link from the service hub. */
   linkText: string;
+  /** Text of the link from the top of the page to the comparison. */
+  jump: string;
+  /** Title of the app section at the end. */
+  appTitle: string;
   headline: string;
   intro: string[];
-  comparison: { title: string; columns: [string, string, string]; rows: [string, string, string][]; note: string };
+  comparison: { title: string; caption: string; columns: [string, string, string]; rows: [string, string, string][]; note: string };
   sections: { id: string; title: string; paragraphs: string[]; bullets?: string[] }[];
   /** Product facts shown on the page, by id. */
   factIds: string[];

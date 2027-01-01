@@ -334,6 +334,55 @@
       "h1": "Maid salary in Mumbai: what families may pay in 2026"
     },
     {
+      "path": "/maid-salary/delhi-ncr/",
+      "canonical": "https://meehelp.in/maid-salary/delhi-ncr/",
+      "kind": "guide",
+      "model": "marketplace",
+      "title": "Maid Salary in Delhi NCR 2027: Delhi, Gurgaon & Noida",
+      "metaDescription": "Indicative maid salary and charges in Delhi, Gurgaon and Noida in 2027 for part-time, full-time and live-in help, and how home size and hours change them.",
+      "status": "review",
+      "indexable": false,
+      "note": "intent targets — not search-volume estimates",
+      "service": "maid",
+      "city": "delhi-ncr",
+      "primaryIntent": "Find out what a maid costs in Delhi NCR before hiring (salary guide)",
+      "primaryKeyword": "maid salary in Delhi",
+      "supportingKeywords": [
+        "maid charges in Delhi",
+        "maid salary in Gurgaon",
+        "maid salary in Noida",
+        "full time maid salary in Delhi",
+        "24 hour maid salary Delhi",
+        "house maid salary in Delhi"
+      ],
+      "proposition": "Indicative Delhi NCR market salary ranges, how the type of home and the hours change them; then find maids on /maid/delhi-ncr/",
+      "h1": "Maid salary in Delhi NCR: what families may pay in 2027"
+    },
+    {
+      "path": "/maid-salary/bengaluru/",
+      "canonical": "https://meehelp.in/maid-salary/bengaluru/",
+      "kind": "guide",
+      "model": "marketplace",
+      "title": "Maid Salary in Bangalore 2027: Part-Time, Full-Time, Live-In",
+      "metaDescription": "Indicative maid salary and charges in Bangalore (Bengaluru) in 2027 for part-time, full-time and live-in help, and what cleaning with cooking changes.",
+      "status": "review",
+      "indexable": false,
+      "note": "intent targets — not search-volume estimates",
+      "service": "maid",
+      "city": "bengaluru",
+      "primaryIntent": "Find out what a maid costs in Bengaluru before hiring (salary guide)",
+      "primaryKeyword": "maid salary in Bangalore",
+      "supportingKeywords": [
+        "maid charges in Bangalore",
+        "full time maid salary in Bangalore",
+        "cooking maid salary in Bangalore",
+        "live in maid salary Bangalore",
+        "house maid cost in Bangalore"
+      ],
+      "proposition": "Indicative Bengaluru market salary ranges, with cleaning and cooking together or apart; then find maids on /maid/bengaluru/",
+      "h1": "Maid salary in Bangalore (Bengaluru): what families may pay in 2027"
+    },
+    {
       "path": "/full-time-maid/",
       "canonical": "https://meehelp.in/full-time-maid/",
       "kind": "hiring",
@@ -357,6 +406,31 @@
       ],
       "proposition": "What full-time and live-in mean, what to agree first, then contact helpers directly in the app",
       "h1": "Find a full-time or live-in maid for your home"
+    },
+    {
+      "path": "/how-to-hire-a-maid/",
+      "canonical": "https://meehelp.in/how-to-hire-a-maid/",
+      "kind": "hiring",
+      "model": "marketplace",
+      "title": "How to Hire a Maid for Your Home: 6 Simple Steps | MeeHelp",
+      "metaDescription": "How to find and hire a maid for your home: what to write down, questions to ask, ID, a paid trial day, a one-page agreement and police verification.",
+      "status": "review",
+      "indexable": false,
+      "note": "intent targets — not search-volume estimates",
+      "service": "maid",
+      "city": null,
+      "primaryIntent": "Learn how to find and hire a maid safely, step by step",
+      "primaryKeyword": "how to hire a maid",
+      "supportingKeywords": [
+        "how to find a maid for home",
+        "hire a maid without an agency",
+        "questions to ask a maid",
+        "agreement with maid",
+        "maid police verification",
+        "maid agency or app"
+      ],
+      "proposition": "Six steps from the list of work to the written agreement, then contact helpers directly in the app",
+      "h1": "How to hire a maid for your home, step by step"
     },
     {
       "path": "/jobs/",
@@ -692,8 +766,8 @@
       "canonical": "https://meehelp.in/cook/delhi-ncr/",
       "kind": "service-city",
       "model": "marketplace",
-      "title": "Cook in Delhi NCR – Hire a Home Cook Directly | MeeHelp",
-      "metaDescription": "Hire a home cook in Delhi, Gurugram and Noida for daily meals and tiffins. Contact cooks directly, agree a trial meal and the salary yourself on MeeHelp.",
+      "title": "Cook for Home in Delhi, Gurgaon & Noida – Hire a Cook | MeeHelp",
+      "metaDescription": "Hire a cook for your home in Delhi, Gurugram or Noida. See cooks near your address, ask for a trial meal and agree the timings and monthly salary yourself.",
       "status": "review",
       "indexable": false,
       "note": "intent targets — not search-volume estimates",
@@ -709,7 +783,7 @@
         "home cook"
       ],
       "proposition": "Search cooks by household size, contact them directly, agree a trial meal and the salary yourself",
-      "h1": "Find a home cook in Delhi NCR"
+      "h1": "Hire a cook for your home in Delhi, Gurugram or Noida"
     },
     {
       "path": "/cook/bengaluru/",
@@ -860,8 +934,8 @@
       "canonical": "https://meehelp.in/babysitter-nanny/mumbai/",
       "kind": "service-city",
       "model": "marketplace",
-      "title": "Nanny & Babysitter in Mumbai – Find and Hire | MeeHelp",
-      "metaDescription": "Find a babysitter or nanny in Mumbai, Thane and Navi Mumbai. Speak to nannies directly, meet them and agree hours and salary on MeeHelp.",
+      "title": "Babysitter in Mumbai – Find a Nanny Near You | MeeHelp",
+      "metaDescription": "Find a babysitter, nanny or baby caretaker in Mumbai, Thane or Navi Mumbai. Call them yourself, meet them with your child and agree hours and salary.",
       "status": "review",
       "indexable": false,
       "note": "intent targets — not search-volume estimates",
@@ -877,15 +951,15 @@
         "nanny for home"
       ],
       "proposition": "Search nannies, contact and meet them, agree hours and salary directly",
-      "h1": "Find a babysitter or nanny in Mumbai & MMR"
+      "h1": "Find a babysitter or nanny in Mumbai for the hours you are away"
     },
     {
       "path": "/babysitter-nanny/delhi-ncr/",
       "canonical": "https://meehelp.in/babysitter-nanny/delhi-ncr/",
       "kind": "service-city",
       "model": "marketplace",
-      "title": "Nanny & Babysitter in Delhi NCR – Find and Hire | MeeHelp",
-      "metaDescription": "Find a babysitter or nanny in Delhi, Gurugram and Noida. Speak to nannies directly, meet them and agree hours and salary on MeeHelp.",
+      "title": "Babysitter & Nanny in Delhi, Gurgaon & Noida | MeeHelp",
+      "metaDescription": "Find a babysitter or nanny in Delhi, Gurugram or Noida, for the working day or living in. Call them yourself and agree hours, rest days and salary.",
       "status": "review",
       "indexable": false,
       "note": "intent targets — not search-volume estimates",
@@ -901,15 +975,15 @@
         "nanny for home"
       ],
       "proposition": "Search nannies, contact and meet them, agree hours and salary directly",
-      "h1": "Find a babysitter or nanny in Delhi NCR"
+      "h1": "Find a nanny or babysitter in Delhi, Gurugram or Noida"
     },
     {
       "path": "/babysitter-nanny/bengaluru/",
       "canonical": "https://meehelp.in/babysitter-nanny/bengaluru/",
       "kind": "service-city",
       "model": "marketplace",
-      "title": "Nanny & Babysitter in Bengaluru – Find and Hire | MeeHelp",
-      "metaDescription": "Find a babysitter or nanny in Bengaluru. Speak to nannies directly, meet them and agree hours and salary on MeeHelp.",
+      "title": "Nanny in Bangalore (Bengaluru) – Find a Babysitter | MeeHelp",
+      "metaDescription": "Find a nanny or babysitter in Bangalore for weekdays at home, after daycare or living in. Call them yourself, meet them and agree hours and salary.",
       "status": "review",
       "indexable": false,
       "note": "intent targets — not search-volume estimates",
@@ -925,7 +999,7 @@
         "nanny for home"
       ],
       "proposition": "Search nannies, contact and meet them, agree hours and salary directly",
-      "h1": "Find a babysitter or nanny in Bengaluru"
+      "h1": "Find a nanny in Bengaluru for a parent who works from home"
     },
     {
       "path": "/babysitter-nanny/hyderabad/",

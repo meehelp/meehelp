@@ -1,6 +1,7 @@
 /**
  * SEO batch 1B — /maid-salary/mumbai/ owns the Mumbai maid salary/charges
  * cluster: indicative market ranges only, linked both ways with /maid/mumbai/.
+ * /maid-salary/delhi-ncr/ and /maid-salary/bengaluru/ are drafts in review (last tests).
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -30,7 +31,7 @@ const guideText = () =>
 
 test("the guide is one registered route per city, with no /maid-salary/ index", () => {
   assert.equal(salaryGuidePath(guide), PATH);
-  assert.equal(salaryGuides.length, 1, "one page owns the whole Mumbai salary cluster");
+  assert.equal(salaryGuides.filter((g) => g.city === "mumbai").length, 1, "one page owns the whole Mumbai salary cluster");
   for (const stage of ["development", "preview", "release-review", "production"] as const) {
     const route = getSiteRoutes(stage).find((r) => r.path === PATH);
     assert.ok(route, stage);
@@ -139,4 +140,29 @@ test("the guide and /maid/mumbai/ link to each other; the city page keeps its in
   assert.equal(intents.find((e) => e.path === "/maid/mumbai/")?.primaryKeyword, "maid in Mumbai");
   assert.equal(intents.find((e) => e.path === PATH)?.primaryKeyword, guideIntents["maid-salary/mumbai"]!.primaryKeyword);
   assert.equal(guideIntents["maid-salary/mumbai"]!.primaryKeyword, "maid salary in Mumbai");
+});
+
+test("the Delhi NCR and Bengaluru guides are drafts: in preview only, until the business approves the ranges", () => {
+  for (const city of ["delhi-ncr", "bengaluru"]) {
+    const g = salaryGuides.find((x) => x.city === city)!;
+    assert.equal(g.publishStatus, "review", city);
+    assert.equal(resolveRoute(["maid-salary", city], "preview")?.kind, "guide", city);
+    for (const stage of ["production", "release-review"] as const) assert.equal(resolveRoute(["maid-salary", city], stage), null, `${city} ${stage}`);
+  }
+});
+
+test("every guide keeps the same honesty rules", () => {
+  for (const g of salaryGuides) {
+    const figures = salaryFigures(g).map(rupees);
+    const text = [g.headline, ...g.intro, ...g.sections.flatMap((s) => [s.title, ...s.paragraphs, ...(s.bullets ?? [])]), ...g.methodology, ...g.sources.flatMap((s) => [s.name, s.usedFor]), ...g.faqs.flatMap((f) => [f.question, f.answer])].map((t) => fillGuideText(g, t));
+    for (const t of text) {
+      assert.doesNotMatch(t, salaryGuideClaimPattern, t);
+      for (const f of t.match(/₹\s?\d[\d,]*/g) ?? []) assert.ok(figures.includes(f), `${g.city}: ${f}`);
+    }
+    for (const term of ["not fixed MeeHelp rates", "not averages", "government rates", "statutory minimum wages"]) assert.ok(g.disclosure.includes(term), `${g.city}: ${term}`);
+    assert.ok(g.methodology.some((m) => /No single source is treated as authoritative/.test(m)), g.city);
+    assert.ok(text.some((t) => /24-hour maid/.test(t)), g.city);
+    assert.ok(text.some((t) => /not someone who works for 24 hours|Nobody works for 24 hours/.test(t)), g.city);
+    assert.equal(g.evidenceReviewedOn.slice(0, 4), String(g.year), g.city);
+  }
 });

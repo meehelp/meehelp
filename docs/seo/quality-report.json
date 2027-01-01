@@ -53,24 +53,24 @@
     },
     "phase46": {
       "doorway": {
-        "low": 5,
+        "low": 9,
         "medium": 0,
-        "high": 75,
+        "high": 71,
         "median": 0.836,
         "max": 0.969
       },
       "overlap": {
-        "low": 2,
-        "medium": 12,
-        "high": 66,
-        "median": 0.658,
+        "low": 7,
+        "medium": 11,
+        "high": 62,
+        "median": 0.649,
         "max": 0.747
       },
-      "evidence": 645,
+      "evidence": 658,
       "unsupported": 0,
       "readiness": {
-        "READY": 20,
-        "REVIEW": 26,
+        "READY": 27,
+        "REVIEW": 22,
         "HOLD": 53
       }
     }
@@ -140,7 +140,7 @@
       "metaDescription": "Find a maid or house help near you for cleaning, dishes and laundry. Review profiles, contact helpers directly and agree the salary yourself on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1441,
+      "wordCount": 1453,
       "factualEvidenceCount": 12,
       "evidenceIds": [
         "cat.helper-categories",
@@ -161,13 +161,13 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": null,
       "sameCityCrossService": {
-        "shingles": 1242,
-        "maxSimilarity": 0.43,
+        "shingles": 1253,
+        "maxSimilarity": 0.427,
         "mostSimilarTo": "/cook/",
-        "uniqueShare": 0.39,
+        "uniqueShare": 0.395,
         "risk": "medium"
       },
       "readiness": "READY",
@@ -210,7 +210,7 @@
       "sameServiceCrossCity": null,
       "sameCityCrossService": {
         "shingles": 1178,
-        "maxSimilarity": 0.43,
+        "maxSimilarity": 0.427,
         "mostSimilarTo": "/maid/",
         "uniqueShare": 0.368,
         "risk": "medium"
@@ -650,6 +650,66 @@
       "reasons": []
     },
     {
+      "path": "/maid-salary/delhi-ncr/",
+      "kind": "guide",
+      "proposition": "marketplace",
+      "service": "maid",
+      "city": "delhi-ncr",
+      "status": "review",
+      "title": "Maid Salary in Delhi NCR 2027: Delhi, Gurgaon & Noida",
+      "h1": "Maid salary in Delhi NCR: what families may pay in 2027",
+      "metaDescription": "Indicative maid salary and charges in Delhi, Gurgaon and Noida in 2027 for part-time, full-time and live-in help, and how home size and hours change them.",
+      "uniqueTitle": true,
+      "uniqueMeta": true,
+      "wordCount": 1329,
+      "factualEvidenceCount": 3,
+      "evidenceIds": [
+        "mkt.contact",
+        "mkt.no-advance",
+        "mkt.profile-fields"
+      ],
+      "unsupportedClaimCount": 0,
+      "unsupportedClaims": [],
+      "localNotes": null,
+      "handWritten": null,
+      "differentiationNotes": [],
+      "internalLinks": 4,
+      "sameServiceCrossCity": null,
+      "sameCityCrossService": null,
+      "readiness": "READY",
+      "reasons": []
+    },
+    {
+      "path": "/maid-salary/bengaluru/",
+      "kind": "guide",
+      "proposition": "marketplace",
+      "service": "maid",
+      "city": "bengaluru",
+      "status": "review",
+      "title": "Maid Salary in Bangalore 2027: Part-Time, Full-Time, Live-In",
+      "h1": "Maid salary in Bangalore (Bengaluru): what families may pay in 2027",
+      "metaDescription": "Indicative maid salary and charges in Bangalore (Bengaluru) in 2027 for part-time, full-time and live-in help, and what cleaning with cooking changes.",
+      "uniqueTitle": true,
+      "uniqueMeta": true,
+      "wordCount": 1249,
+      "factualEvidenceCount": 3,
+      "evidenceIds": [
+        "mkt.contact",
+        "mkt.no-advance",
+        "mkt.profile-fields"
+      ],
+      "unsupportedClaimCount": 0,
+      "unsupportedClaims": [],
+      "localNotes": null,
+      "handWritten": null,
+      "differentiationNotes": [],
+      "internalLinks": 4,
+      "sameServiceCrossCity": null,
+      "sameCityCrossService": null,
+      "readiness": "READY",
+      "reasons": []
+    },
+    {
       "path": "/full-time-maid/",
       "kind": "hiring",
       "proposition": "marketplace",
@@ -661,7 +721,7 @@
       "metaDescription": "Find a full-time, live-in or 24-hour maid near you. See what each means, what to agree before they move in, and contact helpers directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1320,
+      "wordCount": 1337,
       "factualEvidenceCount": 8,
       "evidenceIds": [
         "cat.helper-categories",
@@ -678,7 +738,41 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 12,
+      "internalLinks": 14,
+      "sameServiceCrossCity": null,
+      "sameCityCrossService": null,
+      "readiness": "READY",
+      "reasons": []
+    },
+    {
+      "path": "/how-to-hire-a-maid/",
+      "kind": "hiring",
+      "proposition": "marketplace",
+      "service": "maid",
+      "city": null,
+      "status": "review",
+      "title": "How to Hire a Maid for Your Home: 6 Simple Steps | MeeHelp",
+      "h1": "How to hire a maid for your home, step by step",
+      "metaDescription": "How to find and hire a maid for your home: what to write down, questions to ask, ID, a paid trial day, a one-page agreement and police verification.",
+      "uniqueTitle": true,
+      "uniqueMeta": true,
+      "wordCount": 1554,
+      "factualEvidenceCount": 7,
+      "evidenceIds": [
+        "cat.helper-categories",
+        "mkt.contact",
+        "mkt.distance-sort",
+        "mkt.full-time-live-in",
+        "mkt.outcome-survey",
+        "mkt.part-time-hours",
+        "mkt.profile-fields"
+      ],
+      "unsupportedClaimCount": 0,
+      "unsupportedClaims": [],
+      "localNotes": null,
+      "handWritten": null,
+      "differentiationNotes": [],
+      "internalLinks": 14,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -904,15 +998,15 @@
         "shingles": 531,
         "maxSimilarity": 0.328,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.567,
+        "uniqueShare": 0.54,
         "risk": "low"
       },
       "sameCityCrossService": {
         "shingles": 525,
-        "maxSimilarity": 0.41,
-        "mostSimilarTo": "/babysitter-nanny/mumbai/",
+        "maxSimilarity": 0.371,
+        "mostSimilarTo": "/patient-care/mumbai/",
         "uniqueShare": 0.488,
-        "risk": "medium"
+        "risk": "low"
       },
       "readiness": "READY",
       "reasons": []
@@ -929,7 +1023,7 @@
       "metaDescription": "Find a maid in Delhi, Gurugram or Noida for daily cleaning, dishes and laundry. Part-time or live-in house help near you through the MeeHelp app.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 731,
+      "wordCount": 742,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -948,19 +1042,19 @@
         "Homes range from compact flats to independent floors on several storeys. Count the floo…",
         "Delhi, Gurugram and Noida are far apart. The app shows each helper's distance in km, so…"
       ],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": {
-        "shingles": 578,
-        "maxSimilarity": 0.307,
+        "shingles": 588,
+        "maxSimilarity": 0.296,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.587,
+        "uniqueShare": 0.577,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 570,
-        "maxSimilarity": 0.376,
+        "shingles": 580,
+        "maxSimilarity": 0.362,
         "mostSimilarTo": "/patient-care/delhi-ncr/",
-        "uniqueShare": 0.56,
+        "uniqueShare": 0.526,
         "risk": "low"
       },
       "readiness": "READY",
@@ -978,7 +1072,7 @@
       "metaDescription": "Find a maid in Bangalore for cleaning, cooking or both, part-time or live-in. See helpers near your apartment and contact them directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 636,
+      "wordCount": 646,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -996,19 +1090,19 @@
         "Apartment complexes typically register household staff at security and may ask for a ph…",
         "Peak-hour traffic makes even short distances slow. The app shows each helper's distance…"
       ],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": {
-        "shingles": 506,
-        "maxSimilarity": 0.366,
+        "shingles": 516,
+        "maxSimilarity": 0.351,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.526,
+        "uniqueShare": 0.516,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 497,
-        "maxSimilarity": 0.429,
-        "mostSimilarTo": "/babysitter-nanny/bengaluru/",
-        "uniqueShare": 0.493,
+        "shingles": 507,
+        "maxSimilarity": 0.407,
+        "mostSimilarTo": "/patient-care/bengaluru/",
+        "uniqueShare": 0.503,
         "risk": "medium"
       },
       "readiness": "READY",
@@ -1301,14 +1395,14 @@
         "shingles": 599,
         "maxSimilarity": 0.295,
         "mostSimilarTo": "/cook/pune/",
-        "uniqueShare": 0.614,
+        "uniqueShare": 0.589,
         "risk": "low"
       },
       "sameCityCrossService": {
         "shingles": 592,
-        "maxSimilarity": 0.384,
-        "mostSimilarTo": "/babysitter-nanny/mumbai/",
-        "uniqueShare": 0.535,
+        "maxSimilarity": 0.349,
+        "mostSimilarTo": "/patient-care/mumbai/",
+        "uniqueShare": 0.529,
         "risk": "low"
       },
       "readiness": "READY",
@@ -1321,12 +1415,12 @@
       "service": "cook",
       "city": "delhi-ncr",
       "status": "review",
-      "title": "Cook in Delhi NCR – Hire a Home Cook Directly | MeeHelp",
-      "h1": "Find a home cook in Delhi NCR",
-      "metaDescription": "Hire a home cook in Delhi, Gurugram and Noida for daily meals and tiffins. Contact cooks directly, agree a trial meal and the salary yourself on MeeHelp.",
+      "title": "Cook for Home in Delhi, Gurgaon & Noida – Hire a Cook | MeeHelp",
+      "h1": "Hire a cook for your home in Delhi, Gurugram or Noida",
+      "metaDescription": "Hire a cook for your home in Delhi, Gurugram or Noida. See cooks near your address, ask for a trial meal and agree the timings and monthly salary yourself.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 507,
+      "wordCount": 783,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1338,32 +1432,29 @@
       "unsupportedClaimCount": 0,
       "unsupportedClaims": [],
       "localNotes": 2,
-      "handWritten": false,
+      "handWritten": true,
       "differentiationNotes": [
+        "hand-written local introduction and FAQs",
         "RWAs and gated societies usually issue a pass for household staff. Check what your RWA …",
         "Delhi, Gurugram and Noida are far apart. The app shows each helper's distance in km, so…"
       ],
       "internalLinks": 16,
       "sameServiceCrossCity": {
-        "shingles": 356,
-        "maxSimilarity": 0.77,
-        "mostSimilarTo": "/cook/kolkata/",
-        "uniqueShare": 0.157,
-        "risk": "high"
+        "shingles": 632,
+        "maxSimilarity": 0.278,
+        "mostSimilarTo": "/cook/pune/",
+        "uniqueShare": 0.616,
+        "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 353,
-        "maxSimilarity": 0.692,
-        "mostSimilarTo": "/babysitter-nanny/delhi-ncr/",
-        "uniqueShare": 0.187,
-        "risk": "high"
+        "shingles": 626,
+        "maxSimilarity": 0.349,
+        "mostSimilarTo": "/patient-care/delhi-ncr/",
+        "uniqueShare": 0.578,
+        "risk": "low"
       },
-      "readiness": "REVIEW",
-      "reasons": [
-        "Doorway risk high (similarity 0.77 with /cook/kolkata/)",
-        "Template overlap high with /babysitter-nanny/delhi-ncr/ (0.692)",
-        "Composed page: no hand-written local copy"
-      ]
+      "readiness": "READY",
+      "reasons": []
     },
     {
       "path": "/cook/bengaluru/",
@@ -1400,14 +1491,14 @@
         "shingles": 512,
         "maxSimilarity": 0.342,
         "mostSimilarTo": "/cook/ahmedabad/",
-        "uniqueShare": 0.543,
+        "uniqueShare": 0.514,
         "risk": "low"
       },
       "sameCityCrossService": {
         "shingles": 506,
         "maxSimilarity": 0.417,
-        "mostSimilarTo": "/babysitter-nanny/bengaluru/",
-        "uniqueShare": 0.506,
+        "mostSimilarTo": "/patient-care/bengaluru/",
+        "uniqueShare": 0.504,
         "risk": "medium"
       },
       "readiness": "READY",
@@ -1596,7 +1687,7 @@
         "shingles": 320,
         "maxSimilarity": 0.876,
         "mostSimilarTo": "/cook/ahmedabad/",
-        "uniqueShare": 0.053,
+        "uniqueShare": 0.066,
         "risk": "high"
       },
       "sameCityCrossService": {
@@ -1670,12 +1761,12 @@
       "service": "babysitter-nanny",
       "city": "mumbai",
       "status": "review",
-      "title": "Nanny & Babysitter in Mumbai – Find and Hire | MeeHelp",
-      "h1": "Find a babysitter or nanny in Mumbai & MMR",
-      "metaDescription": "Find a babysitter or nanny in Mumbai, Thane and Navi Mumbai. Speak to nannies directly, meet them and agree hours and salary on MeeHelp.",
+      "title": "Babysitter in Mumbai – Find a Nanny Near You | MeeHelp",
+      "h1": "Find a babysitter or nanny in Mumbai for the hours you are away",
+      "metaDescription": "Find a babysitter, nanny or baby caretaker in Mumbai, Thane or Navi Mumbai. Call them yourself, meet them with your child and agree hours and salary.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 559,
+      "wordCount": 772,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1687,32 +1778,29 @@
       "unsupportedClaimCount": 0,
       "unsupportedClaims": [],
       "localNotes": 2,
-      "handWritten": false,
+      "handWritten": true,
       "differentiationNotes": [
+        "hand-written local introduction and FAQs",
         "Most housing societies register household staff at the gate before they start. Ask your…",
         "Thane, Navi Mumbai and the island city are a long commute apart. The app shows each hel…"
       ],
       "internalLinks": 16,
       "sameServiceCrossCity": {
-        "shingles": 400,
-        "maxSimilarity": 0.724,
-        "mostSimilarTo": "/babysitter-nanny/kolkata/",
-        "uniqueShare": 0.22,
-        "risk": "high"
+        "shingles": 635,
+        "maxSimilarity": 0.3,
+        "mostSimilarTo": "/babysitter-nanny/pune/",
+        "uniqueShare": 0.597,
+        "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 389,
-        "maxSimilarity": 0.631,
+        "shingles": 624,
+        "maxSimilarity": 0.335,
         "mostSimilarTo": "/patient-care/mumbai/",
-        "uniqueShare": 0.162,
-        "risk": "high"
+        "uniqueShare": 0.558,
+        "risk": "low"
       },
-      "readiness": "REVIEW",
-      "reasons": [
-        "Doorway risk high (similarity 0.724 with /babysitter-nanny/kolkata/)",
-        "Template overlap high with /patient-care/mumbai/ (0.631)",
-        "Composed page: no hand-written local copy"
-      ]
+      "readiness": "READY",
+      "reasons": []
     },
     {
       "path": "/babysitter-nanny/delhi-ncr/",
@@ -1721,12 +1809,12 @@
       "service": "babysitter-nanny",
       "city": "delhi-ncr",
       "status": "review",
-      "title": "Nanny & Babysitter in Delhi NCR – Find and Hire | MeeHelp",
-      "h1": "Find a babysitter or nanny in Delhi NCR",
-      "metaDescription": "Find a babysitter or nanny in Delhi, Gurugram and Noida. Speak to nannies directly, meet them and agree hours and salary on MeeHelp.",
+      "title": "Babysitter & Nanny in Delhi, Gurgaon & Noida | MeeHelp",
+      "h1": "Find a nanny or babysitter in Delhi, Gurugram or Noida",
+      "metaDescription": "Find a babysitter or nanny in Delhi, Gurugram or Noida, for the working day or living in. Call them yourself and agree hours, rest days and salary.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 520,
+      "wordCount": 737,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1738,32 +1826,29 @@
       "unsupportedClaimCount": 0,
       "unsupportedClaims": [],
       "localNotes": 2,
-      "handWritten": false,
+      "handWritten": true,
       "differentiationNotes": [
+        "hand-written local introduction and FAQs",
         "RWAs and gated societies usually issue a pass for household staff. Check what your RWA …",
         "Delhi, Gurugram and Noida are far apart. The app shows each helper's distance in km, so…"
       ],
       "internalLinks": 16,
       "sameServiceCrossCity": {
-        "shingles": 360,
-        "maxSimilarity": 0.772,
-        "mostSimilarTo": "/babysitter-nanny/kolkata/",
-        "uniqueShare": 0.156,
-        "risk": "high"
+        "shingles": 587,
+        "maxSimilarity": 0.315,
+        "mostSimilarTo": "/babysitter-nanny/pune/",
+        "uniqueShare": 0.596,
+        "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 349,
-        "maxSimilarity": 0.694,
+        "shingles": 578,
+        "maxSimilarity": 0.379,
         "mostSimilarTo": "/patient-care/delhi-ncr/",
-        "uniqueShare": 0.178,
-        "risk": "high"
+        "uniqueShare": 0.5,
+        "risk": "low"
       },
-      "readiness": "REVIEW",
-      "reasons": [
-        "Doorway risk high (similarity 0.772 with /babysitter-nanny/kolkata/)",
-        "Template overlap high with /patient-care/delhi-ncr/ (0.694)",
-        "Composed page: no hand-written local copy"
-      ]
+      "readiness": "READY",
+      "reasons": []
     },
     {
       "path": "/babysitter-nanny/bengaluru/",
@@ -1772,12 +1857,12 @@
       "service": "babysitter-nanny",
       "city": "bengaluru",
       "status": "review",
-      "title": "Nanny & Babysitter in Bengaluru – Find and Hire | MeeHelp",
-      "h1": "Find a babysitter or nanny in Bengaluru",
-      "metaDescription": "Find a babysitter or nanny in Bengaluru. Speak to nannies directly, meet them and agree hours and salary on MeeHelp.",
+      "title": "Nanny in Bangalore (Bengaluru) – Find a Babysitter | MeeHelp",
+      "h1": "Find a nanny in Bengaluru for a parent who works from home",
+      "metaDescription": "Find a nanny or babysitter in Bangalore for weekdays at home, after daycare or living in. Call them yourself, meet them and agree hours and salary.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 485,
+      "wordCount": 728,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1789,32 +1874,29 @@
       "unsupportedClaimCount": 0,
       "unsupportedClaims": [],
       "localNotes": 2,
-      "handWritten": false,
+      "handWritten": true,
       "differentiationNotes": [
+        "hand-written local introduction and FAQs",
         "Apartment complexes typically register household staff at security and may ask for a ph…",
         "Peak-hour traffic makes even short distances slow. The app shows each helper's distance…"
       ],
       "internalLinks": 16,
       "sameServiceCrossCity": {
-        "shingles": 354,
-        "maxSimilarity": 0.823,
-        "mostSimilarTo": "/babysitter-nanny/chennai/",
-        "uniqueShare": 0.116,
-        "risk": "high"
+        "shingles": 594,
+        "maxSimilarity": 0.31,
+        "mostSimilarTo": "/babysitter-nanny/kolkata/",
+        "uniqueShare": 0.591,
+        "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 343,
-        "maxSimilarity": 0.69,
+        "shingles": 586,
+        "maxSimilarity": 0.368,
         "mostSimilarTo": "/patient-care/bengaluru/",
-        "uniqueShare": 0.178,
-        "risk": "high"
+        "uniqueShare": 0.561,
+        "risk": "low"
       },
-      "readiness": "REVIEW",
-      "reasons": [
-        "Doorway risk high (similarity 0.823 with /babysitter-nanny/chennai/)",
-        "Template overlap high with /patient-care/bengaluru/ (0.69)",
-        "Composed page: no hand-written local copy"
-      ]
+      "readiness": "READY",
+      "reasons": []
     },
     {
       "path": "/babysitter-nanny/hyderabad/",
@@ -1897,9 +1979,9 @@
       "internalLinks": 16,
       "sameServiceCrossCity": {
         "shingles": 324,
-        "maxSimilarity": 0.823,
-        "mostSimilarTo": "/babysitter-nanny/bengaluru/",
-        "uniqueShare": 0.043,
+        "maxSimilarity": 0.814,
+        "mostSimilarTo": "/babysitter-nanny/ahmedabad/",
+        "uniqueShare": 0.105,
         "risk": "high"
       },
       "sameCityCrossService": {
@@ -1911,7 +1993,7 @@
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.823 with /babysitter-nanny/bengaluru/) and only 1 local note — no genuine local information to add",
+        "Near-duplicate of other city pages (similarity 0.814 with /babysitter-nanny/ahmedabad/) and only 1 local note — no genuine local information to add",
         "Template overlap high with /maid/chennai/ (0.685)",
         "Composed page: no hand-written local copy"
       ]
@@ -1999,7 +2081,7 @@
         "shingles": 324,
         "maxSimilarity": 0.878,
         "mostSimilarTo": "/babysitter-nanny/ahmedabad/",
-        "uniqueShare": 0.034,
+        "uniqueShare": 0.065,
         "risk": "high"
       },
       "sameCityCrossService": {
@@ -2559,15 +2641,15 @@
       },
       "sameCityCrossService": {
         "shingles": 349,
-        "maxSimilarity": 0.694,
-        "mostSimilarTo": "/babysitter-nanny/delhi-ncr/",
+        "maxSimilarity": 0.671,
+        "mostSimilarTo": "/elder-care/delhi-ncr/",
         "uniqueShare": 0.14,
         "risk": "high"
       },
       "readiness": "REVIEW",
       "reasons": [
         "Doorway risk high (similarity 0.767 with /patient-care/pune/)",
-        "Template overlap high with /babysitter-nanny/delhi-ncr/ (0.694)",
+        "Template overlap high with /elder-care/delhi-ncr/ (0.671)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2610,15 +2692,15 @@
       },
       "sameCityCrossService": {
         "shingles": 343,
-        "maxSimilarity": 0.69,
-        "mostSimilarTo": "/babysitter-nanny/bengaluru/",
+        "maxSimilarity": 0.651,
+        "mostSimilarTo": "/elder-care/bengaluru/",
         "uniqueShare": 0.149,
         "risk": "high"
       },
       "readiness": "REVIEW",
       "reasons": [
         "Doorway risk high (similarity 0.823 with /patient-care/chennai/)",
-        "Template overlap high with /babysitter-nanny/bengaluru/ (0.69)",
+        "Template overlap high with /elder-care/bengaluru/ (0.651)",
         "Composed page: no hand-written local copy"
       ]
     },

@@ -84,10 +84,10 @@ test("release-review is noindex, sitemap-empty and placeholder-free", () => {
 });
 
 test("preview stays complete while production contains exactly the approved release", () => {
-  assert.equal(getSiteRoutes("preview").length, 99);
+  assert.equal(getSiteRoutes("preview").length, 102);
   assert.deepEqual(getSiteRoutes("production").map((r) => r.path).sort(), APPROVED);
   assert.ok(getSiteRoutes("production").every((r) => r.indexable), "production release pages must be indexable");
-  assert.ok(getSiteRoutes("development").length >= 99);
+  assert.ok(getSiteRoutes("development").length >= 102);
   for (const stage of ["development", "preview", "production"] as const) for (const p of ["/maid/bengaluru/", "/hourly-cook/pune/"]) assert.equal(inStageScope(p, stage), true);
 });
 
