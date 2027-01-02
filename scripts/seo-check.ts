@@ -239,7 +239,7 @@ function checkHelperWorkPage(page: string, p: (typeof helperWorkPages)[number], 
   for (const s of stores) if (!s.includes("id=com.aletia.mee_help_business&")) error(page, `Helper page links to another app: ${s}`);
   if (root.querySelector('meta[name="apple-itunes-app"]')) error(page, "Helper page shows the customer app's iOS banner");
   if (root.querySelector("html")?.getAttribute("lang") !== main.htmlLang) error(page, `html lang must be ${main.htmlLang}`);
-  if (root.querySelector('link[rel="alternate"][hreflang]')) error(page, "No other language version exists, so no hreflang");
+  if (root.querySelector('link[rel="alternate"][hreflang]')) error(page, "Each work page is written for its own language, so no hreflang");
 }
 
 function checkPage(page: string, html: string, expectIndexable: boolean, isNotFound = false) {

@@ -1,5 +1,5 @@
 /**
- * Pages for one kind of helper work (/hi/jobs/cook/, /hi/jobs/care/): publishing
+ * Pages for one kind of helper work (/hi/jobs/cook/, /hi/jobs/care/, /mr/jobs/cook/): publishing
  * state and lookup. A page is built only when the main helper page of its
  * language is built too, because the charges and the earnings example live there.
  */

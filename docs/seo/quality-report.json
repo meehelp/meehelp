@@ -66,11 +66,11 @@
         "median": 0.623,
         "max": 0.716
       },
-      "evidence": 707,
+      "evidence": 712,
       "unsupported": 0,
       "readiness": {
         "READY": 32,
-        "REVIEW": 24,
+        "REVIEW": 25,
         "HOLD": 53
       }
     }
@@ -1056,7 +1056,7 @@
       "metaDescription": "घराजवळ साफसफाई, स्वयंपाक, मुले सांभाळणे आणि देखभालीचे काम शोधा. ॲपमध्ये कामाचे दिवस आणि शिफ्ट निवडा. MeeHelp Partner मध्ये नोंदणी आणि कामाचे शुल्क लागते.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 991,
+      "wordCount": 1000,
       "factualEvidenceCount": 17,
       "evidenceIds": [
         "biz.helper-charges",
@@ -1082,7 +1082,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 4,
+      "internalLinks": 5,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "REVIEW",
@@ -1197,6 +1197,40 @@
       "handWritten": null,
       "differentiationNotes": [],
       "internalLinks": 4,
+      "sameServiceCrossCity": null,
+      "sameCityCrossService": null,
+      "readiness": "REVIEW",
+      "reasons": [
+        "Helper recruitment page: open checks in docs/seo/HELPER-JOBS.md before publishing"
+      ]
+    },
+    {
+      "path": "/mr/jobs/cook/",
+      "kind": "work",
+      "proposition": "both",
+      "service": null,
+      "city": null,
+      "status": "review",
+      "title": "घरी स्वयंपाकाचे काम कसे मिळवायचे? | MeeHelp Partner",
+      "h1": "घरी स्वयंपाकाचे काम कसे मिळवायचे?",
+      "metaDescription": "घराजवळ स्वयंपाकाचे काम कसे शोधायचे, हो म्हणण्यापूर्वी कुटुंबाला काय विचारायचे आणि पगार कसा ठरवायचा. सोप्या मराठीत माहिती.",
+      "uniqueTitle": true,
+      "uniqueMeta": true,
+      "wordCount": 593,
+      "factualEvidenceCount": 5,
+      "evidenceIds": [
+        "biz.helper-charges",
+        "hp.availability",
+        "hp.distance",
+        "hp.signup",
+        "hp.work-types"
+      ],
+      "unsupportedClaimCount": 0,
+      "unsupportedClaims": [],
+      "localNotes": null,
+      "handWritten": null,
+      "differentiationNotes": [],
+      "internalLinks": 3,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "REVIEW",

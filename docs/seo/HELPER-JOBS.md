@@ -8,14 +8,15 @@
 | `/kn/jobs/` | Kannada | `src/data/helper-jobs.ts` (`kn`) |
 | `/hi/jobs/cook/` | Hindi | `src/data/helper-work.ts` (cooking work) |
 | `/hi/jobs/care/` | Hindi | `src/data/helper-work.ts` (children and older people) |
+| `/mr/jobs/cook/` | Marathi | `src/data/helper-work.ts` (cooking work) |
 
-The last two answer one kind of work each: what to ask the family, how a trial works, how to talk about salary. They show
-no amounts at all and link to the charges on `/hi/jobs/`. They are built only when `/hi/jobs/` is built. Google shows
+The last three answer one kind of work each: what to ask the family, how a trial works, how to talk about salary. They show
+no amounts at all and link to the charges on that main page. Each is built only when the main page of its language is built. Google shows
 mostly restaurant job adverts for these Hindi searches. Add a page like this in another language only when it is
 written by, or read by, a native speaker. No city versions.
 
 These pages are for people looking for domestic work. The one action is installing **MeeHelp Partner** from Google Play.
-All six have `publishStatus: "review"`, so production and release-review build none of them and link to none of them.
+All seven have `publishStatus: "review"`, so production and release-review build none of them and link to none of them.
 They exist only in development and preview builds, which are `noindex`.
 
 ## Rules

@@ -709,6 +709,30 @@
       "h1": "बच्चे और बुज़ुर्ग संभालने का काम कैसे मिले?"
     },
     {
+      "path": "/mr/jobs/cook/",
+      "canonical": "https://meehelp.in/mr/jobs/cook/",
+      "kind": "work",
+      "model": "both",
+      "title": "घरी स्वयंपाकाचे काम कसे मिळवायचे? | MeeHelp Partner",
+      "metaDescription": "घराजवळ स्वयंपाकाचे काम कसे शोधायचे, हो म्हणण्यापूर्वी कुटुंबाला काय विचारायचे आणि पगार कसा ठरवायचा. सोप्या मराठीत माहिती.",
+      "status": "review",
+      "indexable": false,
+      "note": "intent targets — not search-volume estimates",
+      "service": null,
+      "city": null,
+      "primaryIntent": "घरगुती स्वयंपाकाचे काम शोधणे (काम शोधणाऱ्यांसाठी)",
+      "primaryKeyword": "स्वयंपाकाचे काम",
+      "supportingKeywords": [
+        "स्वयंपाकाचे काम पाहिजे",
+        "पोळी भाजी करण्याचे काम",
+        "स्वयंपाकी काम घराजवळ",
+        "पार्ट टाइम स्वयंपाकाचे काम",
+        "घरी जेवण बनवण्याचे काम"
+      ],
+      "proposition": "काम घेण्यापूर्वी काय ठरवायचे, पहिला आठवडा कसा सांभाळायचा, मग MeeHelp Partner ॲपमध्ये घराजवळचे काम",
+      "h1": "घरी स्वयंपाकाचे काम कसे मिळवायचे?"
+    },
+    {
       "path": "/maid/mumbai/",
       "canonical": "https://meehelp.in/maid/mumbai/",
       "kind": "service-city",

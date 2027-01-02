@@ -64,7 +64,7 @@ function serviceForSlug(slug: string): { service: Service; model: BusinessModel 
  *   /maid-salary/mumbai/                                     salary guide (no /maid-salary/ index yet)
  *   /full-time-maid/                                         hiring page (src/data/hiring-pages.ts)
  *   /jobs/, /hi/jobs/, /mr/jobs/, /kn/jobs/                  helper recruitment (own page file)
- *   /hi/jobs/cook/, /hi/jobs/care/                           one kind of helper work (src/data/helper-work.ts)
+ *   /hi/jobs/cook/, /hi/jobs/care/, /mr/jobs/cook/           one kind of helper work (src/data/helper-work.ts)
  */
 export function resolveRoute(segments: string[], stage: SiteStage = siteStage): ResolvedRoute | null {
   const [serviceSlug, citySlug, localitySlug, ...extra] = segments;
