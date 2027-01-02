@@ -18,6 +18,13 @@
  * regular maid. It names no other company and quotes no price. MeeHelp's own
  * on-demand offer stays off this page: the propositions never share a section.
  *
+ * /maid-agency/ answers people who search for an agency: what to ask, when to
+ * walk away, and how direct hiring differs. It names no agency and never says that
+ * MeeHelp is one. /how-to-hire-a-maid/ keeps the six steps.
+ *
+ * /how-to-hire-a-caretaker/ owns "caretaker for elderly parents". Daily support
+ * only: medical procedures are always sent to a doctor or a qualified nurse.
+ *
  * Rules:
  *   - publishStatus stays "review" until the business publishes the page.
  *   - No amounts: salary ranges live only on the salary guide, prices on /pricing/.
@@ -659,6 +666,280 @@ export const hiringPages: HiringPage[] = [
       title: "Maid for a Day or a Month: Which Suits You? | MeeHelp",
       description:
         "A maid for a day or a regular maid? Compare who comes, how you pay and when each one suits you, with a simple sum for your own home.",
+    },
+    publishStatus: "review",
+    updatedAt: "2027-01-02",
+  },
+  {
+    slug: "maid-agency",
+    service: "maid",
+    name: "Maid agency or direct hiring",
+    linkText: "Thinking about a maid agency? Read what to ask before you pay",
+    jump: "Agency, neighbours or an app?",
+    appTitle: "Hire directly in the MeeHelp app",
+    headline: "Maid agency or hiring directly: what to ask before you pay",
+    intro: [
+      "An agency finds people for you and takes a fee. Hiring directly costs you more of your own time, and you choose the person yourself. MeeHelp is not an agency: it is an app where you look at helpers near you and call them.",
+      "If you choose an agency, ask nine questions before you pay anything. They are on this page, whichever agency you speak to.",
+    ],
+    comparison: {
+      title: "Agency or direct hiring, side by side",
+      caption: "Hiring through a maid agency and hiring directly compared",
+      columns: ["", "Maid agency", "Hiring directly"],
+      rows: [
+        ["Who looks for people", "The agency", "You: neighbours, guards or an app"],
+        ["Who you can choose from", "The people they send", "Anyone you find and speak to"],
+        ["What finding someone costs", "A fee, often linked to the salary. Ask for it in writing", "Nothing through neighbours, or a contact plan in an app"],
+        ["Who receives the salary", "Ask: the helper, or the agency for the helper", "The helper, from you"],
+        ["If the person leaves", "What the written terms say", "You look again"],
+        ["Your own time", "Less at the start", "More: calls, a meeting and a trial day"],
+      ],
+      note: "Short of time and you need someone who lives in? An agency may suit you. You want to choose the person yourself? Hire directly.",
+    },
+    sections: [
+      {
+        id: "questions",
+        title: "Nine questions to ask a maid agency",
+        paragraphs: ["Ask for the answers in writing, in a message or on paper. A careful agency is used to these questions."],
+        bullets: [
+          "What is the full fee, and what is the tax on top?",
+          "When do I pay, and how much comes back if nobody suitable starts?",
+          "Does the fee return every year, or when I keep the same person longer?",
+          "If the person leaves, how many times do you send someone else, and until which date?",
+          "How much of my monthly payment reaches the helper?",
+          "Did the helper pay you or sign anything?",
+          "Which documents did you see yourself, and may I see them too?",
+          "Is your agency registered for this work in my city? Please show me the paper",
+          "Whom do I call when there is a problem, and at what hours?",
+        ],
+      },
+      {
+        id: "before-paying",
+        title: "Before you pay",
+        paragraphs: ["Two hours of checking can save you the whole fee."],
+        bullets: [
+          "Visit the office, or ask for the full address and look for it on a map",
+          "Read the newest reviews, and the lowest ones first",
+          "Meet the person who will come to your home, not only the agent",
+          "Ask the helper, without the agent in the room, which work, hours and salary they were told",
+          "Pay to an account in the agency's name and keep the receipt",
+        ],
+      },
+      {
+        id: "walk-away",
+        title: "When to walk away",
+        paragraphs: ["One of these is enough."],
+        bullets: [
+          "They want the full fee before you have met anyone",
+          "They will not write down the fee or what happens when someone leaves",
+          "They keep the helper's original papers or phone",
+          "The helper does not know the salary, or is afraid to answer you",
+          "They offer someone who looks younger than 18",
+        ],
+      },
+      {
+        id: "contract",
+        title: "What belongs in the agreement with an agency",
+        paragraphs: ["One page is enough. Read it at home before you sign."],
+        bullets: [
+          "Names, addresses and the date",
+          "The work, the hours, the weekly day off and the rest time",
+          "The helper's salary, separate from the agency's fee",
+          "What the fee pays for, and until when",
+          "What you get back, or who comes instead, if it ends early",
+        ],
+      },
+      {
+        id: "direct",
+        title: "How to hire without an agency",
+        paragraphs: [
+          "Ask your neighbours and the guards first. Then look in an app. Speak to three or four people, meet the one you like, see their original ID and agree a paid trial day.",
+          "Nobody does these steps for you. In return, you hear every answer yourself, and the whole salary goes to the person who does the work.",
+        ],
+      },
+    ],
+    factIds: ["m.hours", "m.prefs.maid", "m.distance", "m.profile", "m.contact", "m.advance"],
+    faqs: [
+      {
+        question: "How much does a maid agency charge?",
+        answer:
+          "There is no single rate. Some agencies take a fixed amount, others a share of the salary, and some charge again each year. Ask for the total for the first twelve months, with tax, and compare that.",
+      },
+      {
+        question: "Is MeeHelp a maid agency?",
+        answer:
+          "No. MeeHelp is an app. You see helpers near your address, buy a contact plan and call the ones you like. There is no placement agency fee, and you agree the work and the salary with the helper yourself.",
+      },
+      {
+        question: "Which is the best maid agency near me?",
+        answer:
+          "We cannot name one for you. Shortlist two or three near your home, send each the nine questions above and compare the written answers. An agency that answers all nine clearly is a better sign than a high star rating.",
+      },
+      {
+        question: "Can I hire a maid without an agency?",
+        answer:
+          "Yes, and many families do. Ask neighbours and guards, or look in an app. You then do the calls, the ID check and the trial day yourself. If you want police verification, you arrange it once you have decided.",
+      },
+      {
+        question: "Does an agency check the maid for me?",
+        answer:
+          "Ask exactly what they looked at and when. Even then, see the original ID yourself and call a family the person worked for. It is your home, and ten minutes of your own questions tell you more than a stamp.",
+      },
+      {
+        question: "What if the maid from an agency leaves after a month?",
+        answer:
+          "Then only the written terms count. Before you pay, agree until which date the agency sends someone else, how quickly, and how much money you get back if nobody suitable comes.",
+      },
+    ],
+    seo: {
+      title: "Maid Agency: 9 Questions to Ask Before You Pay | MeeHelp",
+      description:
+        "Thinking of a maid agency? Ask these nine questions first, see when to walk away, and compare an agency with hiring a maid directly near you.",
+    },
+    publishStatus: "review",
+    updatedAt: "2027-01-02",
+  },
+  {
+    slug: "how-to-hire-a-caretaker",
+    service: "elder-care",
+    name: "How to hire a caretaker for a parent",
+    linkText: "Looking for someone for your mother or father? Read how to hire a caretaker",
+    jump: "Day, night or living in?",
+    appTitle: "Find a caretaker near your parent in the MeeHelp app",
+    headline: "How to hire a caretaker for an older parent at home",
+    intro: [
+      "First write down which hours of the day are hard, and what help is needed in those hours. Then speak to three or four people, let your parent meet the one you like, and stay at home for the first days.",
+      "A caretaker helps with daily life. If your parent needs injections, wound care or other medical procedures, ask the doctor about a qualified nurse for that part.",
+    ],
+    comparison: {
+      title: "Some hours a day, or someone who lives in?",
+      caption: "A caretaker for some hours and one who lives in compared",
+      columns: ["", "Some hours a day", "Lives in"],
+      rows: [
+        ["Suits", "Mornings, meals, or the hours when nobody is home", "Help needed at many times of the day"],
+        ["Hours", "2, 4, 6, 8, 10 or 12 hours a day", "Working hours you agree, with rest and sleep"],
+        ["At night", "The family is there", "Only if the nights are quiet. Otherwise plan a second person"],
+        ["You need to offer", "A fixed time and a clear routine", "A place to sleep, meals, and time off every week"],
+        ["Plan for", "Who comes when the caretaker is ill", "Who comes on the weekly day off"],
+      ],
+      note: "One person cannot look after someone by day and by night. If your parent needs help several times each night, plan two people or share the nights in the family.",
+    },
+    sections: [
+      {
+        id: "day",
+        title: "1. Write down one normal day",
+        paragraphs: ["Ask your parent to do this with you. It is their day, and they know the hard moments best."],
+        bullets: [
+          "Getting up, washing, dressing and going to the toilet",
+          "Walking, stairs, and getting out of a bed or a chair",
+          "Meals: who cooks, and what the doctor has allowed",
+          "Medicines: which ones and at what times, as the doctor has set them",
+          "Hearing, sight, memory and the languages your parent speaks",
+          "What your parent enjoys, such as a walk, prayers, cards or the newspaper",
+        ],
+      },
+      {
+        id: "questions",
+        title: "2. Questions to ask on the phone",
+        paragraphs: ["Describe your parent in two sentences first. Then ask each person the same things."],
+        bullets: [
+          "Whom have you looked after before, and for how long?",
+          "What did a normal day with them look like?",
+          "How do you help someone stand up from a bed?",
+          "What do you do if an older person refuses to eat or wash?",
+          "What did you do the last time someone fell or felt unwell?",
+          "Which work do you not do?",
+          "Which hours and which day off do you need, and what salary do you want?",
+          "May I call that family?",
+        ],
+      },
+      {
+        id: "meet",
+        title: "3. Let your parent meet them",
+        paragraphs: [
+          "Watch whom the person talks to. A good caretaker speaks to your parent, not only to you, and waits for the answer.",
+          "See the original ID, write down the address and one family contact, and call a family they worked for. Arrange police verification once you have decided.",
+        ],
+      },
+      {
+        id: "trial",
+        title: "4. Use the first three days well",
+        paragraphs: ["Pay for each day, and be at home for all of them."],
+        bullets: [
+          "Day one: you help your parent as usual, the caretaker watches",
+          "Day two: the caretaker helps, you watch",
+          "Day three: you are in another room",
+          "Each evening, ask your parent alone how the day was",
+        ],
+      },
+      {
+        id: "fridge",
+        title: "5. Put one page on the fridge",
+        paragraphs: ["A new person should not have to look for these things in a bad moment."],
+        bullets: [
+          "Your phone number and a neighbour's",
+          "The doctor, the nearest hospital and 108 for an ambulance",
+          "Allergies, and what your parent must not eat",
+          "The medicine times the doctor has set",
+          "What to do after a fall: do not lift them in a hurry, call first",
+        ],
+      },
+      {
+        id: "agree",
+        title: "6. Agree the rest in writing",
+        paragraphs: ["Half a page, with a copy for each of you."],
+        bullets: [
+          "The tasks, and the ones that are not part of the work",
+          "Hours, breaks and the weekly day off",
+          "The monthly salary and the date you pay it",
+          "Money for groceries and how it is written down",
+          "That nobody but the doctor or the family changes a medicine",
+          "How many days' notice each of you gives",
+        ],
+      },
+      {
+        id: "warning",
+        title: "When to change the person",
+        paragraphs: ["Take it seriously if your parent goes quiet when the caretaker comes in, has marks nobody can explain, or is hungry or unwashed in the evening. Ask your parent alone, act before the next visit, and get help at once if they are in danger."],
+      },
+    ],
+    factIds: ["m.hours", "m.prefs.other", "m.elder.pool", "m.distance", "m.profile", "m.contact"],
+    faqs: [
+      {
+        question: "How do I find a caretaker for my parents at home?",
+        answer:
+          "Ask your parent's doctor, neighbours and relatives first. Then look in an app such as MeeHelp for care helpers near your parent's address, not yours. Speak to several and let your parent meet the one you prefer.",
+      },
+      {
+        question: "What is the difference between a caretaker and a nurse?",
+        answer:
+          "A caretaker helps with washing, meals, walking and company. A nurse is qualified for medical procedures. On MeeHelp you find people for daily support, not nurses. Ask the doctor which of the two your parent needs.",
+      },
+      {
+        question: "Can one caretaker stay for 24 hours?",
+        answer:
+          "A caretaker can live in, but nobody can work for 24 hours. They need sleep, breaks and a weekly day off. If nights are often disturbed, plan a second person.",
+      },
+      {
+        question: "How much does a caretaker for an older person cost?",
+        answer:
+          "There is no fixed rate. It depends on the hours, the nights, how much your parent can do alone and the person's experience. Tell three or four people about the same routine and compare what they ask.",
+      },
+      {
+        question: "Should I choose a man or a woman as a caretaker?",
+        answer:
+          "Ask your parent, because this is about washing and dressing. In the MeeHelp app you can give a preference when you search.",
+      },
+      {
+        question: "My parents live in another city. Can I still hire someone?",
+        answer:
+          "You can search with their address and make the calls yourself. Ask a relative or neighbour to be there for the meeting and the first days. Call your parent every evening in the first week.",
+      },
+    ],
+    seo: {
+      title: "How to Hire a Caretaker for Elderly Parents | MeeHelp",
+      description:
+        "How to hire a caretaker for an older parent at home: questions to ask, day or live-in help, the first three days, and what to put on the fridge.",
     },
     publishStatus: "review",
     updatedAt: "2027-01-02",

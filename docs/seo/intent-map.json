@@ -426,8 +426,7 @@
         "hire a maid without an agency",
         "questions to ask a maid",
         "agreement with maid",
-        "maid police verification",
-        "maid agency or app"
+        "maid police verification"
       ],
       "proposition": "Six steps from the list of work to the written agreement, then contact helpers directly in the app",
       "h1": "How to hire a maid for your home, step by step"
@@ -505,6 +504,54 @@
       ],
       "proposition": "An honest side-by-side with a sum for your own home, then find your own maid in the app",
       "h1": "A maid for a day or your own regular maid: which suits you?"
+    },
+    {
+      "path": "/maid-agency/",
+      "canonical": "https://meehelp.in/maid-agency/",
+      "kind": "hiring",
+      "model": "marketplace",
+      "title": "Maid Agency: 9 Questions to Ask Before You Pay | MeeHelp",
+      "metaDescription": "Thinking of a maid agency? Ask these nine questions first, see when to walk away, and compare an agency with hiring a maid directly near you.",
+      "status": "review",
+      "indexable": false,
+      "note": "intent targets — not search-volume estimates",
+      "service": "maid",
+      "city": null,
+      "primaryIntent": "Decide whether to use a maid agency, and what to ask one before paying",
+      "primaryKeyword": "maid agency",
+      "supportingKeywords": [
+        "maid agency near me",
+        "house help agency",
+        "maid agency charges",
+        "maid agency or app",
+        "maid placement agency questions"
+      ],
+      "proposition": "Nine questions for any agency, when to walk away, and how hiring directly differs",
+      "h1": "Maid agency or hiring directly: what to ask before you pay"
+    },
+    {
+      "path": "/how-to-hire-a-caretaker/",
+      "canonical": "https://meehelp.in/how-to-hire-a-caretaker/",
+      "kind": "hiring",
+      "model": "marketplace",
+      "title": "How to Hire a Caretaker for Elderly Parents | MeeHelp",
+      "metaDescription": "How to hire a caretaker for an older parent at home: questions to ask, day or live-in help, the first three days, and what to put on the fridge.",
+      "status": "review",
+      "indexable": false,
+      "note": "intent targets — not search-volume estimates",
+      "service": "elder-care",
+      "city": null,
+      "primaryIntent": "Learn how to choose a caretaker for an older parent at home",
+      "primaryKeyword": "caretaker for elderly parents",
+      "supportingKeywords": [
+        "how to hire a caretaker",
+        "caretaker for old age person at home",
+        "caregiver for elderly at home",
+        "questions to ask a caretaker",
+        "24-hour caretaker for elderly"
+      ],
+      "proposition": "From one normal day on paper to the first three days at home, then contact care helpers near your parent in the app",
+      "h1": "How to hire a caretaker for an older parent at home"
     },
     {
       "path": "/jobs/",

@@ -108,7 +108,7 @@ const [blank, first, second] = page.comparison.columns;
         <ul class="link-list">
           {otherPages.map((p) => <li><a href={hiringPagePath(p.slug)}>{p.linkText}</a></li>)}
           {guides.map((g) => <li><a href={salaryGuidePath(g)}>What families in {cityName(g.city)} may pay a {service.shortName.toLowerCase()}</a></li>)}
-          {cityPages.map((sc) => <li><a href={serviceCityPath(sc.service, sc.city, sc.model)}>Find a {service.shortName.toLowerCase()} in {cityName(sc.city)}</a></li>)}
+          {cityPages.map((sc) => <li><a href={serviceCityPath(sc.service, sc.city, sc.model)}>{/ care$/i.test(service.shortName) ? "Find" : "Find a"} {service.shortName.toLowerCase()} in {cityName(sc.city)}</a></li>)}
         </ul>
       </Section>
     ) : null

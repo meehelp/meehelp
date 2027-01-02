@@ -116,7 +116,7 @@ export const hiringIntents = {
   "how-to-hire-a-maid": {
     primaryIntent: "Learn how to find and hire a maid safely, step by step",
     primaryKeyword: "how to hire a maid",
-    supportingKeywords: ["how to find a maid for home", "hire a maid without an agency", "questions to ask a maid", "agreement with maid", "maid police verification", "maid agency or app"],
+    supportingKeywords: ["how to find a maid for home", "hire a maid without an agency", "questions to ask a maid", "agreement with maid", "maid police verification"],
     proposition: "Six steps from the list of work to the written agreement, then contact helpers directly in the app",
   },
   "how-to-hire-a-cook": {
@@ -136,6 +136,18 @@ export const hiringIntents = {
     primaryKeyword: "maid for one day",
     supportingKeywords: ["monthly maid", "one day maid price", "instant maid app or regular maid", "maid on leave what to do", "which maid app is best"],
     proposition: "An honest side-by-side with a sum for your own home, then find your own maid in the app",
+  },
+  "maid-agency": {
+    primaryIntent: "Decide whether to use a maid agency, and what to ask one before paying",
+    primaryKeyword: "maid agency",
+    supportingKeywords: ["maid agency near me", "house help agency", "maid agency charges", "maid agency or app", "maid placement agency questions"],
+    proposition: "Nine questions for any agency, when to walk away, and how hiring directly differs",
+  },
+  "how-to-hire-a-caretaker": {
+    primaryIntent: "Learn how to choose a caretaker for an older parent at home",
+    primaryKeyword: "caretaker for elderly parents",
+    supportingKeywords: ["how to hire a caretaker", "caretaker for old age person at home", "caregiver for elderly at home", "questions to ask a caretaker", "24-hour caretaker for elderly"],
+    proposition: "From one normal day on paper to the first three days at home, then contact care helpers near your parent in the app",
   },
 } as const;
 

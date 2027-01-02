@@ -63,13 +63,13 @@
         "low": 9,
         "medium": 15,
         "high": 56,
-        "median": 0.627,
-        "max": 0.747
+        "median": 0.623,
+        "max": 0.716
       },
-      "evidence": 691,
+      "evidence": 707,
       "unsupported": 0,
       "readiness": {
-        "READY": 30,
+        "READY": 32,
         "REVIEW": 24,
         "HOLD": 53
       }
@@ -140,7 +140,7 @@
       "metaDescription": "Find a maid or house help near you for cleaning, dishes and laundry. Review profiles, contact helpers directly and agree the salary yourself on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1470,
+      "wordCount": 1482,
       "factualEvidenceCount": 12,
       "evidenceIds": [
         "cat.helper-categories",
@@ -161,14 +161,14 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 18,
+      "internalLinks": 19,
       "sameServiceCrossCity": null,
       "sameCityCrossService": {
-        "shingles": 1269,
-        "maxSimilarity": 0.401,
+        "shingles": 1280,
+        "maxSimilarity": 0.398,
         "mostSimilarTo": "/patient-care/",
-        "uniqueShare": 0.403,
-        "risk": "medium"
+        "uniqueShare": 0.406,
+        "risk": "low"
       },
       "readiness": "READY",
       "reasons": []
@@ -276,7 +276,7 @@
       "metaDescription": "Find a care attendant for an older parent at home: help with bathing, moving around, meals, routine and company. Contact attendants directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1540,
+      "wordCount": 1554,
       "factualEvidenceCount": 16,
       "evidenceIds": [
         "biz.elder-pool",
@@ -301,13 +301,13 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 15,
+      "internalLinks": 16,
       "sameServiceCrossCity": null,
       "sameCityCrossService": {
-        "shingles": 1303,
-        "maxSimilarity": 0.414,
+        "shingles": 1317,
+        "maxSimilarity": 0.408,
         "mostSimilarTo": "/patient-care/",
-        "uniqueShare": 0.413,
+        "uniqueShare": 0.421,
         "risk": "medium"
       },
       "readiness": "READY",
@@ -352,9 +352,9 @@
       "sameServiceCrossCity": null,
       "sameCityCrossService": {
         "shingles": 1231,
-        "maxSimilarity": 0.414,
+        "maxSimilarity": 0.408,
         "mostSimilarTo": "/elder-care/",
-        "uniqueShare": 0.38,
+        "uniqueShare": 0.383,
         "risk": "medium"
       },
       "readiness": "READY",
@@ -631,7 +631,7 @@
       "metaDescription": "See indicative maid salary and charges in Mumbai for part-time, full-time and live-in help, plus the factors that affect what families may pay.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1602,
+      "wordCount": 1614,
       "factualEvidenceCount": 3,
       "evidenceIds": [
         "mkt.contact",
@@ -643,7 +643,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 9,
+      "internalLinks": 10,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -661,7 +661,7 @@
       "metaDescription": "Indicative maid salary and charges in Delhi, Gurgaon and Noida for part-time, full-time and live-in help, and how home size and hours change them.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1382,
+      "wordCount": 1394,
       "factualEvidenceCount": 3,
       "evidenceIds": [
         "mkt.contact",
@@ -673,7 +673,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 9,
+      "internalLinks": 10,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -691,7 +691,7 @@
       "metaDescription": "Indicative maid salary and charges in Bangalore (Bengaluru) for part-time, full-time and live-in help, and what cleaning with cooking changes.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1303,
+      "wordCount": 1315,
       "factualEvidenceCount": 3,
       "evidenceIds": [
         "mkt.contact",
@@ -703,7 +703,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 9,
+      "internalLinks": 10,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -721,7 +721,7 @@
       "metaDescription": "Find a full-time, live-in or 24-hour maid near you. See what each means, what to agree before they move in, and contact helpers directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1366,
+      "wordCount": 1378,
       "factualEvidenceCount": 8,
       "evidenceIds": [
         "cat.helper-categories",
@@ -738,7 +738,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -756,7 +756,7 @@
       "metaDescription": "How to find and hire a maid for your home: what to write down, questions to ask, ID, a paid trial day, a one-page agreement and police verification.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1583,
+      "wordCount": 1595,
       "factualEvidenceCount": 7,
       "evidenceIds": [
         "cat.helper-categories",
@@ -772,7 +772,7 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -860,7 +860,7 @@
       "metaDescription": "A maid for a day or a regular maid? Compare who comes, how you pay and when each one suits you, with a simple sum for your own home.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 1317,
+      "wordCount": 1329,
       "factualEvidenceCount": 7,
       "evidenceIds": [
         "cat.helper-categories",
@@ -876,7 +876,77 @@
       "localNotes": null,
       "handWritten": null,
       "differentiationNotes": [],
-      "internalLinks": 16,
+      "internalLinks": 17,
+      "sameServiceCrossCity": null,
+      "sameCityCrossService": null,
+      "readiness": "READY",
+      "reasons": []
+    },
+    {
+      "path": "/maid-agency/",
+      "kind": "hiring",
+      "proposition": "marketplace",
+      "service": "maid",
+      "city": null,
+      "status": "review",
+      "title": "Maid Agency: 9 Questions to Ask Before You Pay | MeeHelp",
+      "h1": "Maid agency or hiring directly: what to ask before you pay",
+      "metaDescription": "Thinking of a maid agency? Ask these nine questions first, see when to walk away, and compare an agency with hiring a maid directly near you.",
+      "uniqueTitle": true,
+      "uniqueMeta": true,
+      "wordCount": 1550,
+      "factualEvidenceCount": 8,
+      "evidenceIds": [
+        "cat.helper-categories",
+        "mkt.contact",
+        "mkt.distance-sort",
+        "mkt.full-time-live-in",
+        "mkt.no-advance",
+        "mkt.part-time-hours",
+        "mkt.preferences",
+        "mkt.profile-fields"
+      ],
+      "unsupportedClaimCount": 0,
+      "unsupportedClaims": [],
+      "localNotes": null,
+      "handWritten": null,
+      "differentiationNotes": [],
+      "internalLinks": 17,
+      "sameServiceCrossCity": null,
+      "sameCityCrossService": null,
+      "readiness": "READY",
+      "reasons": []
+    },
+    {
+      "path": "/how-to-hire-a-caretaker/",
+      "kind": "hiring",
+      "proposition": "marketplace",
+      "service": "elder-care",
+      "city": null,
+      "status": "review",
+      "title": "How to Hire a Caretaker for Elderly Parents | MeeHelp",
+      "h1": "How to hire a caretaker for an older parent at home",
+      "metaDescription": "How to hire a caretaker for an older parent at home: questions to ask, day or live-in help, the first three days, and what to put on the fridge.",
+      "uniqueTitle": true,
+      "uniqueMeta": true,
+      "wordCount": 1574,
+      "factualEvidenceCount": 8,
+      "evidenceIds": [
+        "biz.elder-pool",
+        "cat.helper-categories",
+        "mkt.contact",
+        "mkt.distance-sort",
+        "mkt.full-time-live-in",
+        "mkt.part-time-hours",
+        "mkt.preferences",
+        "mkt.profile-fields"
+      ],
+      "unsupportedClaimCount": 0,
+      "unsupportedClaims": [],
+      "localNotes": null,
+      "handWritten": null,
+      "differentiationNotes": [],
+      "internalLinks": 11,
       "sameServiceCrossCity": null,
       "sameCityCrossService": null,
       "readiness": "READY",
@@ -1146,7 +1216,7 @@
       "metaDescription": "Find a part-time or live-in maid in Mumbai, Thane or Navi Mumbai for cleaning, dishes and laundry. See helpers near your building on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 750,
+      "wordCount": 762,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1165,19 +1235,19 @@
         "Flats are often compact, so say exactly how many rooms and bathrooms there are — a 1 BH…",
         "Thane, Navi Mumbai and the island city are a long commute apart. The app shows each hel…"
       ],
-      "internalLinks": 20,
+      "internalLinks": 21,
       "sameServiceCrossCity": {
-        "shingles": 620,
-        "maxSimilarity": 0.347,
+        "shingles": 632,
+        "maxSimilarity": 0.358,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.519,
+        "uniqueShare": 0.509,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 611,
-        "maxSimilarity": 0.332,
+        "shingles": 622,
+        "maxSimilarity": 0.326,
         "mostSimilarTo": "/patient-care/mumbai/",
-        "uniqueShare": 0.558,
+        "uniqueShare": 0.568,
         "risk": "low"
       },
       "readiness": "READY",
@@ -1195,7 +1265,7 @@
       "metaDescription": "Find a maid in Delhi, Gurugram or Noida for daily cleaning, dishes and laundry. Part-time or live-in house help near you through the MeeHelp app.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 838,
+      "wordCount": 850,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1214,19 +1284,19 @@
         "Homes range from compact flats to independent floors on several storeys. Count the floo…",
         "Delhi, Gurugram and Noida are far apart. The app shows each helper's distance in km, so…"
       ],
-      "internalLinks": 20,
+      "internalLinks": 21,
       "sameServiceCrossCity": {
-        "shingles": 686,
-        "maxSimilarity": 0.312,
+        "shingles": 698,
+        "maxSimilarity": 0.322,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.558,
+        "uniqueShare": 0.549,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 675,
-        "maxSimilarity": 0.318,
+        "shingles": 686,
+        "maxSimilarity": 0.312,
         "mostSimilarTo": "/patient-care/delhi-ncr/",
-        "uniqueShare": 0.591,
+        "uniqueShare": 0.599,
         "risk": "low"
       },
       "readiness": "READY",
@@ -1244,7 +1314,7 @@
       "metaDescription": "Find a maid in Bangalore for cleaning, cooking or both, part-time or live-in. See helpers near your apartment and contact them directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 739,
+      "wordCount": 751,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1262,19 +1332,19 @@
         "Apartment complexes typically register household staff at security and may ask for a ph…",
         "Peak-hour traffic makes even short distances slow. The app shows each helper's distance…"
       ],
-      "internalLinks": 20,
+      "internalLinks": 21,
       "sameServiceCrossCity": {
-        "shingles": 611,
-        "maxSimilarity": 0.363,
+        "shingles": 623,
+        "maxSimilarity": 0.373,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.516,
+        "uniqueShare": 0.506,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 599,
-        "maxSimilarity": 0.355,
+        "shingles": 610,
+        "maxSimilarity": 0.348,
         "mostSimilarTo": "/patient-care/bengaluru/",
-        "uniqueShare": 0.578,
+        "uniqueShare": 0.587,
         "risk": "low"
       },
       "readiness": "READY",
@@ -1292,7 +1362,7 @@
       "metaDescription": "Find a maid in Hyderabad and Secunderabad. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 513,
+      "wordCount": 525,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1309,24 +1379,24 @@
         "Gated communities usually register household staff and may issue ID cards or app-based …",
         "Homes range from large gated-community flats to older independent houses. Describe the …"
       ],
-      "internalLinks": 19,
+      "internalLinks": 20,
       "sameServiceCrossCity": {
-        "shingles": 381,
-        "maxSimilarity": 0.843,
+        "shingles": 393,
+        "maxSimilarity": 0.847,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.11,
+        "uniqueShare": 0.107,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 372,
-        "maxSimilarity": 0.542,
-        "mostSimilarTo": "/elder-care/hyderabad/",
-        "uniqueShare": 0.344,
+        "shingles": 383,
+        "maxSimilarity": 0.522,
+        "mostSimilarTo": "/patient-care/hyderabad/",
+        "uniqueShare": 0.36,
         "risk": "medium"
       },
       "readiness": "REVIEW",
       "reasons": [
-        "Doorway risk high (similarity 0.843 with /maid/ahmedabad/)",
+        "Doorway risk high (similarity 0.847 with /maid/ahmedabad/)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1342,7 +1412,7 @@
       "metaDescription": "Find a maid in Chennai. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 491,
+      "wordCount": 503,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1358,24 +1428,24 @@
       "differentiationNotes": [
         "Apartment associations often keep a register of household staff, and some ask for a pho…"
       ],
-      "internalLinks": 19,
+      "internalLinks": 20,
       "sameServiceCrossCity": {
-        "shingles": 362,
-        "maxSimilarity": 0.832,
+        "shingles": 374,
+        "maxSimilarity": 0.837,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.094,
+        "uniqueShare": 0.091,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 353,
-        "maxSimilarity": 0.594,
-        "mostSimilarTo": "/elder-care/chennai/",
-        "uniqueShare": 0.283,
+        "shingles": 364,
+        "maxSimilarity": 0.571,
+        "mostSimilarTo": "/patient-care/chennai/",
+        "uniqueShare": 0.302,
         "risk": "medium"
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.832 with /maid/ahmedabad/) and only 1 local note — no genuine local information to add",
+        "Near-duplicate of other city pages (similarity 0.837 with /maid/ahmedabad/) and only 1 local note — no genuine local information to add",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1391,7 +1461,7 @@
       "metaDescription": "Find a maid in Pune and Pimpri-Chinchwad. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 540,
+      "wordCount": 552,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1408,24 +1478,24 @@
         "Large housing societies, especially in newer areas, usually register household staff at…",
         "If you share a flat, agree between flatmates who the main contact is and how the helper…"
       ],
-      "internalLinks": 19,
+      "internalLinks": 20,
       "sameServiceCrossCity": {
-        "shingles": 408,
-        "maxSimilarity": 0.798,
+        "shingles": 420,
+        "maxSimilarity": 0.804,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.167,
+        "uniqueShare": 0.162,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 399,
-        "maxSimilarity": 0.509,
-        "mostSimilarTo": "/elder-care/pune/",
-        "uniqueShare": 0.391,
+        "shingles": 410,
+        "maxSimilarity": 0.491,
+        "mostSimilarTo": "/patient-care/pune/",
+        "uniqueShare": 0.405,
         "risk": "medium"
       },
       "readiness": "REVIEW",
       "reasons": [
-        "Doorway risk high (similarity 0.798 with /maid/ahmedabad/)",
+        "Doorway risk high (similarity 0.804 with /maid/ahmedabad/)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1441,7 +1511,7 @@
       "metaDescription": "Find a maid in Kolkata, Salt Lake and New Town. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 528,
+      "wordCount": 540,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1458,24 +1528,24 @@
         "Apartment buildings and housing complexes often register household staff and may ask fo…",
         "Many older houses and flats have high ceilings and large rooms. Describe your home so y…"
       ],
-      "internalLinks": 19,
+      "internalLinks": 20,
       "sameServiceCrossCity": {
-        "shingles": 384,
-        "maxSimilarity": 0.823,
+        "shingles": 396,
+        "maxSimilarity": 0.828,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.122,
+        "uniqueShare": 0.119,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 375,
-        "maxSimilarity": 0.538,
+        "shingles": 386,
+        "maxSimilarity": 0.526,
         "mostSimilarTo": "/babysitter-nanny/kolkata/",
-        "uniqueShare": 0.328,
+        "uniqueShare": 0.345,
         "risk": "medium"
       },
       "readiness": "REVIEW",
       "reasons": [
-        "Doorway risk high (similarity 0.823 with /maid/ahmedabad/)",
+        "Doorway risk high (similarity 0.828 with /maid/ahmedabad/)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1491,7 +1561,7 @@
       "metaDescription": "Find a maid in Ahmedabad and Gandhinagar. Contact house help directly, agree the work and salary yourself and arrange a trial on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 492,
+      "wordCount": 504,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1507,24 +1577,24 @@
       "differentiationNotes": [
         "Housing societies often register household staff at the gate and may ask for a photo ID."
       ],
-      "internalLinks": 19,
+      "internalLinks": 20,
       "sameServiceCrossCity": {
-        "shingles": 358,
-        "maxSimilarity": 0.843,
+        "shingles": 370,
+        "maxSimilarity": 0.847,
         "mostSimilarTo": "/maid/hyderabad/",
-        "uniqueShare": 0.031,
+        "uniqueShare": 0.03,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 349,
-        "maxSimilarity": 0.59,
-        "mostSimilarTo": "/elder-care/ahmedabad/",
-        "uniqueShare": 0.287,
+        "shingles": 360,
+        "maxSimilarity": 0.567,
+        "mostSimilarTo": "/patient-care/ahmedabad/",
+        "uniqueShare": 0.306,
         "risk": "medium"
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.843 with /maid/hyderabad/) and only 1 local note — no genuine local information to add",
+        "Near-duplicate of other city pages (similarity 0.847 with /maid/hyderabad/) and only 1 local note — no genuine local information to add",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1710,15 +1780,15 @@
       },
       "sameCityCrossService": {
         "shingles": 329,
-        "maxSimilarity": 0.613,
-        "mostSimilarTo": "/elder-care/hyderabad/",
+        "maxSimilarity": 0.609,
+        "mostSimilarTo": "/patient-care/hyderabad/",
         "uniqueShare": 0.258,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.895 with /cook/pune/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/hyderabad/ (0.613)",
+        "Template overlap high with /patient-care/hyderabad/ (0.609)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1760,15 +1830,15 @@
       },
       "sameCityCrossService": {
         "shingles": 334,
-        "maxSimilarity": 0.618,
-        "mostSimilarTo": "/elder-care/chennai/",
+        "maxSimilarity": 0.613,
+        "mostSimilarTo": "/patient-care/chennai/",
         "uniqueShare": 0.254,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.818 with /cook/ahmedabad/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/chennai/ (0.618)",
+        "Template overlap high with /patient-care/chennai/ (0.613)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1810,15 +1880,15 @@
       },
       "sameCityCrossService": {
         "shingles": 328,
-        "maxSimilarity": 0.612,
-        "mostSimilarTo": "/elder-care/pune/",
+        "maxSimilarity": 0.608,
+        "mostSimilarTo": "/patient-care/pune/",
         "uniqueShare": 0.259,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.903 with /cook/ahmedabad/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/pune/ (0.612)",
+        "Template overlap high with /patient-care/pune/ (0.608)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -1909,15 +1979,15 @@
       },
       "sameCityCrossService": {
         "shingles": 330,
-        "maxSimilarity": 0.614,
-        "mostSimilarTo": "/elder-care/ahmedabad/",
+        "maxSimilarity": 0.61,
+        "mostSimilarTo": "/patient-care/ahmedabad/",
         "uniqueShare": 0.258,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.903 with /cook/pune/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/ahmedabad/ (0.614)",
+        "Template overlap high with /patient-care/ahmedabad/ (0.61)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2103,15 +2173,15 @@
       },
       "sameCityCrossService": {
         "shingles": 323,
-        "maxSimilarity": 0.623,
-        "mostSimilarTo": "/elder-care/hyderabad/",
+        "maxSimilarity": 0.618,
+        "mostSimilarTo": "/patient-care/hyderabad/",
         "uniqueShare": 0.241,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.895 with /babysitter-nanny/pune/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/hyderabad/ (0.623)",
+        "Template overlap high with /patient-care/hyderabad/ (0.618)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2153,15 +2223,15 @@
       },
       "sameCityCrossService": {
         "shingles": 328,
-        "maxSimilarity": 0.628,
-        "mostSimilarTo": "/elder-care/chennai/",
+        "maxSimilarity": 0.623,
+        "mostSimilarTo": "/patient-care/chennai/",
         "uniqueShare": 0.238,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.822 with /babysitter-nanny/ahmedabad/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/chennai/ (0.628)",
+        "Template overlap high with /patient-care/chennai/ (0.623)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2203,15 +2273,15 @@
       },
       "sameCityCrossService": {
         "shingles": 322,
-        "maxSimilarity": 0.622,
-        "mostSimilarTo": "/elder-care/pune/",
+        "maxSimilarity": 0.617,
+        "mostSimilarTo": "/patient-care/pune/",
         "uniqueShare": 0.242,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.903 with /babysitter-nanny/ahmedabad/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/pune/ (0.622)",
+        "Template overlap high with /patient-care/pune/ (0.617)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2302,15 +2372,15 @@
       },
       "sameCityCrossService": {
         "shingles": 324,
-        "maxSimilarity": 0.624,
-        "mostSimilarTo": "/elder-care/ahmedabad/",
+        "maxSimilarity": 0.619,
+        "mostSimilarTo": "/patient-care/ahmedabad/",
         "uniqueShare": 0.241,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.903 with /babysitter-nanny/pune/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/ahmedabad/ (0.624)",
+        "Template overlap high with /patient-care/ahmedabad/ (0.619)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2326,7 +2396,7 @@
       "metaDescription": "Find an elder care attendant in Mumbai, Thane and Navi Mumbai for company, mobility help and daily routines at home. Contact attendants directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 580,
+      "wordCount": 594,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -2343,25 +2413,25 @@
         "Most housing societies register household staff at the gate before they start. Ask your…",
         "Many older buildings have no lift. If the person being cared for lives on an upper floo…"
       ],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": {
-        "shingles": 419,
-        "maxSimilarity": 0.716,
+        "shingles": 433,
+        "maxSimilarity": 0.725,
         "mostSimilarTo": "/elder-care/kolkata/",
-        "uniqueShare": 0.224,
+        "uniqueShare": 0.217,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 405,
-        "maxSimilarity": 0.713,
+        "shingles": 419,
+        "maxSimilarity": 0.68,
         "mostSimilarTo": "/patient-care/mumbai/",
-        "uniqueShare": 0.128,
+        "uniqueShare": 0.167,
         "risk": "high"
       },
       "readiness": "REVIEW",
       "reasons": [
-        "Doorway risk high (similarity 0.716 with /elder-care/kolkata/)",
-        "Template overlap high with /patient-care/mumbai/ (0.713)",
+        "Doorway risk high (similarity 0.725 with /elder-care/kolkata/)",
+        "Template overlap high with /patient-care/mumbai/ (0.68)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2377,7 +2447,7 @@
       "metaDescription": "Find an elder care attendant in Delhi, Gurugram and Noida for company, mobility help and daily routines at home. Contact attendants directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 494,
+      "wordCount": 508,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -2393,25 +2463,25 @@
       "differentiationNotes": [
         "RWAs and gated societies usually issue a pass for household staff. Check what your RWA …"
       ],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": {
-        "shingles": 335,
-        "maxSimilarity": 0.819,
+        "shingles": 349,
+        "maxSimilarity": 0.826,
         "mostSimilarTo": "/elder-care/pune/",
-        "uniqueShare": 0.11,
+        "uniqueShare": 0.106,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 321,
-        "maxSimilarity": 0.671,
+        "shingles": 335,
+        "maxSimilarity": 0.632,
         "mostSimilarTo": "/patient-care/delhi-ncr/",
-        "uniqueShare": 0.162,
+        "uniqueShare": 0.209,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.819 with /elder-care/pune/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /patient-care/delhi-ncr/ (0.671)",
+        "Near-duplicate of other city pages (similarity 0.826 with /elder-care/pune/) and only 1 local note — no genuine local information to add",
+        "Template overlap high with /patient-care/delhi-ncr/ (0.632)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2427,7 +2497,7 @@
       "metaDescription": "Find an elder care attendant in Bengaluru for company, mobility help and daily routines at home. Contact attendants directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 456,
+      "wordCount": 470,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -2443,25 +2513,25 @@
       "differentiationNotes": [
         "Apartment complexes typically register household staff at security and may ask for a ph…"
       ],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": {
-        "shingles": 320,
-        "maxSimilarity": 0.919,
+        "shingles": 334,
+        "maxSimilarity": 0.922,
         "mostSimilarTo": "/elder-care/chennai/",
-        "uniqueShare": 0.034,
+        "uniqueShare": 0.033,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 309,
-        "maxSimilarity": 0.651,
+        "shingles": 323,
+        "maxSimilarity": 0.613,
         "mostSimilarTo": "/patient-care/bengaluru/",
-        "uniqueShare": 0.168,
+        "uniqueShare": 0.217,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.919 with /elder-care/chennai/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /patient-care/bengaluru/ (0.651)",
+        "Near-duplicate of other city pages (similarity 0.922 with /elder-care/chennai/) and only 1 local note — no genuine local information to add",
+        "Template overlap high with /patient-care/bengaluru/ (0.613)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2477,7 +2547,7 @@
       "metaDescription": "Find an elder care attendant in Hyderabad and Secunderabad for company, mobility help and daily routines at home. Contact attendants directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 458,
+      "wordCount": 472,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -2493,25 +2563,25 @@
       "differentiationNotes": [
         "Gated communities usually register household staff and may issue ID cards or app-based …"
       ],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": {
-        "shingles": 319,
-        "maxSimilarity": 0.89,
+        "shingles": 333,
+        "maxSimilarity": 0.895,
         "mostSimilarTo": "/elder-care/pune/",
-        "uniqueShare": 0.056,
+        "uniqueShare": 0.054,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 305,
-        "maxSimilarity": 0.722,
+        "shingles": 319,
+        "maxSimilarity": 0.676,
         "mostSimilarTo": "/patient-care/hyderabad/",
-        "uniqueShare": 0.157,
+        "uniqueShare": 0.201,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.89 with /elder-care/pune/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /patient-care/hyderabad/ (0.722)",
+        "Near-duplicate of other city pages (similarity 0.895 with /elder-care/pune/) and only 1 local note — no genuine local information to add",
+        "Template overlap high with /patient-care/hyderabad/ (0.676)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2527,7 +2597,7 @@
       "metaDescription": "Find an elder care attendant in Chennai for company, mobility help and daily routines at home. Contact attendants directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 457,
+      "wordCount": 471,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -2543,25 +2613,25 @@
       "differentiationNotes": [
         "Apartment associations often keep a register of household staff, and some ask for a pho…"
       ],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": {
-        "shingles": 321,
-        "maxSimilarity": 0.919,
+        "shingles": 335,
+        "maxSimilarity": 0.922,
         "mostSimilarTo": "/elder-care/bengaluru/",
-        "uniqueShare": 0.044,
+        "uniqueShare": 0.042,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 310,
-        "maxSimilarity": 0.726,
+        "shingles": 324,
+        "maxSimilarity": 0.681,
         "mostSimilarTo": "/patient-care/chennai/",
-        "uniqueShare": 0.155,
+        "uniqueShare": 0.198,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.919 with /elder-care/bengaluru/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /patient-care/chennai/ (0.726)",
+        "Near-duplicate of other city pages (similarity 0.922 with /elder-care/bengaluru/) and only 1 local note — no genuine local information to add",
+        "Template overlap high with /patient-care/chennai/ (0.681)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2577,7 +2647,7 @@
       "metaDescription": "Find an elder care attendant in Pune and Pimpri-Chinchwad for company, mobility help and daily routines at home. Contact attendants directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 458,
+      "wordCount": 472,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -2593,25 +2663,25 @@
       "differentiationNotes": [
         "Large housing societies, especially in newer areas, usually register household staff at…"
       ],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": {
-        "shingles": 318,
-        "maxSimilarity": 0.899,
+        "shingles": 332,
+        "maxSimilarity": 0.903,
         "mostSimilarTo": "/elder-care/ahmedabad/",
-        "uniqueShare": 0.05,
+        "uniqueShare": 0.048,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 304,
-        "maxSimilarity": 0.721,
+        "shingles": 318,
+        "maxSimilarity": 0.676,
         "mostSimilarTo": "/patient-care/pune/",
-        "uniqueShare": 0.158,
+        "uniqueShare": 0.201,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.899 with /elder-care/ahmedabad/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /patient-care/pune/ (0.721)",
+        "Near-duplicate of other city pages (similarity 0.903 with /elder-care/ahmedabad/) and only 1 local note — no genuine local information to add",
+        "Template overlap high with /patient-care/pune/ (0.676)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2627,7 +2697,7 @@
       "metaDescription": "Find an elder care attendant in Kolkata, Salt Lake and New Town for company, mobility help and daily routines at home. Contact attendants directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 504,
+      "wordCount": 518,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -2644,25 +2714,25 @@
         "Apartment buildings and housing complexes often register household staff and may ask fo…",
         "Many older houses have steep stairs and no lift. If the person being cared for is on an…"
       ],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": {
-        "shingles": 355,
-        "maxSimilarity": 0.786,
+        "shingles": 369,
+        "maxSimilarity": 0.793,
         "mostSimilarTo": "/elder-care/ahmedabad/",
-        "uniqueShare": 0.076,
+        "uniqueShare": 0.073,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 341,
-        "maxSimilarity": 0.747,
+        "shingles": 355,
+        "maxSimilarity": 0.705,
         "mostSimilarTo": "/patient-care/kolkata/",
-        "uniqueShare": 0.141,
+        "uniqueShare": 0.18,
         "risk": "high"
       },
       "readiness": "REVIEW",
       "reasons": [
-        "Doorway risk high (similarity 0.786 with /elder-care/ahmedabad/)",
-        "Template overlap high with /patient-care/kolkata/ (0.747)",
+        "Doorway risk high (similarity 0.793 with /elder-care/ahmedabad/)",
+        "Template overlap high with /patient-care/kolkata/ (0.705)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2678,7 +2748,7 @@
       "metaDescription": "Find an elder care attendant in Ahmedabad and Gandhinagar for company, mobility help and daily routines at home. Contact attendants directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 460,
+      "wordCount": 474,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -2694,25 +2764,25 @@
       "differentiationNotes": [
         "Housing societies often register household staff at the gate and may ask for a photo ID."
       ],
-      "internalLinks": 16,
+      "internalLinks": 17,
       "sameServiceCrossCity": {
-        "shingles": 320,
-        "maxSimilarity": 0.899,
+        "shingles": 334,
+        "maxSimilarity": 0.903,
         "mostSimilarTo": "/elder-care/pune/",
-        "uniqueShare": 0.034,
+        "uniqueShare": 0.033,
         "risk": "high"
       },
       "sameCityCrossService": {
-        "shingles": 306,
-        "maxSimilarity": 0.723,
+        "shingles": 320,
+        "maxSimilarity": 0.677,
         "mostSimilarTo": "/patient-care/ahmedabad/",
-        "uniqueShare": 0.157,
+        "uniqueShare": 0.2,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
-        "Near-duplicate of other city pages (similarity 0.899 with /elder-care/pune/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /patient-care/ahmedabad/ (0.723)",
+        "Near-duplicate of other city pages (similarity 0.903 with /elder-care/pune/) and only 1 local note — no genuine local information to add",
+        "Template overlap high with /patient-care/ahmedabad/ (0.677)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2756,15 +2826,15 @@
       },
       "sameCityCrossService": {
         "shingles": 443,
-        "maxSimilarity": 0.713,
+        "maxSimilarity": 0.68,
         "mostSimilarTo": "/elder-care/mumbai/",
-        "uniqueShare": 0.124,
+        "uniqueShare": 0.133,
         "risk": "high"
       },
       "readiness": "REVIEW",
       "reasons": [
         "Doorway risk high (similarity 0.667 with /patient-care/kolkata/)",
-        "Template overlap high with /elder-care/mumbai/ (0.713)",
+        "Template overlap high with /elder-care/mumbai/ (0.68)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2807,15 +2877,15 @@
       },
       "sameCityCrossService": {
         "shingles": 349,
-        "maxSimilarity": 0.671,
+        "maxSimilarity": 0.632,
         "mostSimilarTo": "/elder-care/delhi-ncr/",
-        "uniqueShare": 0.14,
+        "uniqueShare": 0.152,
         "risk": "high"
       },
       "readiness": "REVIEW",
       "reasons": [
         "Doorway risk high (similarity 0.767 with /patient-care/pune/)",
-        "Template overlap high with /elder-care/delhi-ncr/ (0.671)",
+        "Template overlap high with /elder-care/delhi-ncr/ (0.632)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2858,15 +2928,15 @@
       },
       "sameCityCrossService": {
         "shingles": 343,
-        "maxSimilarity": 0.651,
+        "maxSimilarity": 0.613,
         "mostSimilarTo": "/elder-care/bengaluru/",
-        "uniqueShare": 0.149,
+        "uniqueShare": 0.16,
         "risk": "high"
       },
       "readiness": "REVIEW",
       "reasons": [
         "Doorway risk high (similarity 0.823 with /patient-care/chennai/)",
-        "Template overlap high with /elder-care/bengaluru/ (0.651)",
+        "Template overlap high with /elder-care/bengaluru/ (0.613)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2908,15 +2978,15 @@
       },
       "sameCityCrossService": {
         "shingles": 308,
-        "maxSimilarity": 0.722,
+        "maxSimilarity": 0.676,
         "mostSimilarTo": "/elder-care/hyderabad/",
-        "uniqueShare": 0.166,
+        "uniqueShare": 0.179,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.891 with /patient-care/pune/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/hyderabad/ (0.722)",
+        "Template overlap high with /elder-care/hyderabad/ (0.676)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -2958,15 +3028,15 @@
       },
       "sameCityCrossService": {
         "shingles": 313,
-        "maxSimilarity": 0.726,
+        "maxSimilarity": 0.681,
         "mostSimilarTo": "/elder-care/chennai/",
-        "uniqueShare": 0.163,
+        "uniqueShare": 0.176,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.823 with /patient-care/bengaluru/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/chennai/ (0.726)",
+        "Template overlap high with /elder-care/chennai/ (0.681)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -3008,15 +3078,15 @@
       },
       "sameCityCrossService": {
         "shingles": 307,
-        "maxSimilarity": 0.721,
+        "maxSimilarity": 0.676,
         "mostSimilarTo": "/elder-care/pune/",
-        "uniqueShare": 0.166,
+        "uniqueShare": 0.179,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.9 with /patient-care/ahmedabad/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/pune/ (0.721)",
+        "Template overlap high with /elder-care/pune/ (0.676)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -3059,15 +3129,15 @@
       },
       "sameCityCrossService": {
         "shingles": 344,
-        "maxSimilarity": 0.747,
+        "maxSimilarity": 0.705,
         "mostSimilarTo": "/elder-care/kolkata/",
-        "uniqueShare": 0.148,
+        "uniqueShare": 0.16,
         "risk": "high"
       },
       "readiness": "REVIEW",
       "reasons": [
         "Doorway risk high (similarity 0.787 with /patient-care/ahmedabad/)",
-        "Template overlap high with /elder-care/kolkata/ (0.747)",
+        "Template overlap high with /elder-care/kolkata/ (0.705)",
         "Composed page: no hand-written local copy"
       ]
     },
@@ -3109,15 +3179,15 @@
       },
       "sameCityCrossService": {
         "shingles": 309,
-        "maxSimilarity": 0.723,
+        "maxSimilarity": 0.677,
         "mostSimilarTo": "/elder-care/ahmedabad/",
-        "uniqueShare": 0.165,
+        "uniqueShare": 0.178,
         "risk": "high"
       },
       "readiness": "HOLD",
       "reasons": [
         "Near-duplicate of other city pages (similarity 0.9 with /patient-care/pune/) and only 1 local note — no genuine local information to add",
-        "Template overlap high with /elder-care/ahmedabad/ (0.723)",
+        "Template overlap high with /elder-care/ahmedabad/ (0.677)",
         "Composed page: no hand-written local copy"
       ]
     },
