@@ -6,7 +6,6 @@
 | `/hi/jobs/` | Hindi | `src/data/helper-jobs.ts` (`hi`) |
 | `/mr/jobs/` | Marathi | `src/data/helper-jobs.ts` (`mr`) |
 | `/kn/jobs/` | Kannada | `src/data/helper-jobs.ts` (`kn`) |
-
 | `/hi/jobs/cook/` | Hindi | `src/data/helper-work.ts` (cooking work) |
 | `/hi/jobs/care/` | Hindi | `src/data/helper-work.ts` (children and older people) |
 
@@ -16,7 +15,7 @@ mostly restaurant job adverts for these Hindi searches. Add a page like this in 
 written by, or read by, a native speaker. No city versions.
 
 These pages are for people looking for domestic work. The one action is installing **MeeHelp Partner** from Google Play.
-All four have `publishStatus: "review"`, so production and release-review build none of them and link to none of them.
+All six have `publishStatus: "review"`, so production and release-review build none of them and link to none of them.
 They exist only in development and preview builds, which are `noindex`.
 
 ## Rules
