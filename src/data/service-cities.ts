@@ -29,6 +29,11 @@ const handwritten: Record<string, Partial<ServiceCityContent>> = {
     ],
     localFaqs: [
       {
+        question: "Is MeeHelp a maid agency in Mumbai?",
+        answer:
+          "No. MeeHelp is an app where you see helpers near your building, contact them yourself with a contact plan and hire the one you choose. There is no placement agency fee, and you agree the salary with the helper.",
+      },
+      {
         question: "What time do maids in Mumbai usually come?",
         answer:
           "Many part-time helpers work early-morning and late-morning slots across several homes. Agree a fixed time with the helper when you speak to them, and choose hours in the app that match it.",
@@ -61,6 +66,11 @@ const handwritten: Record<string, Partial<ServiceCityContent>> = {
       "Separate hours agreed for each floor, so the salary reflects the work",
     ],
     localFaqs: [
+      {
+        question: "Is MeeHelp a maid agency in Delhi, Gurgaon or Noida?",
+        answer:
+          "No. In the MeeHelp app you look at helpers near your address, buy a contact plan, and call the ones you like. Nobody is sent to you by an agency. There is no placement agency fee, and the salary is between you and the helper.",
+      },
       {
         question: "Can a maid clean a multi-floor independent house?",
         answer:
@@ -104,6 +114,11 @@ const handwritten: Record<string, Partial<ServiceCityContent>> = {
       "A live-in helper when someone is needed through the day",
     ],
     localFaqs: [
+      {
+        question: "Do I need a maid agency in Bangalore to find help?",
+        answer:
+          "Not with MeeHelp. You search near your apartment in the app, use a contact plan to speak to helpers, and hire directly. There is no placement agency fee. Ask about experience and see the original ID yourself before the first day.",
+      },
       {
         question: "Can one maid do both cooking and cleaning?",
         answer:

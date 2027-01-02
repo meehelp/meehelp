@@ -147,9 +147,9 @@ city pages: city-page similarity is essentially unchanged, and near-duplicate ci
 
 | Page | Prop. | Words | Evidence | Unsupported | Local notes | Cross-city sim. | Cross-service sim. | Title/meta unique | Links | Readiness |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `/maid/mumbai/` | marketplace | 687 | 5 | 0 | 3 + hand-written | 0.354 (low) | 0.358 (low) | yes | 19 | **READY** |
-| `/maid/delhi-ncr/` | marketplace | 766 | 5 | 0 | 3 + hand-written | 0.321 (low) | 0.349 (low) | yes | 19 | **READY** |
-| `/maid/bengaluru/` | marketplace | 670 | 5 | 0 | 2 + hand-written | 0.378 (low) | 0.391 (low) | yes | 19 | **READY** |
+| `/maid/mumbai/` | marketplace | 733 | 5 | 0 | 3 + hand-written | 0.331 (low) | 0.338 (low) | yes | 19 | **READY** |
+| `/maid/delhi-ncr/` | marketplace | 821 | 5 | 0 | 3 + hand-written | 0.297 (low) | 0.323 (low) | yes | 19 | **READY** |
+| `/maid/bengaluru/` | marketplace | 722 | 5 | 0 | 2 + hand-written | 0.347 (low) | 0.362 (low) | yes | 19 | **READY** |
 | `/maid/hyderabad/` | marketplace | 496 | 5 | 0 | 2 | 0.836 (high) | 0.57 (medium) | yes | 18 | **REVIEW** |
 | `/maid/chennai/` | marketplace | 474 | 5 | 0 | 1 | 0.824 (high) | 0.625 (high) | yes | 18 | **HOLD** |
 | `/maid/pune/` | marketplace | 523 | 5 | 0 | 2 | 0.79 (high) | 0.533 (medium) | yes | 18 | **REVIEW** |

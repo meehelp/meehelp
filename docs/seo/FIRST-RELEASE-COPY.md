@@ -2363,6 +2363,10 @@ MeeHelp reviews the helper's Aadhaar document to check their identity. It is not
 
 ### Maid in Mumbai: frequently asked questions
 
+**Q: Is MeeHelp a maid agency in Mumbai?**
+
+No. MeeHelp is an app where you see helpers near your building, contact them yourself with a contact plan and hire the one you choose. There is no placement agency fee, and you agree the salary with the helper.
+
 **Q: What time do maids in Mumbai usually come?**
 
 Many part-time helpers work early-morning and late-morning slots across several homes. Agree a fixed time with the helper when you speak to them, and choose hours in the app that match it.
@@ -2441,6 +2445,10 @@ Home plans give you 10, 15, 20 helper contacts — from ₹499 for 10 contacts, 
 MeeHelp reviews the helper's Aadhaar document to check their identity. It is not a police verification or a background check, and MeeHelp does not separately check where the helper lives — so follow the tips below as well.
 
 ### Maid in Delhi NCR: frequently asked questions
+
+**Q: Is MeeHelp a maid agency in Delhi, Gurgaon or Noida?**
+
+No. In the MeeHelp app you look at helpers near your address, buy a contact plan, and call the ones you like. Nobody is sent to you by an agency. There is no placement agency fee, and the salary is between you and the helper.
 
 **Q: Can a maid clean a multi-floor independent house?**
 

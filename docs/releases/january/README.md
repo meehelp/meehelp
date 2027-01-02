@@ -28,12 +28,14 @@ On 1 January 2027 all 25 public files were still the 19 October version, so the 
 | File | Change |
 | --- | --- |
 | `/maid-salary/mumbai/` | New page |
-| `/maid/mumbai/` | One link to the pay guide |
+| `/maid/mumbai/` | One link to the pay guide. One new answer: is MeeHelp a maid agency in Mumbai? |
 | `/maid/` | One answer about full-time and 24-hour help |
-| `/maid/delhi-ncr/` | Two answers: finding a full-time maid in Delhi, Noida or Gurgaon, and what a maid there charges. No amount is stated |
+| `/maid/delhi-ncr/` | Three answers: finding a full-time maid in Delhi, Noida or Gurgaon, what a maid there charges (no amount is stated), and is MeeHelp a maid agency there? |
 | `/sitemap.xml` | 16 addresses instead of 15 |
 
-Nothing else. The rollback holds the corrected `/maid/`, `/maid/mumbai/` and `/maid/delhi-ncr/`, the 15-address sitemap, and
+Nothing else. The two "maid agency" answers came with the business's reviewed package and were added to this branch on
+2 January 2027. The business still has to approve their text. The same kind of answer on `/maid/bengaluru/` is not in this
+release. The rollback holds the corrected `/maid/`, `/maid/mumbai/` and `/maid/delhi-ncr/`, the 15-address sitemap, and
 removes the pay guide.
 
 ### Why the homepage is not in the list
@@ -62,6 +64,7 @@ Its production build also contains work that is not approved for January:
 - [ ] The corrected download bar style is in all four release pages **and** in the three rollback pages
 - [ ] The pay guide has no year in its title, headline, description or table heading
 - [ ] The business has approved the Mumbai pay ranges for release
+- [ ] The business has approved the two "maid agency" answers, or they are left out of the build
 - [ ] The build used the Analytics measurement ID. Without it the pages lose their Analytics tag without any warning
 - [ ] No link leads to `/one-time-cleaning/` or to another unpublished page
 - [ ] `/maid/mumbai/` links to the pay guide, and the guide links back

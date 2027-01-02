@@ -422,7 +422,7 @@ Key approved claims:
 | Main CTA | Find a maid |
 | Canonical / robots | self-referencing · `noindex, nofollow, noarchive` |
 | Schema types | BreadcrumbList, Service |
-| Word count (main) | 626 |
+| Word count (main) | 672 |
 | Internal links (in main content) | 6: `/`, `/cook/mumbai/`, `/maid-salary/mumbai/`, `/maid/`, `/maid/delhi-ncr/`, `/pricing/` |
 | Evidence IDs | `cat.helper-categories`, `cov.address-check`, `mkt.contact`, `mkt.full-time-live-in`, `mkt.part-time-hours` |
 | Approval status | Approved |
@@ -447,7 +447,7 @@ Key approved claims:
 | Main CTA | Find a maid |
 | Canonical / robots | self-referencing · `noindex, nofollow, noarchive` |
 | Schema types | BreadcrumbList, Service |
-| Word count (main) | 687 |
+| Word count (main) | 742 |
 | Internal links (in main content) | 4: `/`, `/maid/`, `/maid/mumbai/`, `/pricing/` |
 | Evidence IDs | `cat.helper-categories`, `cov.address-check`, `mkt.contact`, `mkt.full-time-live-in`, `mkt.part-time-hours` |
 | Approval status | Approved |

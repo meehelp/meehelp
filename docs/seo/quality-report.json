@@ -974,7 +974,7 @@
       "metaDescription": "Find a part-time or live-in maid in Mumbai, Thane or Navi Mumbai for cleaning, dishes and laundry. See helpers near your building on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 687,
+      "wordCount": 733,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -995,17 +995,17 @@
       ],
       "internalLinks": 19,
       "sameServiceCrossCity": {
-        "shingles": 557,
-        "maxSimilarity": 0.354,
+        "shingles": 603,
+        "maxSimilarity": 0.331,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.515,
+        "uniqueShare": 0.534,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 550,
-        "maxSimilarity": 0.358,
+        "shingles": 595,
+        "maxSimilarity": 0.338,
         "mostSimilarTo": "/patient-care/mumbai/",
-        "uniqueShare": 0.511,
+        "uniqueShare": 0.548,
         "risk": "low"
       },
       "readiness": "READY",
@@ -1023,7 +1023,7 @@
       "metaDescription": "Find a maid in Delhi, Gurugram or Noida for daily cleaning, dishes and laundry. Part-time or live-in house help near you through the MeeHelp app.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 766,
+      "wordCount": 821,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1044,17 +1044,17 @@
       ],
       "internalLinks": 19,
       "sameServiceCrossCity": {
-        "shingles": 614,
-        "maxSimilarity": 0.321,
+        "shingles": 669,
+        "maxSimilarity": 0.297,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.552,
+        "uniqueShare": 0.572,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 605,
-        "maxSimilarity": 0.349,
+        "shingles": 659,
+        "maxSimilarity": 0.323,
         "mostSimilarTo": "/patient-care/delhi-ncr/",
-        "uniqueShare": 0.545,
+        "uniqueShare": 0.583,
         "risk": "low"
       },
       "readiness": "READY",
@@ -1072,7 +1072,7 @@
       "metaDescription": "Find a maid in Bangalore for cleaning, cooking or both, part-time or live-in. See helpers near your apartment and contact them directly on MeeHelp.",
       "uniqueTitle": true,
       "uniqueMeta": true,
-      "wordCount": 670,
+      "wordCount": 722,
       "factualEvidenceCount": 5,
       "evidenceIds": [
         "cat.helper-categories",
@@ -1092,17 +1092,17 @@
       ],
       "internalLinks": 19,
       "sameServiceCrossCity": {
-        "shingles": 542,
-        "maxSimilarity": 0.378,
+        "shingles": 594,
+        "maxSimilarity": 0.347,
         "mostSimilarTo": "/maid/ahmedabad/",
-        "uniqueShare": 0.491,
+        "uniqueShare": 0.53,
         "risk": "low"
       },
       "sameCityCrossService": {
-        "shingles": 532,
-        "maxSimilarity": 0.391,
+        "shingles": 583,
+        "maxSimilarity": 0.362,
         "mostSimilarTo": "/patient-care/bengaluru/",
-        "uniqueShare": 0.526,
+        "uniqueShare": 0.568,
         "risk": "low"
       },
       "readiness": "READY",
@@ -1448,7 +1448,7 @@
         "shingles": 626,
         "maxSimilarity": 0.349,
         "mostSimilarTo": "/patient-care/delhi-ncr/",
-        "uniqueShare": 0.578,
+        "uniqueShare": 0.577,
         "risk": "low"
       },
       "readiness": "READY",
