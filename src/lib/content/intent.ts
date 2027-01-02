@@ -48,6 +48,10 @@ export function buildIntentMap(stage: SiteStage = siteStage): IntentEntry[] {
       const t = helperJobsIntents[route.page.lang];
       return { ...base, service: null, city: null, ...t, supportingKeywords: [...t.supportingKeywords], h1: route.page.hero.headline };
     }
+    if (route.kind === "work") {
+      const t = route.page.intent;
+      return { ...base, service: null, city: null, ...t, supportingKeywords: [...t.supportingKeywords], h1: route.page.headline };
+    }
     if (route.kind === "product") {
       const t = productIntents[route.product.slug];
       return { ...base, service: route.service.slug, city: null, ...t, supportingKeywords: [...t.supportingKeywords], h1: route.product.headline };

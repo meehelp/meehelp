@@ -228,7 +228,7 @@ for (const row of rows) {
       review.push(`Overlaps another hub (${row.sameCityCrossService.mostSimilarTo}, ${row.sameCityCrossService.maxSimilarity})`);
   }
   for (const q of blockingQuestions[key] ?? []) if (!hold.some((h) => h.includes(q))) review.push(`Waiting on ${q}: ${openQuestions.find((x) => x.id === q)?.question}`);
-  if (row.kind === "jobs" && row.status !== "published") review.push("Helper recruitment page: open checks in docs/seo/HELPER-JOBS.md before publishing");
+  if ((row.kind === "jobs" || row.kind === "work") && row.status !== "published") review.push("Helper recruitment page: open checks in docs/seo/HELPER-JOBS.md before publishing");
   if (!row.uniqueTitle) hold.push("Duplicate title");
   if (!row.uniqueMeta) hold.push("Duplicate meta description");
   if (row.internalLinks < MIN_INTERNAL_LINKS) review.push(`Only ${row.internalLinks} internal links`);

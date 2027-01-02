@@ -12,6 +12,7 @@ import type { HelperJobsPage } from "@/data/helper-jobs";
 import Breadcrumbs from "@/components/layout/Breadcrumbs.astro";
 import JsonLd from "@/components/seo/JsonLd.astro";
 import { fillHelperText, getBuiltHelperJobs, helperExample as ex } from "@/lib/content/helper-jobs";
+import { getBuiltHelperWork } from "@/lib/content/helper-work";
 import { rupees } from "@/lib/content/salary-guides";
 import { helperEvidence as ev, helperFigures as f } from "@/data/helper-jobs";
 import { webPageSchema } from "@/lib/seo/schema";
@@ -27,6 +28,7 @@ const { page } = Astro.props;
 const t = (text: string) => fillHelperText(page.lang, text);
 const { hero, earnings, work, start, charges, ways, faqs, apps, closing, ui } = page;
 const lastPoint = hero.points.length - 1;
+const workPages = getBuiltHelperWork().filter((p) => p.lang === page.lang);
 const otherLanguages = getBuiltHelperJobs().filter((p) => p.lang !== page.lang);
 ---
 
@@ -89,6 +91,7 @@ const otherLanguages = getBuiltHelperJobs().filter((p) => p.lang !== page.lang);
             }
           </ul>
         </MoreDetails>
+        {workPages.length > 0 ? <ul class="helper-list">{workPages.map((p) => <li><a href={p.path}>{p.linkText}</a></li>)}</ul> : null}
       </div>
       <img class="helper-work__image" src={childcare.src} width={childcare.width} height={childcare.height} alt={work.imageAlt} loading="lazy" decoding="async" />
     </div>

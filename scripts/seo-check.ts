@@ -125,6 +125,9 @@ const guideByPath = new Map(salaryGuides.map((g) => [salaryGuidePath(g), g]));
 const { helperJobsPages, helperFigures } = await import("@/data/helper-jobs");
 const { fillHelperText, helperHreflang, helperRupeeFigures } = await import("@/lib/content/helper-jobs");
 const helperByPath = new Map(helperJobsPages.map((p) => [p.path, p]));
+const { helperWorkPages } = await import("@/data/helper-work");
+const { mainHelperPage } = await import("@/lib/content/helper-work");
+const workByPath = new Map(helperWorkPages.map((p) => [p.path, p]));
 const ctaUsage = new Map<string, number>();
 
 /** Visible text of an element: scripts/styles removed, and optionally nested [data-model] blocks removed. */
@@ -221,6 +224,22 @@ function checkHelperPage(page: string, p: (typeof helperJobsPages)[number], root
   const expected = helperHreflang().map((l) => `${l.hreflang} ${l.href}`);
   if (found.join("|") !== expected.join("|")) error(page, `hreflang set is wrong: ${found.join(", ")}`);
   for (const l of helperJobsPages) if (routeByPath.has(l.path) && !body.querySelector(`.helper-lang a[href="${l.path}"]`)) error(page, `Language switch is missing ${l.path}`);
+}
+
+/** Rules for the pages about one kind of work (see the header of src/data/helper-work.ts). */
+function checkHelperWorkPage(page: string, p: (typeof helperWorkPages)[number], root: HTMLElement, body: HTMLElement, visible: string) {
+  const main = mainHelperPage(p);
+  const amount = `${visible} ${p.seo.title} ${p.seo.description}`.match(/[₹%]/);
+  if (amount) error(page, "A page about one kind of work must not show amounts");
+  const promise = visible.match(guards.helperPromisePattern) ?? visible.match(guards.helperOwnHoursPattern);
+  if (promise) error(page, `Income, job or own-hours promise on a helper page: "${promise[0]}"`);
+  if (!body.querySelector(`.helper-hero a[href="${main.path}#charges"]`)) error(page, "Hero must link to the charges on the main helper page");
+  const stores = root.querySelectorAll('a[href*="play.google.com"], a[href*="apps.apple.com"]').map((a) => a.getAttribute("href") ?? "");
+  if (stores.length === 0) error(page, "Helper page has no MeeHelp Partner download link");
+  for (const s of stores) if (!s.includes("id=com.aletia.mee_help_business&")) error(page, `Helper page links to another app: ${s}`);
+  if (root.querySelector('meta[name="apple-itunes-app"]')) error(page, "Helper page shows the customer app's iOS banner");
+  if (root.querySelector("html")?.getAttribute("lang") !== main.htmlLang) error(page, `html lang must be ${main.htmlLang}`);
+  if (root.querySelector('link[rel="alternate"][hreflang]')) error(page, "No other language version exists, so no hreflang");
 }
 
 function checkPage(page: string, html: string, expectIndexable: boolean, isNotFound = false) {
@@ -377,7 +396,9 @@ function checkPage(page: string, html: string, expectIndexable: boolean, isNotFo
     if (!body.querySelector("[data-salary-disclosure]")) error(page, "Salary disclosure must be rendered below the table");
     if (stage === "production") for (const problem of salaryGuideProblems(guide)) error(page, `Salary guide cannot be published: ${problem}`);
   }
+  const work = workByPath.get(page);
   if (helper) checkHelperPage(page, helper, root, body, visible);
+  else if (work) checkHelperWorkPage(page, work, root, body, visible);
   else if (body.querySelector('a[href*="com.aletia.mee_help_business"]')) error(page, "MeeHelp Partner link on a customer page");
   const prices = guide || helper ? [] : (visible.match(guards.priceStringPattern) ?? []);
   for (const price of prices) {

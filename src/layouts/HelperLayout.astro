@@ -16,10 +16,13 @@ import type { PageMeta } from "@/lib/seo/metadata";
 
 interface Props {
   meta: PageMeta;
+  /** The main helper page of this language: its labels are used in the header and footer. */
   page: HelperJobsPage;
+  /** Page for one kind of work (src/data/helper-work.ts): the charges are on the main page then. */
+  workPage?: boolean;
 }
 
-const { meta, page } = Astro.props;
+const { meta, page, workPage = false } = Astro.props;
 const languages = getBuiltHelperJobs();
 const year = new Date().getFullYear();
 ---
@@ -45,7 +48,7 @@ const year = new Date().getFullYear();
             {
               languages.map((l) => (
                 <li>
-                  <a href={l.path} lang={l.lang} hreflang={l.lang} aria-current={l.lang === page.lang ? "page" : undefined}>
+                  <a href={l.path} lang={l.lang} hreflang={l.lang} aria-current={l.lang === page.lang && !workPage ? "page" : undefined}>
                     {l.languageName}
                   </a>
                 </li>
@@ -63,7 +66,7 @@ const year = new Date().getFullYear();
         <p>
           {page.ui.familyPrompt} <a href="/">{page.ui.familyLink}</a>
         </p>
-        <p><a href="#charges">{page.hero.chargesLink}</a></p>
+        <p><a href={workPage ? `${page.path}#charges` : "#charges"}>{page.hero.chargesLink}</a></p>
         <p><a href="/privacy-policy/" hreflang="en">{page.ui.privacy}</a></p>
         <p>© {year} {business.legalName ?? business.brandName}</p>
       </div>

@@ -1,0 +1,102 @@
+---
+/**
+ * Page for one kind of helper work (/hi/jobs/cook/). All copy comes from
+ * src/data/helper-work.ts; labels and the charges link come from the main helper
+ * page of the same language. Advice is visible, questions fold (native <details>).
+ */
+import cooks from "@/assets/helper-jobs/helper-cooks.webp";
+import childcare from "@/assets/helper-jobs/helper-childcare.webp";
+import type { HelperJobsPage } from "@/data/helper-jobs";
+import type { HelperWorkPage } from "@/data/helper-work";
+import Breadcrumbs from "@/components/layout/Breadcrumbs.astro";
+import JsonLd from "@/components/seo/JsonLd.astro";
+import { getBuiltHelperWork } from "@/lib/content/helper-work";
+import { webPageSchema } from "@/lib/seo/schema";
+import MoreDetails from "./MoreDetails.astro";
+import PartnerButton from "./PartnerButton.astro";
+
+interface Props {
+  page: HelperWorkPage;
+  /** The main helper page in the same language. */
+  main: HelperJobsPage;
+}
+
+const { page, main } = Astro.props;
+const image = page.image === "cooks" ? cooks : childcare;
+const evidence = page.evidence.join(",");
+const others = getBuiltHelperWork().filter((p) => p.lang === page.lang && p.slug !== page.slug);
+---
+
+<JsonLd data={webPageSchema({ path: page.path, name: page.seo.title, description: page.seo.description, inLanguage: main.htmlLang })} />
+
+<section class="helper-hero" data-evidence={evidence}>
+  <div class="container helper-hero__inner">
+    <div class="helper-hero__copy">
+      <h1>{page.headline}</h1>
+      {page.answer.map((a) => <p>{a}</p>)}
+      <PartnerButton page={main} placement="hero" work={page.slug} />
+      <p class="helper-hero__charges">
+        {main.hero.chargesNote} <a href={`${main.path}#charges`}>{main.hero.chargesLink}</a>
+      </p>
+      <p class="helper-hero__need">{main.hero.requirement}</p>
+    </div>
+    <img class="helper-hero__image" src={image.src} width={image.width} height={image.height} alt={page.imageAlt} fetchpriority="high" />
+  </div>
+</section>
+
+<div class="helper-body">
+  {
+    page.sections.map((s, i) => (
+      <section id={s.id} class:list={["helper-section", { "helper-section--tint": i % 2 === 0 }]} aria-labelledby={`${s.id}-heading`}>
+        <div class="container">
+          <h2 id={`${s.id}-heading`}>{s.title}</h2>
+          {s.text ? <p class="helper-intro">{s.text}</p> : null}
+          <ul class="helper-list">{s.items.map((item) => <li>{item}</li>)}</ul>
+          {s.note ? <p class="helper-strong-note">{s.note}</p> : null}
+        </div>
+      </section>
+    ))
+  }
+
+  <section id="start" class="helper-section helper-section--warm" aria-labelledby="start-heading" data-evidence={evidence}>
+    <div class="container">
+      <h2 id="start-heading">{page.app.title}</h2>
+      <ol class="helper-list">{page.app.steps.map((s) => <li>{s}</li>)}</ol>
+      <p class="helper-strong-note">
+        {page.app.more} <a href={`${main.path}#charges`}>{main.hero.chargesLink}</a>
+      </p>
+      <div class="helper-steps__button">
+        <PartnerButton page={main} placement="steps" work={page.slug} />
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" class="helper-section helper-section--tint" aria-labelledby="questions-heading" data-evidence={evidence}>
+    <div class="container">
+      <h2 id="questions-heading">{page.faqs.title}</h2>
+      <div class="more-list">
+        {page.faqs.items.map((q) => <MoreDetails title={q.question}><p>{q.answer}</p></MoreDetails>)}
+      </div>
+      <ul class="helper-list">
+        <li><a href={main.path}>{main.hero.headline}</a></li>
+        {others.map((o) => <li><a href={o.path}>{o.linkText}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="helper-closing" aria-labelledby="closing-heading">
+    <div class="container">
+      <h2 id="closing-heading">{page.closing.title}</h2>
+      <p>{page.closing.text}</p>
+      <div class="helper-closing__button">
+        <PartnerButton page={main} placement="closing" work={page.slug} />
+      </div>
+    </div>
+  </section>
+
+  <div class="helper-sticky">
+    <PartnerButton page={main} placement="sticky" work={page.slug} />
+  </div>
+</div>
+
+<Breadcrumbs items={[{ name: "MeeHelp", path: "/" }, { name: main.breadcrumb, path: main.path }, { name: page.breadcrumb, path: page.path }]} />

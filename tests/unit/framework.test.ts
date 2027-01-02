@@ -75,7 +75,7 @@ test("getStaticPaths params round-trip to the same routes", () => {
       assert.notEqual(resolveRoute(segments, stage), null, `${stage}: ${segments.join("/")}`);
       return `/${segments.join("/")}/`;
     });
-    const expected = getSiteRoutes(stage).filter((r) => r.kind !== "home" && r.kind !== "jobs").map((r) => r.path);
+    const expected = getSiteRoutes(stage).filter((r) => r.kind !== "home" && r.kind !== "jobs" && r.kind !== "work").map((r) => r.path);
     assert.deepEqual(fromParams.sort(), expected.sort(), stage);
   }
 });

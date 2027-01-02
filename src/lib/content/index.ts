@@ -16,6 +16,7 @@ import { siteStage, type SiteStage } from "@/lib/site";
 import { arePricesPublishable } from "@/lib/pricing";
 import { composeServiceCity } from "./compose";
 import { getBuiltHelperJobs } from "./helper-jobs";
+import { getBuiltHelperWork } from "./helper-work";
 import { homePath, localityPath, pricingPath, serviceCityPath, servicePath } from "./paths";
 import { availabilityStatus, combineStatus, confirmedStatus, isBuilt, isIndexable } from "./publishing";
 import { inStageScope } from "./release-scope";
@@ -165,7 +166,7 @@ export function getVisibleTestimonials(stage: SiteStage = siteStage): Testimonia
   return testimonials;
 }
 
-export type RouteKind = "home" | "service" | "service-city" | "locality" | "pricing" | "product" | "guide" | "hiring" | "jobs";
+export type RouteKind = "home" | "service" | "service-city" | "locality" | "pricing" | "product" | "guide" | "hiring" | "jobs" | "work";
 
 /** The pricing page is held in review until prices may be shown on production. */
 export function pricingPageStatus(stage: SiteStage = siteStage): PublishStatus {
@@ -272,6 +273,9 @@ export function getSiteRoutes(stage: SiteStage = siteStage): SiteRoute[] {
   // Helper recruitment pages (/jobs/, /hi/jobs/, /mr/jobs/, /kn/jobs/): in review until the business publishes them.
   for (const p of getBuiltHelperJobs(stage)) {
     add({ path: p.path, kind: "jobs", model: "both", ...p.seo, status: p.publishStatus, updatedAt: p.updatedAt });
+  }
+  for (const p of getBuiltHelperWork(stage)) {
+    add({ path: p.path, kind: "work", model: "both", ...p.seo, status: p.publishStatus, updatedAt: p.updatedAt });
   }
   for (const sc of getBuiltServiceCities(stage)) {
     add({

@@ -63,7 +63,7 @@ test("combinations that are not explicitly listed never resolve", () => {
 test("static params match the route registry exactly", () => {
   for (const stage of stages) {
     const fromParams = getServiceRouteParams(stage).map((p) => `/${[p.service, ...p.rest].join("/")}/`);
-    const fromRoutes = getSiteRoutes(stage).filter((r) => r.kind !== "home" && r.kind !== "jobs").map((r) => r.path);
+    const fromRoutes = getSiteRoutes(stage).filter((r) => r.kind !== "home" && r.kind !== "jobs" && r.kind !== "work").map((r) => r.path);
     assert.deepEqual(fromParams.sort(), fromRoutes.sort());
   }
 });

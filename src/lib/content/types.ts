@@ -134,7 +134,7 @@ export interface OnDemandProduct {
  */
 export interface HiringPage {
   /** Route slug: /full-time-maid/. */
-  slug: "full-time-maid" | "how-to-hire-a-maid";
+  slug: "full-time-maid" | "how-to-hire-a-maid" | "how-to-hire-a-cook" | "how-to-hire-a-nanny" | "maid-for-a-day-or-a-month";
   service: ServiceSlug;
   name: string;
   /** Text of the link from the service hub. */

@@ -14,10 +14,12 @@ import { analyticsEvents } from "@/lib/analytics/config";
 interface Props {
   page: HelperJobsPage;
   placement: "hero" | "steps" | "sticky" | "closing";
+  /** Set on a page for one kind of work: "cook" gives jobs_hi_cook_hero. */
+  work?: string;
 }
 
-const { page, placement } = Astro.props;
-const campaign = `jobs_${page.lang}_${placement}`;
+const { page, placement, work } = Astro.props;
+const campaign = ["jobs", page.lang, work, placement].filter(Boolean).join("_");
 ---
 
 <a

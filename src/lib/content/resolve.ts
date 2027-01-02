@@ -2,6 +2,7 @@ import { siteStage, type SiteStage } from "@/lib/site";
 import { hiringPages } from "@/data/hiring-pages";
 import { products } from "@/data/products";
 import type { HelperJobsPage } from "@/data/helper-jobs";
+import type { HelperWorkPage } from "@/data/helper-work";
 import { salaryGuides } from "@/data/salary-guides";
 import { services } from "@/data/services";
 import {
@@ -21,6 +22,7 @@ import {
   type LocalityPage,
 } from "./index";
 import { findHelperJobs, isHelperJobsBuilt } from "./helper-jobs";
+import { findHelperWork, isHelperWorkBuilt } from "./helper-work";
 import { isBuilt } from "./publishing";
 import { inStageScope } from "./release-scope";
 import { salaryGuidePath } from "./salary-guides";
@@ -29,6 +31,7 @@ import type { BusinessModel, City, HiringPage, OnDemandProduct, PublishStatus, S
 export type ResolvedRoute =
   | { kind: "pricing"; status: PublishStatus }
   | { kind: "jobs"; model: "both"; page: HelperJobsPage; status: PublishStatus }
+  | { kind: "work"; model: "both"; page: HelperWorkPage; status: PublishStatus }
   | { kind: "product"; model: "onDemand"; product: OnDemandProduct; service: Service; status: PublishStatus }
   | { kind: "guide"; model: "marketplace"; guide: SalaryGuide; service: Service; city: City; status: PublishStatus }
   | { kind: "hiring"; model: "marketplace"; page: HiringPage; service: Service; status: PublishStatus }
@@ -61,6 +64,7 @@ function serviceForSlug(slug: string): { service: Service; model: BusinessModel 
  *   /maid-salary/mumbai/                                     salary guide (no /maid-salary/ index yet)
  *   /full-time-maid/                                         hiring page (src/data/hiring-pages.ts)
  *   /jobs/, /hi/jobs/, /mr/jobs/, /kn/jobs/                  helper recruitment (own page file)
+ *   /hi/jobs/cook/, /hi/jobs/care/                           one kind of helper work (src/data/helper-work.ts)
  */
 export function resolveRoute(segments: string[], stage: SiteStage = siteStage): ResolvedRoute | null {
   const [serviceSlug, citySlug, localitySlug, ...extra] = segments;
@@ -69,6 +73,8 @@ export function resolveRoute(segments: string[], stage: SiteStage = siteStage): 
   // Helper recruitment pages have their own layout and page file (src/pages/[...helperJobs].astro).
   const jobs = findHelperJobs(segments);
   if (jobs) return isHelperJobsBuilt(jobs, stage) ? { kind: "jobs", model: "both", page: jobs, status: jobs.publishStatus } : null;
+  const work = findHelperWork(segments);
+  if (work) return isHelperWorkBuilt(work, stage) ? { kind: "work", model: "both", page: work, status: work.publishStatus } : null;
 
   // /pricing/ shares this route so it is generated only when built for the stage.
   if (serviceSlug === "pricing") {
@@ -135,7 +141,7 @@ export function resolveRoute(segments: string[], stage: SiteStage = siteStage): 
  */
 export function getServiceRouteParams(stage: SiteStage = siteStage): { service: string; rest: string[] }[] {
   return getSiteRoutes(stage)
-    .filter((r) => r.kind !== "home" && r.kind !== "jobs")
+    .filter((r) => r.kind !== "home" && r.kind !== "jobs" && r.kind !== "work")
     .map((r) => {
       const [service, ...rest] = r.path.split("/").filter(Boolean);
       // [] is the service hub itself.

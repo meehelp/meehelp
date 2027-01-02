@@ -649,3 +649,14 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* Plain lists: links to the pages for one kind of work, and the advice on them. */
+.helper-list {
+  margin: 1rem 0 0;
+  padding-inline-start: 1.4rem;
+  max-width: 44rem;
+}
+
+.helper-list li {
+  margin-bottom: 0.55rem;
+}

@@ -119,6 +119,24 @@ export const hiringIntents = {
     supportingKeywords: ["how to find a maid for home", "hire a maid without an agency", "questions to ask a maid", "agreement with maid", "maid police verification", "maid agency or app"],
     proposition: "Six steps from the list of work to the written agreement, then contact helpers directly in the app",
   },
+  "how-to-hire-a-cook": {
+    primaryIntent: "Learn how to choose a home cook: questions, trial meal, what to agree",
+    primaryKeyword: "how to hire a cook for home",
+    supportingKeywords: ["how to find a cook for home", "questions to ask a cook", "cook trial meal", "cook agreement", "part-time or full-time cook", "what changes a cook's salary"],
+    proposition: "Five steps from a normal week of food to the written agreement, then contact cooks directly in the app",
+  },
+  "how-to-hire-a-nanny": {
+    primaryIntent: "Learn how to choose a nanny safely, step by step",
+    primaryKeyword: "how to hire a nanny",
+    supportingKeywords: ["questions to ask a nanny", "nanny interview questions", "babysitter or nanny", "nanny trial days", "how to find a good nanny", "nanny agreement"],
+    proposition: "Questions, a meeting with your child and a slow start at home, then contact nannies directly in the app",
+  },
+  "maid-for-a-day-or-a-month": {
+    primaryIntent: "Compare help for one day with a regular monthly maid",
+    primaryKeyword: "maid for one day",
+    supportingKeywords: ["monthly maid", "one day maid price", "instant maid app or regular maid", "maid on leave what to do", "which maid app is best"],
+    proposition: "An honest side-by-side with a sum for your own home, then find your own maid in the app",
+  },
 } as const;
 
 /** On-demand product pages (src/data/products.ts). Separate intents from their service hub — never canonical to it. */

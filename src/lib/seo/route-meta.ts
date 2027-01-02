@@ -5,6 +5,7 @@ import { productPath } from "@/data/products";
 import { localityPath, pricingPath, serviceCityPath, servicePath } from "@/lib/content/paths";
 import { isIndexable } from "@/lib/content/publishing";
 import { helperHreflang } from "@/lib/content/helper-jobs";
+import { mainHelperPage } from "@/lib/content/helper-work";
 import { guideSeo, salaryGuidePath } from "@/lib/content/salary-guides";
 import type { ResolvedRoute } from "@/lib/content/resolve";
 import { buildPageMetadata, type PageMeta } from "./metadata";
@@ -23,6 +24,8 @@ export function routeMetadata(route: ResolvedRoute): PageMeta {
         alternates: helperHreflang(),
         smartAppBanner: false,
       });
+    case "work":
+      return buildPageMetadata({ ...route.page.seo, path: route.page.path, indexable, locale: mainHelperPage(route.page).ogLocale, smartAppBanner: false });
     case "product":
       return buildPageMetadata({ ...route.product.seo, path: productPath(route.product.slug), indexable });
     case "guide":
